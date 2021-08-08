@@ -20,3 +20,5 @@ int main()
 	std::cout << "minElement - " << minElement << std::endl;
 }
 ```
+
+![Screenshot from 2021-08-08 10-02-30](https://user-images.githubusercontent.com/69444682/128619338-28a777d7-7bef-4576-a01f-f042415c759b.png)
