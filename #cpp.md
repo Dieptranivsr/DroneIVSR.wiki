@@ -1,3 +1,4 @@
+```c++
 #include <iostream>
 #include <cmath>
 #include <vector>
@@ -18,3 +19,4 @@ int main()
 	std::cout << "minElementIndex - " << minElementIndex << std::endl;
 	std::cout << "minElement - " << minElement << std::endl;
 }
+```
