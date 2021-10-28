@@ -2,7 +2,8 @@ A template is a simple and yet very powerful tool in **C++**. The simple idea is
 **C++** adds two new keywords to support templates: `template` and `typename`. The second keyword can always be replaced by keyword `class`.
 
 ## How do templates work? 
-Templates are expanded at compiler time. This is like macros. The difference is, the compiler does type checking before template expansion. The idea is simple, source code contains only function/class, but compiled code may contain multiple copies of same function/class. 
+Templates are expanded at compiler time. This is like macros. The difference is, the compiler does type checking before template expansion. The idea is simple, source code contains only function/class, but compiled code may contain multiple copies of same function/class.
+
 ![templates-cpp](https://user-images.githubusercontent.com/69444682/139215468-11970b26-5cab-4297-b312-097cf80df201.jpg)
 
 **Function Templates** We write a generic function that can be used for different data types. Examples of function templates are sort(), max(), min(), printArray(). 
