@@ -30,7 +30,6 @@ int main()
    return 0;
 }
 ```
-
 Output
 ```
 7
@@ -71,7 +70,6 @@ int main() {
    return 0;
 }
 ```
-
 Output
 ```
 Sorted array : 10 20 30 40 50
@@ -87,36 +85,85 @@ using namespace std;
 template <typename T>
 class Array {
 private:
-	T *ptr;
-	int size;
+   T *ptr;
+   int size;
 public:
-	Array(T arr[], int s);
-	void print();
+   Array(T arr[], int s);
+   void print();
 };
 
 template <typename T>
 Array<T>::Array(T arr[], int s) {
-	ptr = new T[s];
-	size = s;
-	for(int i = 0; i < size; i++)
-		ptr[i] = arr[i];
+   ptr = new T[s];
+   size = s;
+   for(int i = 0; i < size; i++)
+      ptr[i] = arr[i];
 }
 
 template <typename T>
 void Array<T>::print() {
-	for (int i = 0; i < size; i++)
-		cout<<" "<<*(ptr + i);
-	cout<<endl;
+   for (int i = 0; i < size; i++)
+      cout<<" "<<*(ptr + i);
+   cout<<endl;
 }
 
 int main() {
-	int arr[5] = {1, 2, 3, 4, 5};
-	Array<int> a(arr, 5);
-	a.print();
-	return 0;
+   int arr[5] = {1, 2, 3, 4, 5};
+   Array<int> a(arr, 5);
+   a.print();
+   return 0;
 }
 ```
 Output
 ```
  1 2 3 4 5
+```
+**Can there be more than one arguments to templates?**
+Yes, like normal parameters, we can pass more than one data types as arguments to templates. The following example demonstrates the same. 
+```c++
+#include<iostream>
+using namespace std;
+
+template<class T, class U>
+class A {
+   T x;
+   U y;
+public:
+   A() { cout<<"Constructor Called"<<endl; }
+};
+
+int main() {
+   A<char, char> a;
+   A<int, double> b;
+   return 0;
+}
+
+```
+Output
+```
+Constructor Called
+Constructor Called
+```
+**Can we specify default value for template arguments?**
+Yes, like normal parameters, we can specify default arguments to templates. The following example demonstrates the same. 
+```c++
+#include<iostream>
+using namespace std;
+
+template<class T, class U = char>
+class A {
+public:
+   T x;
+   U y;
+   A() { cout<<"Constructor Called"<<endl; }
+};
+
+int main() {
+   A<char> a; // This will call A<char, char>
+   return 0;
+}
+```
+Output
+```
+Constructor Called
 ```
