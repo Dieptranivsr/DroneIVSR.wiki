@@ -122,6 +122,7 @@ Output
  1 2 3 4 5
 ```
 **Can there be more than one arguments to templates?**
+
 Yes, like normal parameters, we can pass more than one data types as arguments to templates. The following example demonstrates the same. 
 ```c++
 #include<iostream>
