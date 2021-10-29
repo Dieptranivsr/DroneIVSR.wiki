@@ -1,4 +1,4 @@
-*Function templates and static variables:*
+**Function templates and static variables:**
 
 Each instantiation of function template has its own copy of local static variables. For example, in the following program, there are two instances: `void fun(int )` and `void fun(double )`. So two copies of static variable i exist.
 ```c++
@@ -33,7 +33,7 @@ Output of the above program is:
   12
   11
 ```
-*Class templates and static variables:*
+**Class templates and static variables:**
 
 The rule for class templates is same as function templates
 Each instantiation of class template has its own copy of member static variables. For example, in the following program there are two instances Test and Test. So two copies of static variable count exist.
