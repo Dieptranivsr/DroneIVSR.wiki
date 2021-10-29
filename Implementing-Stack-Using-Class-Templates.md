@@ -6,7 +6,11 @@ C++ adds two new keywords to support templates: 'template' and 'typename'. The s
 
 **Illustration:**
 ```
-Consider an example of plates stacked over one another in the canteen. The plate which is at the top is the first one to be removed, i.e. the plate which has been placed at the bottommost position remains in the stack for the longest period of time. So, it can be simply seen to follow LIFO(Last In First Out)/FILO(First In Last Out) order.
+Consider an example of plates stacked over one another in the canteen.
+The plate which is at the top is the first one to be removed, i.e. the plate 
+which has been placed at the bottommost position remains in the stack 
+for the longest period of time. So, it can be simply seen to follow 
+LIFO(Last In First Out)/FILO(First In Last Out) order.
 ```
 ```c++
 // C++ Program to Implement stack using Class Templates
@@ -195,4 +199,5 @@ Top element is 54
 Top element is to
 ```
 **Output explanation:**
+
 Here two data types (integer and string) are implemented using a single stack class. First, two objects are taken one is for integer class and the second is for the string class, Elements are inserted in both the classes using `push()` and `isFull()` method of stack class. Elements are removed using `pop` and `isEmpty()` functions of stack class. Finally, the top element is printed for each class using the top `element()` function.
