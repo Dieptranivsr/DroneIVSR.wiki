@@ -45,14 +45,14 @@ using namespace std;
 template <class T> class Test
 {
 private:
-T val;
+   T val;
 public:
-static int count;
-Test()
-{
-	count++;
-}
-// some other stuff in class
+   static int count;
+   Test()
+   {
+      count++;
+   }
+   // some other stuff in class
 };
 
 template<class T>
@@ -60,13 +60,18 @@ int Test<T>::count = 0;
 
 int main()
 {
-Test<int> a; // value of count for Test<int> is 1 now
-Test<int> b; // value of count for Test<int> is 2 now
-Test<double> c; // value of count for Test<double> is 1 now
-cout << Test<int>::count << endl; // prints 2
-cout << Test<double>::count << endl; //prints 1
+   Test<int> a; // value of count for Test<int> is 1 now
+   Test<int> b; // value of count for Test<int> is 2 now
+   Test<double> c; // value of count for Test<double> is 1 now
+   cout << Test<int>::count << endl; // prints 2
+   cout << Test<double>::count << endl; //prints 1
 	
-getchar();
-return 0;
+   getchar();
+   return 0;
 }
+```
+Output of the above program is:
+```
+  2
+  1
 ```
