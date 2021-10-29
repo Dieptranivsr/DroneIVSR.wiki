@@ -8,6 +8,9 @@
 * [Make all the Python scripts executable](https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable)
 * [Alternative default is python 3](https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3)
 
+**Github**
+* [Gihub111](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
+
 **C++**
 * [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array)
     * Code
