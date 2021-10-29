@@ -15,7 +15,7 @@
 * [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array)
 * Templates
     * [How do templates work](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates)
-    * [Templates and Static variables](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates)
+    * [Templates and Static variables](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates-and-Static-variables)
 
 **Python**
 * [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
