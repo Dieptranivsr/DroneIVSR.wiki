@@ -25,3 +25,10 @@ int main()
    return 0;
 }
 ```
+Output of the above program is:
+
+``` 
+  11
+  12
+  11
+```
