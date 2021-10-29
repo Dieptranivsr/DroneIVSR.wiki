@@ -1,5 +1,7 @@
 TỔNG HỢP 34 CÂU LỆNH GIT QUAN TRỌNG - TỪ CƠ BẢN ĐẾN NÂNG CAO 🔥
+
 🔻 𝐀/ 𝐌Ứ𝐂 ĐỘ 𝐂Ơ 𝐁Ả𝐍
+
 Đây là 9 câu lệnh GIT cơ bản và được sử dụng thường xuyên nhất. Cũng là thứ mà bạn cần nắm vững.
 ▪ 1, 𝟏, 𝐠𝐢𝐭 𝐜𝐨𝐧𝐟𝐢𝐠
 Git config là câu lệnh mà chúng ta phải thực thi đầu tiên cài đặt git lên máy. Câu lệnh này sẽ giúp các bạn thiết lập tên và email cá nhân của bạn, những thông tin này sẽ đính kèm trong mọi commit của bạn, đều này sẽ rất hữu ích khi chúng ta muốn biết đoạn code nào đó đã được ai triển khai để có thể thảo luận trong trường hợp chúng ta không hiểu rõ đoạn code đấy sử dụng cho mục đích gì.
