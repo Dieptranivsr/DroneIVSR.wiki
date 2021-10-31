@@ -5,6 +5,9 @@
     <ol>
         <li>
             <a href=#ubuntu">Ubuntu</a>
+            <ul>
+                <li><a href="#make_all_the_Python_scripts_executable">Make all the Python scripts executable</li>
+            </ul>
         </li>
         <li>
             <a href=#github">Github</a>
