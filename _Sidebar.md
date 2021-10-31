@@ -19,6 +19,8 @@
         1. [Templates and Default Arguments](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates-and-Default-Arguments)
         1. [Implementing Stack Using Class Templates](https://github.com/Dieptranivsr/DroneIVSR/wiki/Implementing-Stack-Using-Class-Templates)
         1. [Overloading function templates](https://github.com/Dieptranivsr/DroneIVSR/wiki/Overloading-function-templates)
+    1. [Hashing](#hashing)
+        1. [Introduction](https://github.com/Dieptranivsr/DroneIVSR/wiki/Introduction-(Hashing))
 
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
