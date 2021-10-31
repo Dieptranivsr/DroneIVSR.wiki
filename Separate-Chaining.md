@@ -22,7 +22,7 @@ Let us consider a simple hash function as “key mod 7” and sequence of keys a
 
 ![hashChaining1](https://user-images.githubusercontent.com/69444682/139578539-feee745b-a52d-4ad3-984d-23d47cdc7089.png)
 
-[C++ program for hashing with chaining](#c1)
+[C++ program for hashing with chaining :point_left:](#c1)
 
 **Advantages:**
 1) Simple to implement. 
