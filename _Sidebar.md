@@ -21,8 +21,8 @@
         1. [Overloading function templates](https://github.com/Dieptranivsr/DroneIVSR/wiki/Overloading-function-templates)
     1. [Hashing](#hashing)
         1. [Introduction](https://github.com/Dieptranivsr/DroneIVSR/wiki/Introduction-(Hashing))
-        2. [Separate Chaining](https://github.com/Dieptranivsr/DroneIVSR/wiki/Separate-Chaining)
-
+        1. [Separate Chaining](https://github.com/Dieptranivsr/DroneIVSR/wiki/Separate-Chaining)
+        1. [Open Addressing](https://github.com/Dieptranivsr/DroneIVSR/wiki/Open-Addressing)
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
 
