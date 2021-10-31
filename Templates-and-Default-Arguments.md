@@ -8,17 +8,17 @@ using namespace std;
 template<class T, class U = char> class A
 {
 public:
-   T x;
-   U y;
+    T x;
+    U y;
 };
 
 int main()
 {
-   A<char> a;
-   A<int, int> b;
-   cout<<sizeof(a)<<endl;
-   cout<<sizeof(b)<<endl;
-   return 0;
+    A<char> a;
+    A<int, int> b;
+    cout<<sizeof(a)<<endl;
+    cout<<sizeof(b)<<endl;
+    return 0;
 }
 
 ```
@@ -37,7 +37,7 @@ using namespace std;
 
 template<class T = char, class U, class V = int> class A // Error
 {
-   // members of A
+    // members of A
 };
 
 int main()
