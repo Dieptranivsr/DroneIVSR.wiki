@@ -6,7 +6,7 @@
         <li>
             <a href=#ubuntu">Ubuntu</a>
             <ul>
-                <li><a href="#make_all_the_Python_scripts_executable">Make all the Python scripts executable</li>
+                <li><a href="https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable">Make all the Python scripts executable</li>
             </ul>
         </li>
         <li>
