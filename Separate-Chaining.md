@@ -7,6 +7,7 @@ Since a hash function gets us a small number for a key which is a big integer or
 Collisions are very likely even if we have big table to store keys. An important observation is Birthday Paradox. With only 23 persons, the probability that two people have the same birthday is 50%. 
 
 **How to handle Collisions?**
+
 There are mainly two methods to handle collision: 
 1) Separate Chaining 
 2) Open Addressing 
@@ -52,7 +53,7 @@ Performance of hashing can be evaluated under the assumption that each key is eq
  Time complexity of search insert and delete is 
  O(1) if  α is O(1)
 ```
-**Data Structures For Storing Chains: **
+**Data Structures For Storing Chains:**
 - Linked lists
     - Search: O(l) where l = length of linked list
     - Delete: O(l)
