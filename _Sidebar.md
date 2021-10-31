@@ -1,8 +1,7 @@
 # Getting Started with tdbot
 
-## Table of Contents 
 <details>
-<summary><b>(Click to expand :point_left:)</b></summary>
+<summary><b>##Table of Contents(Click to expand :point_left:)</b></summary>
 <!-- MarkdownTOC -->
 
 1. [Ubuntu](#ubuntu)
