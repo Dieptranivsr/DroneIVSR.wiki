@@ -8,6 +8,9 @@
             <ul>
                 <li><a href="https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable">Make all the Python scripts executable</li>
             </ul>
+            <ul>
+                <li><a href="https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3">Alternative default is python 3</li>
+            </ul>
         </li>
         <li>
             <a href=#github">Github</a>
