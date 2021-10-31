@@ -21,42 +21,42 @@ using namespace std;
 
 class Hash
 {
-	int BUCKET; // No. of buckets
+   int BUCKET; // No. of buckets
 
-	// Pointer to an array containing buckets
-	list<int> *table;
+   // Pointer to an array containing buckets
+   list<int> *table;
 public:
-	Hash(int V); // Constructor
+   Hash(int V); // Constructor
 
-	// inserts a key into hash table
-	void insertItem(int x);
+   // inserts a key into hash table
+   void insertItem(int x);
 
-	// deletes a key from hash table
-	void deleteItem(int key);
+   // deletes a key from hash table
+   void deleteItem(int key);
 
-	// hash function to map values to key
-	int hashFunction(int x) {
-		return (x % BUCKET);
-	}
+   // hash function to map values to key
+   int hashFunction(int x) {
+      return (x % BUCKET);
+   }
 
-	void displayHash();
+   void displayHash();
 };
 
 Hash::Hash(int b)
 {
-	this->BUCKET = b;
-	table = new list<int>[BUCKET];
+   this->BUCKET = b;
+   table = new list<int>[BUCKET];
 }
 
 void Hash::insertItem(int key)
 {
-	int index = hashFunction(key);
-	table[index].push_back(key);
+   int index = hashFunction(key);
+   table[index].push_back(key);
 }
 
 void Hash::deleteItem(int key)
 {
-// get the hash index of key
+   // get the hash index of key
    int index = hashFunction(key);
 
    // find the key in (index)th list
