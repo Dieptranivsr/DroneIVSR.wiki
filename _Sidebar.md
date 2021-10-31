@@ -1,8 +1,8 @@
 # Getting Started with tdbot
 
-## Table of Contents
+## Table of Contents 
 <details>
-<summary><b>(Click to expand)</b></summary>
+<summary><b>(Click to expand :point_left:)</b></summary>
 <!-- MarkdownTOC -->
 
 1. [Ubuntu](#ubuntu)
@@ -10,7 +10,7 @@
     1. [Alternative default is python 3](https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3)
 
 1. [Github](#github)
-    1. [Gihub111](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
+    1. [Command Line Github](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
 
 1. [C++](#c++)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array)
