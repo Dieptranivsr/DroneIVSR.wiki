@@ -21,16 +21,16 @@ using namespace std;
 template <typename T>
 T myMax(T x, T y)
 {
-   return (x > y)? x: y;
+    return (x > y)? x: y;
 }
 
 int main()
 {
-   cout << myMax<int>(3, 7) << endl; // Call myMax for int
-   cout << myMax<double>(3.0, 7.0) << endl; // call myMax for double
-   cout << myMax<char>('g', 'e') << endl; // call myMax for char
+    cout << myMax<int>(3, 7) << endl; // Call myMax for int
+    cout << myMax<double>(3.0, 7.0) << endl; // call myMax for double
+    cout << myMax<char>('g', 'e') << endl; // call myMax for char
 
-   return 0;
+    return 0;
 }
 ```
 Output
@@ -51,26 +51,26 @@ using namespace std;
 // comparison operator < and swap works for it.
 template <class T>
 void bubbleSort(T a[], int n) {
-   for (int i = 0; i < n - 1; i++)
-      for (int j = n - 1; i < j; j--)
-         if (a[j] < a[j - 1])
-            swap(a[j], a[j - 1]);
+    for (int i = 0; i < n - 1; i++)
+        for (int j = n - 1; i < j; j--)
+            if (a[j] < a[j - 1])
+                swap(a[j], a[j - 1]);
 }
 
 // Driver Code
 int main() {
-   int a[5] = {10, 50, 30, 40, 20};
-   int n = sizeof(a) / sizeof(a[0]);
+    int a[5] = {10, 50, 30, 40, 20};
+    int n = sizeof(a) / sizeof(a[0]);
 
-   // calls template function
-   bubbleSort<int>(a, n);
+    // calls template function
+    bubbleSort<int>(a, n);
 
-   cout << " Sorted array : ";
-   for (int i = 0; i < n; i++)
-      cout << a[i] << " ";
-   cout << endl;
+    cout << " Sorted array : ";
+    for (int i = 0; i < n; i++)
+        cout << a[I] << " ";
+    cout << endl;
 
-   return 0;
+    return 0;
 }
 ```
 Output
@@ -88,33 +88,33 @@ using namespace std;
 template <typename T>
 class Array {
 private:
-   T *ptr;
-   int size;
+    T *ptr;
+    int size;
 public:
-   Array(T arr[], int s);
-   void print();
+    Array(T arr[], int s);
+    void print();
 };
 
 template <typename T>
 Array<T>::Array(T arr[], int s) {
-   ptr = new T[s];
-   size = s;
-   for(int i = 0; i < size; i++)
-      ptr[i] = arr[i];
+    ptr = new T[s];
+    size = s;
+    for(int i = 0; i < size; i++)
+        ptr[i] = arr[i];
 }
 
 template <typename T>
 void Array<T>::print() {
-   for (int i = 0; i < size; i++)
-      cout<<" "<<*(ptr + i);
-   cout<<endl;
+    for (int i = 0; i < size; i++)
+        cout<<" "<<*(ptr + I);
+    cout<<endl;
 }
 
 int main() {
-   int arr[5] = {1, 2, 3, 4, 5};
-   Array<int> a(arr, 5);
-   a.print();
-   return 0;
+    int arr[5] = {1, 2, 3, 4, 5};
+    Array<int> a(arr, 5);
+    a.print();
+    return 0;
 }
 ```
 Output
@@ -130,16 +130,16 @@ using namespace std;
 
 template<class T, class U>
 class A {
-   T x;
-   U y;
+    T x;
+    U y;
 public:
-   A() { cout<<"Constructor Called"<<endl; }
+    A() { cout<<"Constructor Called"<<endl; }
 };
 
 int main() {
-   A<char, char> a;
-   A<int, double> b;
-   return 0;
+    A<char, char> a;
+    A<int, double> b;
+    return 0;
 }
 
 ```
@@ -158,14 +158,14 @@ using namespace std;
 template<class T, class U = char>
 class A {
 public:
-   T x;
-   U y;
-   A() { cout<<"Constructor Called"<<endl; }
+    T x;
+    U y;
+    A() { cout<<"Constructor Called"<<endl; }
 };
 
 int main() {
-   A<char> a; // This will call A<char, char>
-   return 0;
+    A<char> a; // This will call A<char, char>
+    return 0;
 }
 ```
 Output
@@ -198,26 +198,26 @@ using namespace std;
 template <class T, int max>
 int arrMin(T arr[], int n)
 {
-   int m = max;
-   for (int i = 0; i < n; i++)
-      if (arr[i] < m)
-         m = arr[I];
+    int m = max;
+    for (int i = 0; i < n; i++)
+        if (arr[i] < m)
+            m = arr[I];
 
-   return m;
+    return m;
 }
 
 int main()
 {
-   int arr1[] = {10, 20, 15, 12};
-   int n1 = sizeof(arr1)/sizeof(arr1[0]);
+    int arr1[] = {10, 20, 15, 12};
+    int n1 = sizeof(arr1)/sizeof(arr1[0]);
 
-   char arr2[] = {1, 2, 3};
-   int n2 = sizeof(arr2)/sizeof(arr2[0]);
+    char arr2[] = {1, 2, 3};
+    int n2 = sizeof(arr2)/sizeof(arr2[0]);
 
-   // Second template parameter to arrMin must be a constant
-   cout << arrMin<int, 10000>(arr1, n1) << endl;
-   cout << arrMin<char, 256>(arr2, n2);
-   return 0;
+    // Second template parameter to arrMin must be a constant
+    cout << arrMin<int, 10000>(arr1, n1) << endl;
+    cout << arrMin<char, 256>(arr2, n2);
+    return 0;
 }
 ```
 Output
