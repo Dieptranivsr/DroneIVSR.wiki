@@ -1,3 +1,22 @@
+
+
+
+# Table of Contents
+<details>
+<summary><b>(click to expand)</b></summary>
+<!-- MarkdownTOC -->
+
+1. [Project: eRCaGuy_dotfiles](#project-ercaguy_dotfiles)
+1. [Description of contents](#description-of-contents)
+    1. [Here's some of the contents contained herein:](#heres-some-of-the-contents-contained-herein)
+1. [Installation & Usage:](#installation--usage)
+1. [Useful Applications](#useful-applications)
+1. [Useful Scripts](#useful-scripts)
+    1. [See useful_scripts/README.md](#see-useful_scriptsreadmemd)
+1. [Misc. Install Instructions:](#misc-install-instructions)
+
+<!-- /MarkdownTOC -->
+</details>
 **Getting Started with tdbot**
 
 <details>
