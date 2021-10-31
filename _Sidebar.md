@@ -1,25 +1,25 @@
-**Getting Started with tdbot**
+# Getting Started with tdbot
 
-# Table of Contents
+## Table of Contents
 <details>
 <summary><b>(Click to expand)</b></summary>
 <!-- MarkdownTOC -->
 
-**Ubuntu**
-* [Make all the Python scripts executable](https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable)
-* [Alternative default is python 3](https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3)
+1. [Ubuntu](#ubuntu)
+    1. [Make all the Python scripts executable](https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable)
+    1. [Alternative default is python 3](https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3)
 
-**Github**
-* [Gihub111](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
+1. [Github](#github)
+    1. [Gihub111](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
 
-**C++**
-* [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array)
-* Templates
-    * [How do templates work](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates)
-    * [Templates and Static variables](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates-and-Static-variables)
-    * [Templates and Default Arguments](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates-and-Default-Arguments)
-    * [Implementing Stack Using Class Templates](https://github.com/Dieptranivsr/DroneIVSR/wiki/Implementing-Stack-Using-Class-Templates)
-    * [Overloading function templates](https://github.com/Dieptranivsr/DroneIVSR/wiki/Overloading-function-templates)
+1. [C++](#c++)
+    1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array)
+    1. [Templates](#templates)
+        1. [How do templates work](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates)
+        1. [Templates and Static variables](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates-and-Static-variables)
+        1. [Templates and Default Arguments](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates-and-Default-Arguments)
+        1. [Implementing Stack Using Class Templates](https://github.com/Dieptranivsr/DroneIVSR/wiki/Implementing-Stack-Using-Class-Templates)
+        1. [Overloading function templates](https://github.com/Dieptranivsr/DroneIVSR/wiki/Overloading-function-templates)
 
 **Python**
 * [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
