@@ -39,7 +39,7 @@ If (hash(x) + 2*2) % S is also full, then we try (hash(x) + 3*3) % S
 ..................................................
 ..................................................
 ```
-c) `Double Hashing` We use another hash function `hash2(x)` and look for `i*hash2(x)` slot in i’th rotation.
+c) `[Double Hashing](https://github.com/Dieptranivsr/DroneIVSR/wiki/Double-Hashing)` We use another hash function `hash2(x)` and look for `i*hash2(x)` slot in i’th rotation.
 ```
 let hash(x) be the slot index computed using hash function.  
 If slot hash(x) % S is full, then we try (hash(x) + 1*hash2(x)) % S
