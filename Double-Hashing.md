@@ -75,69 +75,69 @@ public:
             // get index2 from second hash
             int index2 = hash2(key);
             int i = 1;
-         while (1) {
-            // get newIndex
-            int newIndex = (index + i * index2) % TABLE_SIZE;
+            while (1) {
+                // get newIndex
+                int newIndex = (index + i * index2) % TABLE_SIZE;
 
-            // if no collision occurs, store the key
-            if (hashTable[newIndex] == -1) {
-               hashTable[newIndex] = key;
-               break;
+                // if no collision occurs, store the key
+                if (hashTable[newIndex] == -1) {
+                    hashTable[newIndex] = key;
+                    break;
+                }
+                i++;
+            }
+        }
+        // if no collision occurs
+        else
+            hashTable[index] = key;
+        curr_size++;
+    }
+
+    // function to search key in hash table
+    void search(int key)
+    {
+        int index1 = hash1(key);
+        int index2 = hash2(key);
+        int i = 0;
+        while (hashTable[(index1 + i * index2) % TABLE_SIZE] != key) {
+            if (hashTable[(index1 + i * index2) % TABLE_SIZE] == -1) {
+                cout << key << " does not exist" << endl;
+                return;
             }
             i++;
-         }
-      }
-      // if no collision occurs
-      else
-         hashTable[index] = key;
-      curr_size++;
-   }
+        }
+        cout << key << " found" << endl;
+    }
 
-   // function to search key in hash table
-   void search(int key)
-   {
-      int index1 = hash1(key);
-      int index2 = hash2(key);
-      int i = 0;
-      while (hashTable[(index1 + i * index2) % TABLE_SIZE] != key) {
-         if (hashTable[(index1 + i * index2) % TABLE_SIZE] == -1) {
-            cout << key << " does not exist" << endl;
-            return;
-         }
-         i++;
-      }
-      cout << key << " found" << endl;
-   }
-
-   // function to display the hash table
-   void displayHash()
-   {
-      for (int i = 0; i < TABLE_SIZE; i++) {
-         if (hashTable[i] != -1)
-            cout << i << " --> " << hashTable[i] << endl;
-         else
-            cout << i << endl;
-      }
-   }
+    // function to display the hash table
+    void displayHash()
+    {
+        for (int i = 0; i < TABLE_SIZE; i++) {
+            if (hashTable[i] != -1)
+                cout << i << " --> " << hashTable[i] << endl;
+            else
+                cout << i << endl;
+        }
+    }
 };
 
 // Driver's code
 int main()
 {
-   int a[] = { 19, 27, 36, 10, 64 };
-   int n = sizeof(a) / sizeof(a[0]);
+    int a[] = { 19, 27, 36, 10, 64 };
+    int n = sizeof(a) / sizeof(a[0]);
 
-   // inserting keys into hash table
-   DoubleHash h;
-   for (int i = 0; i < n; i++) {
-      h.insertHash(a[i]);
-   }
-   // searching some keys
-   h.search(36); // This key is present in hash table
-   h.search(100); // This key does not exist in hash table
-   // display the hash Table
-   h.displayHash();
-   return 0;
+    // inserting keys into hash table
+    DoubleHash h;
+    for (int i = 0; i < n; i++) {
+        h.insertHash(a[i]);
+    }
+    // searching some keys
+    h.search(36); // This key is present in hash table
+    h.search(100); // This key does not exist in hash table
+    // display the hash Table
+    h.displayHash();
+    return 0;
 }
 ```
 ```
