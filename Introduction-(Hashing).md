@@ -8,6 +8,7 @@ We can think of using the following data structures to maintain information abou
 2. Linked List of phone numbers and records.
 3. Balanced binary search tree with phone numbers as keys.
 4. Direct Access Table.
+
 For `arrays and linked lists`, we need to search in a linear fashion, which can be costly in practice. If we use arrays and keep the data sorted, then a phone number can be searched in O(Logn) time using Binary Search, but insert and delete operations become costly as we have to maintain sorted order.
 With balanced binary search tree, we get moderate search, insert and delete times. All of these operations can be guaranteed to be in O(Logn) time. 
 
