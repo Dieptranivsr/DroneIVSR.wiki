@@ -1,4 +1,5 @@
 Given a limited range array contains both positive and non-positive numbers, i.e., elements are in the range from -MAX to +MAX. Our task is to search if some number is present in the array or not in O(1) time.
+
 Since range is limited, we can use index mapping (or trivial hashing). We use values as the index in a big array. Therefore we can search and insert elements in O(1) time.
 
 ![hmap](https://user-images.githubusercontent.com/69444682/139586826-70726a1e-b71b-462e-8b70-507793620cab.png)
