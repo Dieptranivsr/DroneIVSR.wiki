@@ -19,8 +19,9 @@ This solution has many practical limitations. First problem with this solution i
 
 Due to above limitations Direct Access Table cannot always be used. `Hashing` is the solution that can be used in almost all such situations and performs extremely well compared to above data structures like Array, Linked List, Balanced BST in practice. With hashing we get O(1) search time on average (under reasonable assumptions) and O(n) in worst case. 
 
+```
 Hashing is an improvement over Direct Access Table. The idea is to use hash function that converts a given phone number or any other key to a smaller number and uses the small number as index in a table called hash table.
-
+```
 **Hash Function**: A function that converts a given big phone number to a small practical integer value. The mapped integer value is used as an index in hash table. In simple terms, a hash function maps a big number or string to a small integer that can be used as index in hash table. 
 A good hash function should have following properties 
 1) Efficiently computable. 
