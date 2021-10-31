@@ -84,43 +84,41 @@ public:
    // removing an element
    void remove(int key)
    {
-		// Applying hashFunc to find
-		// index for given key
-		int hash_val = HashFunc(key);
-		hash_node* entry = hashtable[hash_val];
-		if (entry->key != key || entry == NULL) {
-			cout << "Couldn't find any element at this key "
-				<< key << endl;
-			return;
-		}
+      // Applying hashFunc to find
+      // index for given key
+      int hash_val = HashFunc(key);
+      hash_node* entry = hashtable[hash_val];
+      if (entry->key != key || entry == NULL) { 
+         cout << "Couldn't find any element at this key " << key << endl;
+         return;
+      }
 
-		// if some values are present at that key &
-		// traversing the list and removing all values
-		while (entry != NULL) {
-			if (entry->next == NULL) {
-				if (entry->prev == NULL) {
-					hashtable[hash_val] = NULL;
-					top[hash_val] = NULL;
-					delete entry;
-					break;
-				}
-				else {
-					top[hash_val] = entry->prev;
-					top[hash_val]->next = NULL;
-					delete entry;
-					entry = top[hash_val];
-				}
-			}
-			entry = entry->next;
-		}
-		cout << "Element was successfully removed at the key "
-			<< key << endl;
-	}
+      // if some values are present at that key &
+      // traversing the list and removing all values
+      while (entry != NULL) {
+         if (entry->next == NULL) {
+            if (entry->prev == NULL) {
+               hashtable[hash_val] = NULL;
+               top[hash_val] = NULL;
+               delete entry;
+               break;
+            }
+            else {
+               top[hash_val] = entry->prev;
+               top[hash_val]->next = NULL;
+               delete entry;
+               entry = top[hash_val];
+            }
+         }
+         entry = entry->next;
+      }
+      cout << "Element was successfully removed at the key " << key << endl;
+   }
 
-	// inserting method
-	void add(int key, int value)
-	{
-		// Applying hashFunc to find
+   // inserting method
+   void add(int key, int value)
+   {
+      // Applying hashFunc to find
 		// index for given key
 		int hash_val = HashFunc(key);
 		hash_node* entry = hashtable[hash_val];
