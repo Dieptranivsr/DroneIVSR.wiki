@@ -6,6 +6,18 @@
         <li>
             <a href=#ubuntu">Ubuntu</a>
         </li>
+        <li>
+            <a href=#github">Github</a>
+        </li>
+        <li>
+            <a href=#c++">C++</a>
+        </li>
+        <li>
+            <a href=#python">Python</a>
+        </li>
+        <li>
+            <a href=#android">Android</a>
+        </li>
     </ol>
 </details>
 
