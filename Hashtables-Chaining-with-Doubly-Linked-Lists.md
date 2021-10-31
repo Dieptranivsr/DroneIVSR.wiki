@@ -119,41 +119,40 @@ public:
    void add(int key, int value)
    {
       // Applying hashFunc to find
-		// index for given key
-		int hash_val = HashFunc(key);
-		hash_node* entry = hashtable[hash_val];
+      // index for given key
+      int hash_val = HashFunc(key);
+      hash_node* entry = hashtable[hash_val];
 
-		// if key has no value stored
-		if (entry == NULL) {
-			// creating new node
-			entry = new hash_node;
-			entry->val = value;
-			entry->key = key;
-			entry->next = NULL;
-			entry->prev = NULL;
-			hashtable[hash_val] = entry;
-			top[hash_val] = entry;
-		}
+      // if key has no value stored
+      if (entry == NULL) {
+         // creating new node
+         entry = new hash_node;
+         entry->val = value;
+         entry->key = key;
+         entry->next = NULL;
+         entry->prev = NULL;
+         hashtable[hash_val] = entry;
+         top[hash_val] = entry;
+      }
+      
+      // if some values are present
+      else {
+         // traversing till the end of
+         // the list
+         while (entry != NULL)
+            entry = entry->next;
 
-		// if some values are present
-		else {
-			// traversing till the end of
-			// the list
-			while (entry != NULL)
-				entry = entry->next;
-
-			// creating the new node
-			entry = new hash_node;
-			entry->val = value;
-			entry->key = key;
-			entry->next = NULL;
-			entry->prev = top[hash_val];
-			top[hash_val]->next = entry;
-			top[hash_val] = entry;
-		}
-		cout << "Value " << value << " was successfully"
-				" added at key " << key << endl;
-	}
+         // creating the new node
+         entry = new hash_node;
+         entry->val = value;
+         entry->key = key;
+         entry->next = NULL;
+         entry->prev = top[hash_val];
+         top[hash_val]->next = entry;
+         top[hash_val] = entry;
+      }
+   cout << "Value " << value << " was successfully added at key " << key << endl;
+   }
 };
 
 // Driver Code
