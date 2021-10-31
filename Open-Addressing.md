@@ -29,6 +29,7 @@ Let us consider a simple hash function as “key mod 7” and a sequence of keys
 Challenges in Linear Probing:
 1. Primary Clustering: One of the problems with linear probing is Primary clustering, many consecutive elements form groups and it starts taking time to find a free slot or to search for an element.  
 2. Secondary Clustering: Secondary clustering is less severe, two records only have the same collision chain (Probe Sequence) if their initial position is the same.
+
 b) `Quadratic Probing` We look for i2'th slot in i'th iteration.  
 ```
 let hash(x) be the slot index computed using hash function.  
@@ -64,3 +65,17 @@ Double hashing has poor cache performance but no clustering. Double hashing requ
 | 5.    | Cache performance of chaining is not good as keys are stored using linked list.  | Open addressing provides better cache performance as everything is stored in the same table. |
 | 6.    | Wastage of Space (Some Parts of hash table in chaining are never used).    | nIn Open addressing, a slot can be used even if an input doesn’t map to it. |
 | 7.    | Chaining uses extra space for links.	      | No links in Open addressing |
+
+```Performance of Open Addressing:```
+
+Like Chaining, the performance of hashing can be evaluated under the assumption that each key is equally likely to be hashed to any slot of the table (simple uniform hashing) 
+```
+m = Number of slots in the hash table
+n = Number of keys to be inserted in the hash table
+ 
+Load factor α = n/m  ( < 1 )
+
+Expected time to search/insert/delete < 1/(1 - α) 
+
+So Search, Insert and Delete take (1/(1 - α)) time
+```
