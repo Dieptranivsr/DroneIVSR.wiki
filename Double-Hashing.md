@@ -16,7 +16,7 @@ A good second Hash function is:
 - Must make sure that all cells can be probed
 
 ![double-hash-function](https://user-images.githubusercontent.com/69444682/139580752-01f8748c-2e88-470c-a8ac-e9d45b978cd8.png)
-```
+```c++
 // CPP program to implement double hashing
 #include <bits/stdc++.h>
 using namespace std;
@@ -143,6 +143,7 @@ int main()
 	h.displayHash();
 	return 0;
 }
+```
 ```
   36 found
   100 does not exist
