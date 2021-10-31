@@ -1,14 +1,15 @@
-
-
+**Getting Started with tdbot**
 
 # Table of Contents
 <details>
-<summary><b>(click to expand)</b></summary>
+<summary><b>(Click to expand)</b></summary>
 <!-- MarkdownTOC -->
 
-1. [Project: eRCaGuy_dotfiles](#project-ercaguy_dotfiles)
-1. [Description of contents](#description-of-contents)
-    1. [Here's some of the contents contained herein:](#heres-some-of-the-contents-contained-herein)
+1. [Ubuntu](#ubuntu)
+    1. [Make all the Python scripts executable](https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable)
+    1. [Alternative default is python 3](https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3)
+1. [Github](#github)
+    1. [Commandline Github](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
 1. [Installation & Usage:](#installation--usage)
 1. [Useful Applications](#useful-applications)
 1. [Useful Scripts](#useful-scripts)
