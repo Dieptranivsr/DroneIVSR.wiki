@@ -14,12 +14,18 @@
         </li>
         <li>
             <a href=#github">Github</a>
-<ul>
+            <ul>
                 <li><a href="https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github">Command Line Github</li>
             </ul>
         </li>
         <li>
             <a href=#c++">C++</a>
+            <ul>
+                <li><a href="https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array">Getting the index of the min of elements in the array</li>
+            </ul>
+            <ul>
+                <li><a href="#templates">Templates</li>
+            </ul>
         </li>
         <li>
             <a href=#python">Python</a>
