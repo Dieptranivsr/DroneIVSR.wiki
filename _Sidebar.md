@@ -1,5 +1,15 @@
 **Getting Started with tdbot**
 
+<details>
+    <summary> Table of Contents</summary>
+    <ol>
+        <li>
+            <a href=#ubuntu">Ubuntu</a>
+        </li>
+    </ol>
+</details>
+
+   
 **Ubuntu**
 * [Make all the Python scripts executable](https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable)
 * [Alternative default is python 3](https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3)
