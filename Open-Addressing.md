@@ -55,4 +55,8 @@ Quadratic probing lies between the two in terms of cache performance and cluster
 
 Double hashing has poor cache performance but no clustering. Double hashing requires more computation time as two hash functions need to be computed. 
 
-
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
