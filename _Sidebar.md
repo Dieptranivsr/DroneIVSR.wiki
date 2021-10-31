@@ -24,8 +24,8 @@
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
 
-0. [Android](#android)
-    0. [Could not start AVD](https://github.com/Dieptranivsr/DroneIVSR/wiki/Could-not-start-AVD)
+1. [Android](#android)
+    1. [Could not start AVD](https://github.com/Dieptranivsr/DroneIVSR/wiki/Could-not-start-AVD)
 
 <!-- /MarkdownTOC -->
 </details>
