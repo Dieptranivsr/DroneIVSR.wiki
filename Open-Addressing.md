@@ -55,8 +55,8 @@ Quadratic probing lies between the two in terms of cache performance and cluster
 
 Double hashing has poor cache performance but no clustering. Double hashing requires more computation time as two hash functions need to be computed. 
 
-| Tables        | Are           | Cool  |
+| S.No.        | Separate Chaining	           | Open Addressing  |
 | ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
+| col 3 is      | In chaining, Hash table never fills up, we can always add more elements to chain.	 | In open addressing, table may become full. |
+| col 2 is      | Chaining is Less sensitive to the hash function or load factors.	      |   Open addressing requires extra care to avoid clustering and load factor. |
 | zebra stripes | are neat      |    $1 |
