@@ -1,4 +1,4 @@
-Implementing hash table using Chaining through Doubly Linked List is similar to implementing [Hashtable using Singly Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/Double-Hashing). The only difference is that every node of Linked List has the address of both, the next and the previous node. This will speed up the process of adding and removing elements from the list, hence the time complexity will be reduced drastically.
+Implementing hash table using Chaining through Doubly Linked List is similar to implementing [Hashtable using Singly Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/Program-for-hashing-with-chaining). The only difference is that every node of Linked List has the address of both, the next and the previous node. This will speed up the process of adding and removing elements from the list, hence the time complexity will be reduced drastically.
 
 **Example:**
 ```
