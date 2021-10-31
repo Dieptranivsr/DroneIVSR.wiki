@@ -21,11 +21,11 @@
         1. [Implementing Stack Using Class Templates](https://github.com/Dieptranivsr/DroneIVSR/wiki/Implementing-Stack-Using-Class-Templates)
         1. [Overloading function templates](https://github.com/Dieptranivsr/DroneIVSR/wiki/Overloading-function-templates)
 
-**Python**
-* [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
+1. [Python](#python)
+    1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
 
-**Android**
-* [Could not start AVD](https://github.com/Dieptranivsr/DroneIVSR/wiki/Could-not-start-AVD)
+0. [Android](#android)
+    0. [Could not start AVD](https://github.com/Dieptranivsr/DroneIVSR/wiki/Could-not-start-AVD)
 
 <!-- /MarkdownTOC -->
 </details>
