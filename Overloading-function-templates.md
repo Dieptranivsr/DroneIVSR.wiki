@@ -14,30 +14,30 @@ using namespace std;
 // Function to calculate square
 void square(int a)
 {
-   cout << "Square of " << a
-      << " is " << a * a
-      << endl;
+    cout << "Square of " << a
+         << " is " << a * a
+         << endl;
 }
 
 // Function to calculate square
 void square(double a)
 {
-   cout << "Square of " << a
-      << " is " << a * a
-      << endl;
+    cout << "Square of " << a
+        << " is " << a * a
+        << endl;
 }
 
 // Driver Code
 int main()
 {
-   // Function Call for side as
-   // 9 i.e., integer
-   square(9);
+    // Function Call for side as
+    // 9 i.e., integer
+    square(9);
 
-   // Function Call for side as
-   // 2.25 i.e., double
-   square(2.25);
-   return 0;
+    // Function Call for side as
+    // 2.25 i.e., double
+    square(2.25);
+    return 0;
 }
 ```
 Output:
@@ -54,8 +54,8 @@ template <class T>
 
 T functionName(T arguments)
 {
-   // Function definition
-   ……….  ……   ….. …….
+    // Function definition
+    ……….  ……   ….. …….
 }
 where, T is template argument accepting different arguments and class is a keyword. 
 ```
@@ -78,25 +78,25 @@ template <class T>
 // Template overloading of function
 void display(T t1)
 {
-   cout << "Displaying Template: " << t1 << "\n";
+    cout << "Displaying Template: " << t1 << "\n";
 }
 
 // Template overloading of function
 void display(int t1)
 {
-   cout << "Explicitly display: " << t1 << "\n";
+    cout << "Explicitly display: " << t1 << "\n";
 }
 
 // Driver Code
 int main()
 {
-   // Function Call with a
-   // different arguments
-   display(200);
-   display(12.40);
-   display('G');
+    // Function Call with a
+    // different arguments
+    display(200);
+    display(12.40);
+    display('G');
 
-   return 0;
+    return 0;
 }
 ```
 Output:
