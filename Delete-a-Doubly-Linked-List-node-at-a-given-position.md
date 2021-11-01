@@ -5,6 +5,7 @@ Initial doubly linked list
 
 Doubly Linked List after deletion of node at position n = 2
 ![dll5](https://user-images.githubusercontent.com/69444682/139711289-bdb1cc0f-896a-402c-9a1a-342f6e3772c1.jpg)
+
 **Approach:** Following are the steps:
 1. Get the pointer to the node at position `n` by traversing the doubly linked list up to the `nth` node from the beginning.
 2. Delete the node using the pointer obtained in Step 1. Refer [this](https://github.com/Dieptranivsr/DroneIVSR/wiki/Delete-a-node-in-a-Doubly-Linked-List) post.
