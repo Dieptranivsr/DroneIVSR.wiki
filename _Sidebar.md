@@ -37,6 +37,7 @@
             1. [XOR Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/XOR-Linked-List-%E2%80%93-A-Memory-Efficient-Doubly-Linked-List---Part-2#linked-list)
             1. [XOR Linked List - Part 2](https://github.com/Dieptranivsr/DroneIVSR/wiki/XOR-Linked-List-%E2%80%93-A-Memory-Efficient-Doubly-Linked-List---Part-2)
         1. [Delete a node](https://github.com/Dieptranivsr/DroneIVSR/wiki/Delete-a-node-in-a-Doubly-Linked-List)
+        1. [Delete a Doubly Linked List node at a given position](https://github.com/Dieptranivsr/DroneIVSR/wiki/Delete-a-Doubly-Linked-List-node-at-a-given-position)
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
 
