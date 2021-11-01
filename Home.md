@@ -34,6 +34,10 @@
             1. [How to write C functions that modify head pointer of a Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-to-write-C-functions-that-modify-head-pointer-of-a-Linked-List%3F)
         1. [Deleting a node](https://github.com/Dieptranivsr/DroneIVSR/wiki/Deleting-a-node-(-Linked-list))
         1. [Delete a Linked List node at a given position](https://github.com/Dieptranivsr/DroneIVSR/wiki/Delete-a-Linked-List-node-at-a-given-position)
+    1. [Doubly Linked List](#doubly-linked-list)
+        1. [Introduction and Insertion](https://github.com/Dieptranivsr/DroneIVSR/wiki/Introduction-and-Insertion-(Doubly-Linked-List))
+            1. [XOR Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/XOR-Linked-List-%E2%80%93-A-Memory-Efficient-Doubly-Linked-List---Part-2#linked-list)
+            1. [XOR Linked List - Part 2](#f)
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
 
