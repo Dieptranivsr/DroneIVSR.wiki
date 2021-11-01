@@ -28,6 +28,7 @@
         1. [Open Addressing](https://github.com/Dieptranivsr/DroneIVSR/wiki/Open-Addressing)
     1. [Linked List](#linked-list)
         1. [Introduction](https://github.com/Dieptranivsr/DroneIVSR/wiki/Introduction-(Linked-List))
+        1. [Inserting a node](https://github.com/Dieptranivsr/DroneIVSR/wiki/Inserting-a-node)
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
 
