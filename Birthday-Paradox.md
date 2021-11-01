@@ -69,6 +69,7 @@ Output:
 **Applications:**
 1) Birthday Paradox is generally discussed with hashing to show importance of collision handling even for a small set of keys. 
 2) Birthday Attack
+
 Below is an alternate implementation in C language : 
 ```c++
 #include<stdio.h>
