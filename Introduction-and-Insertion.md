@@ -66,6 +66,7 @@ void push(Node** head_ref, int new_data)
 ```
 Four steps of the above five steps are same as [the 4 steps used for inserting at the front in singly linked list](https://github.com/Dieptranivsr/DroneIVSR/wiki/Inserting-a-node). The only extra step is to change previous of head.
 2) Add a node after a given node.: (A 7 steps process) 
+
 We are given pointer to a node as prev_node, and the new node is inserted after the given node.
 ![DLL_add_middle1](https://user-images.githubusercontent.com/69444682/139702852-11347232-8778-4c27-883c-12dc612d3317.png)
 ```c++
@@ -101,6 +102,7 @@ void insertAfter(Node* prev_node, int new_data)
 }
 ```
 Five of the above steps step process are same as [the 5 steps used for inserting after a given node in singly linked list](https://github.com/Dieptranivsr/DroneIVSR/wiki/Inserting-a-node). The two extra steps are needed to change previous pointer of new node and previous pointer of new node’s next node.
+
 **3) Add a node at the end: (7 steps process)**
 
 The new node is always added after the last node of the given Linked List. For example if the given DLL is 510152025 and we add an item 30 at the end, then the DLL becomes 51015202530.
@@ -151,6 +153,7 @@ Six of the above 7 steps are same as the 6 steps used for inserting after a give
 **4) Add a node before a given node:**
  
 **Steps**
+
 Let the pointer to this given node be next_node and the data of the new node to be added as new_data. 
 1. Check if the next_node is NULL or not. If it's NULL, return from the function because any new node can not be added before a NULL
 2. Allocate memory for the new node, let it be called `new_node`
