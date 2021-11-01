@@ -4,29 +4,33 @@ Write a function to delete a given node in a doubly-linked list.
 ![Delete_lincked_list](https://user-images.githubusercontent.com/69444682/139708936-a6a16bda-1319-4967-9c78-f818f71a707e.jpg)
 Approach: The deletion of a node in a doubly-linked list can be divided into three main categories: 
 
-After the deletion of the head node. 
+After the deletion of the head node.
+![linked11](https://user-images.githubusercontent.com/69444682/139711693-89b377c7-4aa0-457b-9f4d-3783311b4e29.png)
 
-After the deletion of the middle node. 
+After the deletion of the middle node.
+![Delete_lincked_list3](https://user-images.githubusercontent.com/69444682/139711716-d917fa0d-60a2-40d5-893b-7261cfe78df6.jpg)
 
 After the deletion of the last node.
+![Delete_lincked_list4](https://user-images.githubusercontent.com/69444682/139711740-9e883d0d-25a7-4071-851b-73b44632368c.jpg)
 
 **All three mentioned cases can be handled in two steps if the pointer of the node to be deleted and the head pointer is known.**
 1. If the node to be deleted is the head node then make the next node as head.
 2. If a node is deleted, connect the next and previous node of the deleted node.
+![ezgif com-gif-maker1](https://user-images.githubusercontent.com/69444682/139711768-6369a7fc-0b65-42cd-abe3-9fb9b5902ce7.gif)
 
 Algorithm 
-- Let the node to be deleted be del.
+- Let the node to be deleted be `del`.
 - If node to be deleted is head node, then change the head pointer to next current head.
 ```
   if headnode == del then
       headnode =  del.nextNode
 ```
-- Set next of previous to del, if previous to del exists.
+- Set `next` of previous to `del`, if previous to `del` exists.
 ```
   if del.nextNode != none 
       del.nextNode.previousNode = del.previousNode
 ```
-- Set prev of next to del, if next to del exists.
+- Set `prev` of `next` to `del`, if `next` to `del` exists.
 ```
   if del.previousNode != none 
       del.previousNode.nextNode = del.next
