@@ -1,5 +1,7 @@
+## Hi, everyone. Welcome to tdbot !
+
 <details>
-<summary><b>Table of Contents :point_left:</b></summary>
+<summary><b>Getting Started with tdbot :point_left:</b></summary>
 <!-- MarkdownTOC -->
 
 1. [Ubuntu](#ubuntu)
