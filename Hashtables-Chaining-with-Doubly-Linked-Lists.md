@@ -4,7 +4,9 @@ Implementing hash table using Chaining through Doubly Linked List is similar to 
 ```
 If we have a Singly linked list:
 1 -> 2 -> 3 -> 4
-If we are at 3 and there is a need to remove it, then 2 need to be linked with 4 and as from 3, 2 can’t be accessed as it is singly linked list. So, the list has to be traversed again i.e O(n), but if we have doubly linked list i.e.
+If we are at 3 and there is a need to remove it, then 2 need to be linked with 4 and as from 3, 2 
+can’t be accessed as it is singly linked list. So, the list has to be traversed again i.e O(n), 
+but if we have doubly linked list i.e.
 
 1 <-> 2 <-> 3 <-> 4
 2 & 4 can be accessed from 3, hence in O(1), 3 can be removed.
