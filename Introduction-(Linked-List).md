@@ -72,12 +72,12 @@ int main()
     /* Three blocks have been allocated dynamically.
     We have pointers to these three blocks as head,
     second and third	
-    head		 second		 third
-    	|			 |			 |
-    	|			 |			 |
-    +---+-----+	 +----+----+	 +----+----+
-    | # | # |	 | # | # |	 | # | # |
-    +---+-----+	 +----+----+	 +----+----+
+    head	   second	  third
+    	|		|	      |
+    	|		|	      |
+    +---+-----+	   +----+----+	 +----+----+
+    | # | # |	   | # | # |	 | # | # |
+    +---+-----+	   +----+----+	 +----+----+
     
     # represents any random value.
     Data is random because we haven’t assigned
@@ -92,7 +92,7 @@ int main()
     pointer of the first block points to second.
     So they both are linked.
 
-    head	 second             third
+    head	  second            third
     	|	       |                |
     	|	       |	        |
     +---+---+	  +----+----+	  +-----+----+
