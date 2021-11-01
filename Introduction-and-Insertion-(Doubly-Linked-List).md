@@ -151,6 +151,7 @@ void append(Node** head_ref, int new_data)
 }
 ```
 Six of the above 7 steps are same as [the 6 steps used for inserting after a given node in singly linked list](https://github.com/Dieptranivsr/DroneIVSR/wiki/Inserting-a-node). The one extra step is needed to change previous pointer of new node.
+
 **4) Add a node before a given node:**
  
 **Steps**
