@@ -31,7 +31,7 @@
             1. [Binary Search on Singly Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/Binary-Search-on-Singly-Linked-List)
             1. [Find the middle of a given linked list](https://github.com/Dieptranivsr/DroneIVSR/wiki/Find-the-middle-of-a-given-linked-list)
         1. [Inserting a node](https://github.com/Dieptranivsr/DroneIVSR/wiki/Inserting-a-node)
-            1. [How to write C functions that modify head pointer of aLinked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-to-write-C-functions-that-modify-head-pointer-of-a-Linked-List%3F)
+            1. [How to write C functions that modify head pointer of a Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-to-write-C-functions-that-modify-head-pointer-of-a-Linked-List%3F)
         1. [Deleting a node](https://github.com/Dieptranivsr/DroneIVSR/wiki/Deleting-a-node-(-Linked-list))
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
