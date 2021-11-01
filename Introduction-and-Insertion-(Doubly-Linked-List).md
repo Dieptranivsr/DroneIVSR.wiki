@@ -160,7 +160,7 @@ Let the pointer to this given node be `next_node` and the data of the new node t
 1. Check if the `next_node` is `NULL` or `not`. If it's `NULL`, return from the function because any new node can not be added before a `NULL`
 2. Allocate memory for the new node, let it be called `new_node`
 3. Set `new_node->data = new_data`
-4. Set the previous pointer of this new_node as the previous node of the next_node, `new_node->prev = next_node->prev`
+4. Set the previous pointer of this `new_node` as the previous node of the `next_node`, `new_node->prev = next_node->prev`
 5. Set the previous pointer of the `next_node` as the `new_node`, `next_node->prev = new_node`
 6. Set the next pointer of this `new_node` as the `next_node`, `new_node->next = next_node`;
 7. If the previous node of the `new_node` is `not NULL`, then set the next pointer of this previous node as `new_node`, `new_node->prev->next = new_node`
