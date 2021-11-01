@@ -1,3 +1,47 @@
 Welcome to the DroneIVSR wiki!
 
 Share tip code in python and c++ !
+
+# Getting Started with tdbot
+
+<details>
+<summary><big>Table of Contents :point_left:</big></summary>
+<!-- MarkdownTOC -->
+
+1. [Ubuntu](#ubuntu)
+    1. [Make all the Python scripts executable](https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable)
+    1. [Alternative default is python 3](https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3)
+
+1. [Github](#github)
+    1. [Command Line Github](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
+
+1. [C++](#c++)
+    1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array)
+    1. [Templates](#templates)
+        1. [How do templates work](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates)
+        1. [Templates and Static variables](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates-and-Static-variables)
+        1. [Templates and Default Arguments](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates-and-Default-Arguments)
+        1. [Implementing Stack Using Class Templates](https://github.com/Dieptranivsr/DroneIVSR/wiki/Implementing-Stack-Using-Class-Templates)
+        1. [Overloading function templates](https://github.com/Dieptranivsr/DroneIVSR/wiki/Overloading-function-templates)
+    1. [Hashing](#hashing)
+        1. [Introduction](https://github.com/Dieptranivsr/DroneIVSR/wiki/Introduction-(Hashing))
+        1. [Index Mapping](https://github.com/Dieptranivsr/DroneIVSR/wiki/Index-Mapping-(or-Trivial-Hashing)-with-negatives-allowed)
+        1. [Separate Chaining](https://github.com/Dieptranivsr/DroneIVSR/wiki/Separate-Chaining)
+            1. [Hashtable using Singly Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/Program-for-hashing-with-chaining)
+            1. [Hashtables Chaining with Doubly Linked Lists](https://github.com/Dieptranivsr/DroneIVSR/wiki/Hashtables-Chaining-with-Doubly-Linked-Lists)
+        1. [Open Addressing](https://github.com/Dieptranivsr/DroneIVSR/wiki/Open-Addressing)
+    1. [Linked List](#linked-list)
+        1. [Introduction](https://github.com/Dieptranivsr/DroneIVSR/wiki/Introduction-(Linked-List))
+            1. [Binary Search on Singly Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/Binary-Search-on-Singly-Linked-List)
+            1. [Find the middle of a given linked list](https://github.com/Dieptranivsr/DroneIVSR/wiki/Find-the-middle-of-a-given-linked-list)
+        1. [Inserting a node](https://github.com/Dieptranivsr/DroneIVSR/wiki/Inserting-a-node)
+            1. [How to write C functions that modify head pointer of a Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-to-write-C-functions-that-modify-head-pointer-of-a-Linked-List%3F)
+        1. [Deleting a node](https://github.com/Dieptranivsr/DroneIVSR/wiki/Deleting-a-node-(-Linked-list))
+1. [Python](#python)
+    1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
+
+1. [Android](#android)
+    1. [Could not start AVD](https://github.com/Dieptranivsr/DroneIVSR/wiki/Could-not-start-AVD)
+
+<!-- /MarkdownTOC -->
+</details>
