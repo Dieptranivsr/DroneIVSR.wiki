@@ -106,7 +106,7 @@ Five of the above steps step process are same as [the 5 steps used for inserting
 
 **3) Add a node at the end: (7 steps process)**
 
-The new node is always added after the last node of the given Linked List. For example if the given DLL is `510152025` and we add an item 30 at the end, then the DLL becomes `51015202530`.
+The new node is always added after the last node of the given Linked List. For example if the given DLL is `5 10 15 20 25` and we add an item 30 at the end, then the DLL becomes `5 10 15 20 25 30`.
 
 Since a Linked List is typically represented by the head of it, we have to traverse the list till end and then change the next of last node to new node.
 ![DLL_add_end1](https://user-images.githubusercontent.com/69444682/139703811-a2220fc5-7c23-4e41-818f-071f1eda455f.png)
