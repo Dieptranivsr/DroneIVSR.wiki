@@ -35,7 +35,7 @@ A node can be added in four ways
 
 **1) Add a node at the front: (A 5 steps process)**
 
-The new node is always added before the head of the given Linked List. And newly added node becomes the new head of DLL. For example if the given Linked List is 10152025 and we add an item 5 at the front, then the Linked List becomes 510152025. Let us call the function that adds at the front of the list is push(). The push() must receive a pointer to the head pointer, because push must change the head pointer to point to the new node (See this)
+The new node is always added before the head of the given Linked List. And newly added node becomes the new head of DLL. For example if the given Linked List is 10152025 and we add an item 5 at the front, then the Linked List becomes 510152025. Let us call the function that adds at the front of the list is push(). The push() must receive a pointer to the head pointer, because push must change the head pointer to point to the new node (See [this](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-to-write-C-functions-that-modify-head-pointer-of-a-Linked-List%3F))
 ![DLL_add_front1](https://user-images.githubusercontent.com/69444682/139702576-a98b276e-bbd3-452e-a275-f500e6f21b1c.png)
 
 ```c++
@@ -149,7 +149,7 @@ void append(Node** head_ref, int new_data)
 	return;
 }
 ```
-Six of the above 7 steps are same as the 6 steps used for inserting after a given node in singly linked list. The one extra step is needed to change previous pointer of new node.
+Six of the above 7 steps are same as [the 6 steps used for inserting after a given node in singly linked list](https://github.com/Dieptranivsr/DroneIVSR/wiki/Inserting-a-node). The one extra step is needed to change previous pointer of new node.
 **4) Add a node before a given node:**
  
 **Steps**
@@ -159,10 +159,10 @@ Let the pointer to this given node be next_node and the data of the new node to 
 2. Allocate memory for the new node, let it be called `new_node`
 3. Set `new_node->data = new_data`
 4. Set the previous pointer of this new_node as the previous node of the next_node, `new_node->prev = next_node->prev`
-5. Set the previous pointer of the next_node as the new_node, `next_node->prev = new_node`
-6. Set the next pointer of this new_node as the next_node, `new_node->next = next_node`;
-7. If the previous node of the new_node is not NULL, then set the next pointer of this previous node as new_node, `new_node->prev->next = new_node`
-8. Else, if the prev of new_node is NULL, it will be the new head node. So, make `(*head_ref) = new_node`.
+5. Set the previous pointer of the `next_node` as the `new_node`, `next_node->prev = new_node`
+6. Set the next pointer of this `new_node` as the `next_node`, `new_node->next = next_node`;
+7. If the previous node of the `new_node` is `not NULL`, then set the next pointer of this previous node as `new_node`, `new_node->prev->next = new_node`
+8. Else, if the prev of `new_node` is NULL, it will be the new head node. So, make `(*head_ref) = new_node`.
 ![5-55-300x100](https://user-images.githubusercontent.com/69444682/139704253-ca778ad2-4d5a-4c94-bf0e-2bf1abe38ccd.png)
 Below is the implementation of the above approach: 
 ```c++
