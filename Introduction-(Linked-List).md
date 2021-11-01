@@ -92,12 +92,12 @@ int main()
     pointer of the first block points to second.
     So they both are linked.
 
-    head		 second		 third
-    	|			 |			 |
-    	|			 |			 |
-    +---+---+	 +----+----+	 +-----+----+
-    | 1 | o----->| # | # |	 | # | # |
-    +---+---+	 +----+----+	 +-----+----+	
+    head	 second             third
+    	|	       |                |
+    	|	       |	        |
+    +---+---+	  +----+----+	  +-----+----+
+    | 1 | o------>| # | # |	  | # | # |
+    +---+---+	  +----+----+	  +-----+----+	
     */
     // assign data to second node
     second->data = 2;
@@ -110,12 +110,12 @@ int main()
     pointer of the second block points to the third
     block. So all three blocks are linked.
 	
-    head		 second		 third
-    	|			 |			 |
-    	|			 |			 |
-    +---+---+	 +---+---+	 +----+----+
-    | 1 | o----->| 2 | o-----> | # | # |
-    +---+---+	 +---+---+	 +----+----+	 */
+    head	 second		 third
+    	|	      |		     |
+    	|	      |		     |
+    +---+---+	  +---+---+	+----+----+
+    | 1 | o------>| 2 | o----->| # | # |
+    +---+---+	  +---+---+	+----+----+	 */
 
     third->data = 3; // assign data to third node
     third->next = NULL;
