@@ -102,7 +102,6 @@ int main(){
 
 Initialize mid element as head and initialize a counter as 0. Traverse the list from head, while traversing increment the counter and change mid to mid->next whenever the counter is odd. So the mid will move only half of the total length of the list.
 
-Thanks to Narendra Kangralkar for suggesting this method.
 ```c++
 #include <bits/stdc++.h>
 using namespace std;
