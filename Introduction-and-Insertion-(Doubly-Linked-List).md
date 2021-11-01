@@ -202,8 +202,7 @@ void push(struct Node** head_ref, int new_data)
 
 /* Given a node as next_node, insert a new node before the
 * given node */
-void insertBefore(struct Node** head_ref,
-				struct Node* next_node, int new_data)
+void insertBefore(struct Node** head_ref, struct Node* next_node, int new_data)
 {
 	/*1. check if the given next_node is NULL */
 	if (next_node == NULL) {
@@ -286,6 +285,7 @@ int main()
    6 7 5 1 9 
 ```
 **A complete working program to test above functions.**
+
 Following is complete program to test above functions.  
 ```c++
 // A complete working C++ program to
