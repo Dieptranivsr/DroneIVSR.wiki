@@ -38,4 +38,6 @@ The n'th person should have a birthday which is not same as any of the earlier c
 
 **Approximation of above expression**
 
-The above expression can be approximated using Taylor’s Series. 
+The above expression can be approximated using Taylor’s Series.
+
+![formula](https://render.githubusercontent.com/render/math?math=e^{i \pi} = -1)
