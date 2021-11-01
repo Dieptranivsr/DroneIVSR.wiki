@@ -26,6 +26,8 @@
             1. [Hashtable using Singly Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/Program-for-hashing-with-chaining)
             1. [Hashtables Chaining with Doubly Linked Lists](https://github.com/Dieptranivsr/DroneIVSR/wiki/Hashtables-Chaining-with-Doubly-Linked-Lists)
         1. [Open Addressing](https://github.com/Dieptranivsr/DroneIVSR/wiki/Open-Addressing)
+    1. [Linked List](#linked-list)
+        1. [Introduction](https://github.com/Dieptranivsr/DroneIVSR/wiki/Introduction-(Linked-List))
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
 
