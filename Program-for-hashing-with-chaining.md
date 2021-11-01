@@ -60,7 +60,7 @@ void Hash::deleteItem(int key)
     int index = hashFunction(key);
 
     // find the key in (index)th list
-    list <int> :: iterator I;
+    list <int> :: iterator i;
     for (i = table[index].begin();
         i != table[index].end(); i++) {
     if (*i == key)
@@ -75,8 +75,8 @@ if (i != table[index].end())
 // function to display hash table
 void Hash::displayHash() {
     for (int i = 0; i < BUCKET; i++) {
-        cout << I;
-        for (auto x : table[I])
+        cout << i;
+        for (auto x : table[i])
             cout << " --> " << x;
         cout << endl;
     }
