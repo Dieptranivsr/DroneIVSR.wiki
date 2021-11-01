@@ -39,5 +39,3 @@ The n'th person should have a birthday which is not same as any of the earlier c
 **Approximation of above expression**
 
 The above expression can be approximated using Taylor’s Series.
-
-![This is an image](https://github.com/Dieptranivsr/DroneIVSR/blob/master/media/quicklatex.com-f48bfba199a49261b2eeac98fdd27c6f_l3.svg)
