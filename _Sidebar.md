@@ -35,7 +35,7 @@
     1. [Doubly Linked List](#doubly-linked-list)
         1. [Introduction and Insertion](https://github.com/Dieptranivsr/DroneIVSR/wiki/Introduction-and-Insertion-(Doubly-Linked-List))
             1. [XOR Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/XOR-Linked-List-%E2%80%93-A-Memory-Efficient-Doubly-Linked-List---Part-2#linked-list)
-            1. [XOR Linked List - Part 2](#f)
+            1. [XOR Linked List - Part 2](https://github.com/Dieptranivsr/DroneIVSR/wiki/XOR-Linked-List-%E2%80%93-A-Memory-Efficient-Doubly-Linked-List---Part-2)
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
 
