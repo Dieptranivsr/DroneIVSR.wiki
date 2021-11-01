@@ -1,7 +1,5 @@
-# Getting Started with tdbot
-
 <details>
-<summary><big>Table of Contents :point_left:</big></summary>
+<summary><b>Table of Contents :point_left:</b></summary>
 <!-- MarkdownTOC -->
 
 1. [Ubuntu](#ubuntu)
