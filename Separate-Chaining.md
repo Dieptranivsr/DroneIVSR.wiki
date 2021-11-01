@@ -4,7 +4,7 @@ Since a hash function gets us a small number for a key which is a big integer or
 
 **What are the chances of collisions with large table?**
 
-Collisions are very likely even if we have big table to store keys. An important observation is Birthday Paradox. With only 23 persons, the probability that two people have the same birthday is 50%. 
+Collisions are very likely even if we have big table to store keys. An important observation is [Birthday Paradox](https://github.com/Dieptranivsr/DroneIVSR/wiki/Birthday-Paradox). With only 23 persons, the probability that two people have the same birthday is 50%. 
 
 **How to handle Collisions?**
 
