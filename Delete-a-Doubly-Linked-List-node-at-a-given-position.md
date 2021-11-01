@@ -2,6 +2,7 @@ Given a doubly linked list and a position n. The task is to delete the node at t
 
 Initial doubly linked list
 ![dll4](https://user-images.githubusercontent.com/69444682/139711248-e08b5e20-3a09-4392-bbae-833374d532eb.jpg)
+
 Doubly Linked List after deletion of node at position n = 2
 ![dll5](https://user-images.githubusercontent.com/69444682/139711289-bdb1cc0f-896a-402c-9a1a-342f6e3772c1.jpg)
 **Approach:** Following are the steps:
