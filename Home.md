@@ -2,10 +2,8 @@ Welcome to the DroneIVSR wiki!
 
 Share tip code in python and c++ !
 
-# Getting Started with tdbot
-
 <details>
-<summary><big>Table of Contents :point_left:</big></summary>
+<summary><big>Getting Started with tdbot :point_left:</big></summary>
 <!-- MarkdownTOC -->
 
 1. [Ubuntu](#ubuntu)
