@@ -35,7 +35,7 @@ A node can be added in four ways
 
 **1) Add a node at the front: (A 5 steps process)**
 
-The new node is always added before the head of the given Linked List. And newly added node becomes the new head of DLL. For example if the given Linked List is `10152025` and we add an item 5 at the front, then the Linked List becomes `510152025`. Let us call the function that adds at the front of the list is `push()`. The `push()` must receive a pointer to the head pointer, because push must change the head pointer to point to the new node (See [this](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-to-write-C-functions-that-modify-head-pointer-of-a-Linked-List%3F))
+The new node is always added before the head of the given Linked List. And newly added node becomes the new head of DLL. For example if the given Linked List is `10 15 20 25` and we add an item 5 at the front, then the Linked List becomes `5 10 15 20 25`. Let us call the function that adds at the front of the list is `push()`. The `push()` must receive a pointer to the head pointer, because push must change the head pointer to point to the new node (See [this](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-to-write-C-functions-that-modify-head-pointer-of-a-Linked-List%3F))
 ![DLL_add_front1](https://user-images.githubusercontent.com/69444682/139702576-a98b276e-bbd3-452e-a275-f500e6f21b1c.png)
 
 ```c++
