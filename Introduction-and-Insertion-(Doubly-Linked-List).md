@@ -164,7 +164,9 @@ Let the pointer to this given node be next_node and the data of the new node to 
 6. Set the next pointer of this `new_node` as the `next_node`, `new_node->next = next_node`;
 7. If the previous node of the `new_node` is `not NULL`, then set the next pointer of this previous node as `new_node`, `new_node->prev->next = new_node`
 8. Else, if the prev of `new_node` is NULL, it will be the new head node. So, make `(*head_ref) = new_node`.
+
 ![5-55-300x100](https://user-images.githubusercontent.com/69444682/139704253-ca778ad2-4d5a-4c94-bf0e-2bf1abe38ccd.png)
+
 Below is the implementation of the above approach: 
 ```c++
 // A complete working C++ program to demonstrate all
