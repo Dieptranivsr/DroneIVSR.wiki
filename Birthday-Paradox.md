@@ -38,4 +38,61 @@ The n'th person should have a birthday which is not same as any of the earlier c
 
 **Approximation of above expression**
 
-The above expression can be approximated using Taylor’s Series.
+![Screenshot from 2021-11-01 09-29-22](https://user-images.githubusercontent.com/69444682/139613365-92f0d7a6-6a8c-4bfc-b20c-6a967e825893.png)
+
+**Implementation of approximate formula.**
+
+The following is program to approximate number of people for a given probability. 
+
+```c++
+// C++ program to approximate number of people in Birthday Paradox
+// problem
+#include <cmath>
+#include <iostream>
+using namespace std;
+
+// Returns approximate number of people for a given probability
+int find(double p)
+{
+    return ceil(sqrt(2*365*log(1/(1-p))));
+}
+
+int main()
+{
+    cout << find(0.70);
+}
+```
+Output:
+```
+    30
+```
+**Applications:**
+1) Birthday Paradox is generally discussed with hashing to show importance of collision handling even for a small set of keys. 
+2) Birthday Attack
+Below is an alternate implementation in C language : 
+```c++
+#include<stdio.h>
+int main(){
+    // Assuming non-leap year
+    float num = 365;
+
+    float denom = 365;
+    float pr;
+    int n = 0;
+    printf("Probability to find : ");
+    scanf("%f", &pr);
+
+    float p = 1;
+    while (p > pr){
+        p *= (num/denom);
+        num--;
+        n++;
+    }
+
+    printf("\nTotal no. of people out of which");
+    printf("there is %0.1f probability that two of them ");
+    printf("have same birthdays is %d ", p, n);
+
+    return 0;
+}
+```
