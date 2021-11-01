@@ -16,7 +16,7 @@ void addXtoList(struct Node *node, int x)
 	}
 }	
 ```
-2) **Functions that modify the head pointer:**
+**2) Functions that modify the head pointer:**
 
 Examples include, inserting a node at the beginning (head pointer is always modified in this function), inserting a node at the end (head pointer is modified only when the first node is being inserted), deleting a given node (head pointer is modified when the deleted node is first node). There may be different ways to update the head pointer in these functions. Let us discuss these ways using following simple problem:
 
@@ -29,7 +29,7 @@ Algorithm to solve the problem is a simple 3 step process:
 
 Following are different ways to update head pointer in `deleteFirst()` so that the list is updated everywhere.
 
-2.1) *Make head pointer global*: We can make the head pointer global so that it can be accessed and updated in our function. Following is C code that uses global head pointer.
+**2.1)** *Make head pointer global*: We can make the head pointer global so that it can be accessed and updated in our function. Following is C code that uses global head pointer.
 ```c++
 // global head pointer
 struct Node *head = NULL;
@@ -57,7 +57,7 @@ b) If there are multiple linked lists, then multiple global head pointers with d
 
 See [this](http://wiki.c2.com/?GlobalVariablesAreBad) to know all reasons why should we avoid global variables in our projects.
 
-2.2) *Return head pointer*: We can write `deleteFirst()` in such a way that it returns the modified head pointer. Whoever is using this function, have to use the returned value to update the head node.
+**2.2)** *Return head pointer*: We can write `deleteFirst()` in such a way that it returns the modified head pointer. Whoever is using this function, have to use the returned value to update the head node.
 ```c++
 // function to delete first node: uses approach 2.2
 // See http://ideone.com/P5oLe for complete program and output
@@ -83,7 +83,7 @@ This approach is much better than the previous 1. There is only one issue with t
     head = deleteFirst(head); // proper use of deleteFirst()
     deleteFirst(head); // improper use of deleteFirst(), allowed by compiler
 ```
-2.3) *Use Double Pointer:* This approach follows the simple C rule: if you want to modify local variable of one function inside another function, pass pointer to that variable. So we can pass pointer to the head pointer to modify the head pointer in our `deleteFirst()` function.
+**2.3)** *Use Double Pointer:* This approach follows the simple C rule: if you want to modify local variable of one function inside another function, pass pointer to that variable. So we can pass pointer to the head pointer to modify the head pointer in our `deleteFirst()` function.
 ```c++
 // function to delete first node: uses approach 2.3
 // See http://ideone.com/9GwTb for complete program and output
