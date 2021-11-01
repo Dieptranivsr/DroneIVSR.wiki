@@ -20,7 +20,7 @@ void addXtoList(struct Node *node, int x)
 
 Examples include, inserting a node at the beginning (head pointer is always modified in this function), inserting a node at the end (head pointer is modified only when the first node is being inserted), deleting a given node (head pointer is modified when the deleted node is first node). There may be different ways to update the head pointer in these functions. Let us discuss these ways using following simple problem:
 
-*"Given a linked list, write a function deleteFirst() that deletes the first node of a given linked list. For example, if the list is 1->2->3->4, then it should be modified to 2->3->4"*
+*"Given a linked list, write a function deleteFirst() that deletes the first node of a given linked list. For example, if the list is `1->2->3->4`, then it should be modified to `2->3->4`"*
 
 Algorithm to solve the problem is a simple 3 step process: 
 (a) Store the head pointer 
@@ -29,3 +29,77 @@ Algorithm to solve the problem is a simple 3 step process:
 
 Following are different ways to update head pointer in `deleteFirst()` so that the list is updated everywhere.
 
+2.1) *Make head pointer global*: We can make the head pointer global so that it can be accessed and updated in our function. Following is C code that uses global head pointer.
+```c++
+// global head pointer
+struct Node *head = NULL;
+
+// function to delete first node: uses approach 2.1
+// See http://ideone.com/ClfQB for complete program and output
+void deleteFirst()
+{
+	if(head != NULL)
+	{
+	// store the old value of head pointer	
+	struct Node *temp = head;
+		
+	// Change head pointer to point to next node
+	head = head->next;
+
+	// delete memory allocated for the previous head node
+	free(temp);
+	}
+}
+```
+This is not a recommended way as it has many problems like following:
+a) head is globally accessible, so it can be modified anywhere in your project and may lead to unpredictable results.
+b) If there are multiple linked lists, then multiple global head pointers with different names are needed.
+
+See [this](http://wiki.c2.com/?GlobalVariablesAreBad) to know all reasons why should we avoid global variables in our projects.
+
+2.2) *Return head pointer*: We can write `deleteFirst()` in such a way that it returns the modified head pointer. Whoever is using this function, have to use the returned value to update the head node.
+```c++
+// function to delete first node: uses approach 2.2
+// See http://ideone.com/P5oLe for complete program and output
+struct Node *deleteFirst(struct Node *head)
+{
+	if(head != NULL)
+	{
+	// store the old value of head pointer
+	struct Node *temp = head;
+
+	// Change head pointer to point to next node
+	head = head->next;
+
+	// delete memory allocated for the previous head node
+	free(temp);
+	}
+
+	return head;
+}
+```
+This approach is much better than the previous 1. There is only one issue with this, if user misses to assign the returned value to head, then things become messy. C/C++ compilers allows to call a function without assigning the returned value.
+```c++
+    head = deleteFirst(head); // proper use of deleteFirst()
+    deleteFirst(head); // improper use of deleteFirst(), allowed by compiler
+```
+2.3) *Use Double Pointer:* This approach follows the simple C rule: if you want to modify local variable of one function inside another function, pass pointer to that variable. So we can pass pointer to the head pointer to modify the head pointer in our `deleteFirst()` function.
+```c++
+// function to delete first node: uses approach 2.3
+// See http://ideone.com/9GwTb for complete program and output
+void deleteFirst(struct Node **head_ref)
+{
+	if(*head_ref != NULL)
+	{
+	// store the old value of pointer to head pointer
+	struct Node *temp = *head_ref;
+
+	// Change head pointer to point to next node
+	*head_ref = (*head_ref)->next;
+
+	// delete memory allocated for the previous head node
+	free(temp);
+	}
+}
+```
+This approach seems to be the best among all three as there are less chances of having problems.
