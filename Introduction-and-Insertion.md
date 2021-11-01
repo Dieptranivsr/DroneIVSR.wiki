@@ -2,7 +2,7 @@ A **Doubly Linked List** (DLL) contains an extra pointer, typically called previ
 
 ![DLL1](https://user-images.githubusercontent.com/69444682/139702078-f59b425f-c3c5-4454-8cd9-1519f073088e.png)
 
-Following is representation of a DLL node in C++ language.
+Following is representation of a DLL node in `C++ language`.
 ```c++
 /* Node of a doubly linked list */
 class Node
@@ -35,7 +35,7 @@ A node can be added in four ways
 
 **1) Add a node at the front: (A 5 steps process)**
 
-The new node is always added before the head of the given Linked List. And newly added node becomes the new head of DLL. For example if the given Linked List is 10152025 and we add an item 5 at the front, then the Linked List becomes 510152025. Let us call the function that adds at the front of the list is push(). The push() must receive a pointer to the head pointer, because push must change the head pointer to point to the new node (See [this](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-to-write-C-functions-that-modify-head-pointer-of-a-Linked-List%3F))
+The new node is always added before the head of the given Linked List. And newly added node becomes the new head of DLL. For example if the given Linked List is `10152025` and we add an item 5 at the front, then the Linked List becomes `510152025`. Let us call the function that adds at the front of the list is `push()`. The `push()` must receive a pointer to the head pointer, because push must change the head pointer to point to the new node (See [this](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-to-write-C-functions-that-modify-head-pointer-of-a-Linked-List%3F))
 ![DLL_add_front1](https://user-images.githubusercontent.com/69444682/139702576-a98b276e-bbd3-452e-a275-f500e6f21b1c.png)
 
 ```c++
@@ -65,7 +65,8 @@ void push(Node** head_ref, int new_data)
 }		
 ```
 Four steps of the above five steps are same as [the 4 steps used for inserting at the front in singly linked list](https://github.com/Dieptranivsr/DroneIVSR/wiki/Inserting-a-node). The only extra step is to change previous of head.
-2) Add a node after a given node.: (A 7 steps process) 
+
+**2) Add a node after a given node.: (A 7 steps process)**
 
 We are given pointer to a node as prev_node, and the new node is inserted after the given node.
 ![DLL_add_middle1](https://user-images.githubusercontent.com/69444682/139702852-11347232-8778-4c27-883c-12dc612d3317.png)
@@ -105,7 +106,7 @@ Five of the above steps step process are same as [the 5 steps used for inserting
 
 **3) Add a node at the end: (7 steps process)**
 
-The new node is always added after the last node of the given Linked List. For example if the given DLL is 510152025 and we add an item 30 at the end, then the DLL becomes 51015202530.
+The new node is always added after the last node of the given Linked List. For example if the given DLL is `510152025` and we add an item 30 at the end, then the DLL becomes `51015202530`.
 
 Since a Linked List is typically represented by the head of it, we have to traverse the list till end and then change the next of last node to new node.
 ![DLL_add_end1](https://user-images.githubusercontent.com/69444682/139703811-a2220fc5-7c23-4e41-818f-071f1eda455f.png)
