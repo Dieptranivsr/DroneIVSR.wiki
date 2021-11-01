@@ -156,8 +156,8 @@ Six of the above 7 steps are same as [the 6 steps used for inserting after a giv
  
 **Steps**
 
-Let the pointer to this given node be next_node and the data of the new node to be added as new_data. 
-1. Check if the next_node is NULL or not. If it's NULL, return from the function because any new node can not be added before a NULL
+Let the pointer to this given node be `next_node` and the data of the new node to be added as `new_data`. 
+1. Check if the `next_node` is `NULL` or `not`. If it's `NULL`, return from the function because any new node can not be added before a `NULL`
 2. Allocate memory for the new node, let it be called `new_node`
 3. Set `new_node->data = new_data`
 4. Set the previous pointer of this new_node as the previous node of the next_node, `new_node->prev = next_node->prev`
