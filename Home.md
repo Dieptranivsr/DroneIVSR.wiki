@@ -35,6 +35,7 @@ Share tip code in python and c++ !
         1. [Inserting a node](https://github.com/Dieptranivsr/DroneIVSR/wiki/Inserting-a-node)
             1. [How to write C functions that modify head pointer of a Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-to-write-C-functions-that-modify-head-pointer-of-a-Linked-List%3F)
         1. [Deleting a node](https://github.com/Dieptranivsr/DroneIVSR/wiki/Deleting-a-node-(-Linked-list))
+        1. [Write a function to delete a Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/Write-a-function-to-delete-a-Linked-List)
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
 
