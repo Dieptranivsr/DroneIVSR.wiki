@@ -19,7 +19,7 @@ void addXtoList(struct Node *node, int x)
 2) **Functions that modify the head pointer:**
 
 Examples include, inserting a node at the beginning (head pointer is always modified in this function), inserting a node at the end (head pointer is modified only when the first node is being inserted), deleting a given node (head pointer is modified when the deleted node is first node). There may be different ways to update the head pointer in these functions. Let us discuss these ways using following simple problem:
-```
+
 *"Given a linked list, write a function deleteFirst() that deletes the first node of a given linked list. For example, if the list is 1->2->3->4, then it should be modified to 2->3->4"*
 
 Algorithm to solve the problem is a simple 3 step process: 
