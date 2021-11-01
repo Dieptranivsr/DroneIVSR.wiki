@@ -28,9 +28,9 @@
         1. [Open Addressing](https://github.com/Dieptranivsr/DroneIVSR/wiki/Open-Addressing)
     1. [Linked List](#linked-list)
         1. [Introduction](https://github.com/Dieptranivsr/DroneIVSR/wiki/Introduction-(Linked-List))
-        1. [Inserting a node](https://github.com/Dieptranivsr/DroneIVSR/wiki/Inserting-a-node)
             1. [Binary Search on Singly Linked List](https://github.com/Dieptranivsr/DroneIVSR/wiki/Binary-Search-on-Singly-Linked-List)
             1. [Find the middle of a given linked list](https://github.com/Dieptranivsr/DroneIVSR/wiki/Find-the-middle-of-a-given-linked-list)
+        1. [Inserting a node](https://github.com/Dieptranivsr/DroneIVSR/wiki/Inserting-a-node)
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
 
