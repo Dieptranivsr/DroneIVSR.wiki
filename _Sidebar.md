@@ -11,7 +11,7 @@
 
 1. [C++](#c++)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array)
-    1. [Assigns the given value to the elements in the range [first, last) vector](https://github.com/Dieptranivsr/DroneIVSR/wiki/Assigns-the-given-value-to-the-elements-in-the-range-%5Bfirst,-last)---vector)
+    1. [Assigns the given value to the elements in the range (vector)](https://github.com/Dieptranivsr/DroneIVSR/wiki/Assigns-the-given-value-to-the-elements-in-the-range-(vector))
     1. [Templates](#templates)
         1. [How do templates work](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates)
         1. [Templates and Static variables](https://github.com/Dieptranivsr/DroneIVSR/wiki/Templates-and-Static-variables)
