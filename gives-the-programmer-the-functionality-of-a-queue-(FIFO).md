@@ -8,8 +8,6 @@ Queues are a type of container adaptors which operate in a first in first out (F
 5. `queue::front()` and `queue::back()` in C++ STL– `front()` function returns a reference to the first element of the queue. `back()` function returns a reference to the last element of the queue.
 6. `push(g)` and `pop()` – `push()` function adds the element 'g' at the end of the queue. `pop()` function deletes the first element of the queue.
 
-
-
 ```c++
 // CPP code to illustrate
 // Queue in Standard Template Library (STL)
@@ -50,4 +48,13 @@ int main()
 
 	return 0;
 }
+```
+**Output**
+```
+  The queue gquiz is :     10    20    30
+
+  gquiz.size() : 3
+  gquiz.front() : 10
+  gquiz.back() : 30
+  gquiz.pop() :     20    30
 ```
