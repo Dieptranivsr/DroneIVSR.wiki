@@ -1,6 +1,8 @@
+```shell
 dieptran@dt:~$ rostopic list -v
-
-Published topics:
+```
+## Published topics:
+```
  * /mavros/debug_value/named_value_float [mavros_msgs/DebugValue] 1 publisher
  * /mavros/manual_control/control [mavros_msgs/ManualControl] 1 publisher
  * /geometric_controller/path [nav_msgs/Path] 1 publisher
@@ -132,8 +134,9 @@ Published topics:
  * /mavros/mag_calibration/status [std_msgs/UInt8] 1 publisher
  * /mavros/rc/out [mavros_msgs/RCOut] 1 publisher
  * /mavros/debug_value/debug_vector [mavros_msgs/DebugValue] 1 publisher
-
-Subscribed topics:
+```
+## Subscribed topics:
+```
  * /pcl_render_node/cloud [sensor_msgs/PointCloud2] 1 subscriber
  * /mavros/landing_target/pose [geometry_msgs/PoseStamped] 1 subscriber
  * /mavros/actuator_control [mavros_msgs/ActuatorControl] 1 subscriber
@@ -211,3 +214,4 @@ Subscribed topics:
  * /waypoint_generator/waypoints [nav_msgs/Path] 1 subscriber
  * /mavros/setpoint_trajectory/local [trajectory_msgs/MultiDOFJointTrajectory] 1 subscriber
  * /mavros/home_position/set [mavros_msgs/HomePosition] 1 subscriber
+```
