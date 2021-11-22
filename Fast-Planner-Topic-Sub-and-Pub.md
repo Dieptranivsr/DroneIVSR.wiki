@@ -1,6 +1,7 @@
 dieptran@dt:~$ rostopic list -v
 
 Published topics:
+```
  * /pcl_render_node/cloud [sensor_msgs/PointCloud2] 1 publisher
  * /map_generator/global_cloud [sensor_msgs/PointCloud2] 1 publisher
  * /odom_visualization/height [sensor_msgs/Range] 1 publisher
@@ -49,8 +50,9 @@ Published topics:
  * /visual_slam/odom [nav_msgs/Odometry] 1 publisher
  * /so3_cmd [quadrotor_msgs/SO3Command] 1 publisher
  * /sdf_map/depth_cloud [sensor_msgs/PointCloud2] 1 publisher
-
+```
 Subscribed topics:
+```
  * /pcl_render_node/cloud [sensor_msgs/PointCloud2] 1 subscriber
  * /map_generator/global_cloud [sensor_msgs/PointCloud2] 2 subscribers
  * /odom_visualization/robot_array [visualization_msgs/MarkerArray] 1 subscriber
@@ -82,3 +84,4 @@ Subscribed topics:
  * /planning/position_cmd_vis [visualization_msgs/Marker] 1 subscriber
  * /visual_slam/odom [nav_msgs/Odometry] 2 subscribers
  * /so3_cmd [quadrotor_msgs/SO3Command] 1 subscriber
+```
