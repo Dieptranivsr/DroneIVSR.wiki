@@ -2,7 +2,7 @@
 1) Set up Jetpack 46
 2) Install ROS-Melodic
 
-```
+```shell
 ## Install ROS ##
 
 # setup source.list # 
