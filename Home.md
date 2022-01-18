@@ -4,9 +4,9 @@
 2) Install Nano
 ``` 
 $ sudo apt-get install nano
-
+```
 3) Install pip for Python 
-````
+```
 $ sudo apt install python3-pip
 $ pip3 --version
 Output: pip 9.0.1 from /usr/lib/python3/dist-packages (python 3.6)
