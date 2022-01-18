@@ -42,7 +42,7 @@ $ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo 
 # installation #
 $ sudo apt update 
 
-$ sudo apt install ros-melodic-ros-base
+$ sudo apt install ros-melodic-desktop-full
 
 # environment setup #
 $ echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc 
