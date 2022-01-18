@@ -57,6 +57,10 @@ $ sudo rosdep init
 
 $ rosdep update 
 ```
+if it happens error 
+![Screenshot from 2022-01-18 15-49-57](https://user-images.githubusercontent.com/69444682/149904375-795eedb7-16ea-4b13-b733-8ba1aec35f97.png)
+
+----------------------------------------------
 ## Hi, everyone. Welcome to tdbot !
 
 <details>
