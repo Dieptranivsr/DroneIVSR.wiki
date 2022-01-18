@@ -1,5 +1,8 @@
 ## Setup Ubuntu For Fast Planner
 1) Set up Jetpack 46
+```shell
+$ sudo apt-get install ros-melodic-catkin python-catkin-tools 
+```
 2) Install ROS-Melodic
 
 ```shell
