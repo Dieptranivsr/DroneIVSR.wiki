@@ -1,3 +1,6 @@
+## Setup Ubuntu For Fast Planner
+1) Set up Jetpack 46
+
 ## Hi, everyone. Welcome to tdbot !
 
 <details>
