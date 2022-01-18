@@ -15,11 +15,15 @@ $ sudo apt install python-pip
 $ pip --version
 Output: pip 9.0.1 from /usr/lib/python2.7/dist-packages (python 2.7)
 ```
-2) Install Catkin tools
+4) Install Jetson stats
+``` 
+$ sudo -H pip install -U jetson-stats
+```
+5) Install Catkin tools
 ```shell
 $ sudo apt-get install ros-melodic-catkin python-catkin-tools 
 ```
-3) Install ROS-Melodic
+6) Install ROS-Melodic
 
 ```shell
 ## Install ROS ##
