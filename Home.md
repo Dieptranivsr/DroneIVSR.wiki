@@ -19,6 +19,7 @@ Output: pip 9.0.1 from /usr/lib/python2.7/dist-packages (python 2.7)
 ``` 
 $ sudo -H pip install -U jetson-stats
 ```
+Then enable swapfile 8GB
 5) Install Catkin tools
 ```shell
 $ sudo apt-get install ros-melodic-catkin python-catkin-tools 
