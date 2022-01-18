@@ -57,7 +57,14 @@ $ sudo rosdep init
 
 $ rosdep update 
 ```
-if it happens error                     
+if it happens error 
+![Screenshot from 2022-01-18 16-12-40](https://user-images.githubusercontent.com/69444682/149906485-2c94cb40-21ef-4748-a66f-7a12e77b9f46.png)
+Please rerun this package as below (can rerun twice) :
+```
+$ catkin build mutil_map_server
+```
+
+if it happens error             
 ![Screenshot from 2022-01-18 15-49-57](https://user-images.githubusercontent.com/69444682/149904375-795eedb7-16ea-4b13-b733-8ba1aec35f97.png)
 Please correct it as below:
 ```
