@@ -59,6 +59,18 @@ $ sudo rosdep init
 
 $ rosdep update 
 ```
+7) Install Mavros
+
+```shell
+$ sudo apt install ros-melodic-mavros ros-melodic-mavros-msgs ros-melodic-mavros-extras 
+
+$ wget https://raw.githubusercontent.com/mavlink/mavros/master/mavros/scripts/install_geographiclib_datasets.sh 
+
+$ chmod +x install_geographiclib_datasets.sh 
+
+$ sudo ./install_geographiclib_datasets.sh 
+```
+
 #### if it happens error 
 ![Screenshot from 2022-01-18 16-12-40](https://user-images.githubusercontent.com/69444682/149906485-2c94cb40-21ef-4748-a66f-7a12e77b9f46.png)
 Please rerun this package as below (can rerun twice) :
