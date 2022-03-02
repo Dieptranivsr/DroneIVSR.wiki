@@ -6,7 +6,7 @@ Camera: webcam Logitech C310
 Server Desktop: Ubuntu 18.04 
 Jetson Nano: jetpack 46 
 
-1. [1st Step](#1stStep): Check gstreamer packages. 
+[1st Step](#1stStep): Check gstreamer packages. 
 
 When you scan your system for GStreamer, you will find several packages of version 1.18.5. (if you using ubuntu 18.04) already installed.  
  
@@ -16,14 +16,14 @@ There are a few addition plugins you must install before you can stream live vid
 $ sudo apt-get install libx264-dev libjpeg-dev 
 ```
 
-2nd Step: Install other gstreamer packages from Ubuntu Software or use install commands below: 
+[2nd Step](#2ndStep): Install other gstreamer packages from Ubuntu Software or use install commands below: 
 ```shell
 $ sudo apt-get install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-bad1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-doc gstreamer1.0-tools gstreamer1.0-x gstreamer1.0-alsa gstreamer1.0-gl gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio 
 ```
 
 Check Ubuntu Software  
 
-3rd Step: If you build gst-rtsp-server from source , please let follow commands below:   
+[3rd Step](#3rdStep): If you build gst-rtsp-server from source , please let follow commands below:   
 ```shell
 $ sudo apt-get install gtk-doc-tools 
 $ wget https://gstreamer.freedesktop.org/src/gst-rtsp-server/gst-rtsp-server-1.14.5.tar.xz 
