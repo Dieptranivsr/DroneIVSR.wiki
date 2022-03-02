@@ -42,7 +42,7 @@ $ sudo ldconfig
 
 
 # Live Streaming 
-## Check quality video from webcam
+## Check video quality from webcam
 You can see cameras attached to your Jetson Nano with the command:
 ```
 Note for this cases: autovideosink ~= xvimagesink
