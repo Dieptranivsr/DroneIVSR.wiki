@@ -70,8 +70,8 @@ gst-launch-1.0 v4l2src num-buffers=1 ! jpegenc ! filesink location=capture1.jpeg
 ```shell
 # get the IP address of receiver side
 $ hostname -I
-# start the sender (Jetson Nano)
 
+# start the sender (Jetson Nano)
 $ gst-launch-1.0 -v v4l2src device=/dev/video0 num-buffers=-1 ! video/x-raw, width=640, height=480, framerate=30/1 ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.38 port=5200
 
 # start the reciever (Laptop/Desktop)
