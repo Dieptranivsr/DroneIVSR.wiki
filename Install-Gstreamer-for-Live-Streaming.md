@@ -8,7 +8,10 @@ Jetson Nano: jetpack 46
 
 [1st Step](#1stStep): Check gstreamer packages. 
 
-When you scan your system for GStreamer, you will find several packages of version 1.18.5. (if you using ubuntu 18.04) already installed.  
+When you scan your system for GStreamer, you will find several packages of version 1.18.5. (if you using ubuntu 18.04) already installed.
+```shell
+$ dpkg -l | grep gstreamer
+``` 
 ![Screenshot from 2022-03-02 13-52-45](https://user-images.githubusercontent.com/69444682/156381263-07db38fb-2cff-44ab-bd5b-16dc6efa6499.png)
 
 
