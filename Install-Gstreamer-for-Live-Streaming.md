@@ -44,6 +44,9 @@ $ sudo ldconfig
 # Live Streaming 
 ## Check quality video from webcam
 You can see cameras attached to your Jetson Nano with the command:
+```
+Note for this cases: autovideosink ~= xvimagesink
+```
 ```shell
 $ gst-device-monitor-1.0
 ```
@@ -53,6 +56,12 @@ $ gst-device-monitor-1.0
 gst-launch-1.0 filesrc location=./Elecard_about_Tomsk_part2_HEVC_UHD.mp4 ! qtdemux ! queue ! avdec_h265 ! videoconvert ! videoscale ! video/x-raw, width=1980, height=1280 ! xvimagesink
 ```
 ![Video about Tomsk part 2](https://user-images.githubusercontent.com/69444682/156391332-ad5fbaea-34bb-47d8-98c0-b832e0b6bc7a.jpg)
+
+## Show Video from Webcam
+```shell
+gst-launch-1.0 v4l2src device=/dev/video0 ! videoconvert! videoscale ! video/x-raw, width=1280, height=720 ! clockoverlay time-format="%D %H:%M:%S" ! autovideosink
+```
+![Screenshot from 2022-03-02 22-23-02](https://user-images.githubusercontent.com/69444682/156391942-12cee8ea-3584-4ef4-b3fd-9ec58570db03.png)
 
 ## UDP Streaming
 ```shell
