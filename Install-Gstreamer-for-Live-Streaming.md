@@ -77,7 +77,7 @@ $ gst-launch-1.0 -v v4l2src device=/dev/video0 num-buffers=-1 ! video/x-raw, wid
 # start the reciever (Laptop/Desktop)
 $ gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, media=video, clock-rate=90000, payload=96 ! rtpjpegdepay ! jpegdec ! videoconvert ! autovideosink
 ```
-## UDP Streaming
+## TCP Streaming
 ```shell
 # get the IP address of sender side
 $ hostname -I
