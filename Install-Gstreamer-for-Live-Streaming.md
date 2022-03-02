@@ -1,10 +1,9 @@
 # Install Gstreamer 
 
 ## <Master(Receiver Side): Server Desktop – Slave(Sender Side): Jetson Nano> 
-
-Camera: webcam Logitech C310  
-Server Desktop: Ubuntu 18.04 
-Jetson Nano: jetpack 46 
+* Camera: webcam Logitech C310  
+* Server Desktop: Ubuntu 18.04 
+* Jetson Nano: jetpack 46 
 
 [1st Step](#1stStep): Check gstreamer packages. 
 
