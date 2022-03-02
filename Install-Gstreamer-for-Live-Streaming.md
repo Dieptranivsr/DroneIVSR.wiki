@@ -62,7 +62,10 @@ gst-launch-1.0 filesrc location=./Elecard_about_Tomsk_part2_HEVC_UHD.mp4 ! qtdem
 gst-launch-1.0 v4l2src device=/dev/video0 ! videoconvert! videoscale ! video/x-raw, width=1280, height=720 ! timeoverlay halignment=left valignment=bottom text="Time:" shaded-background=true font-desc="Sans, 12" ! clockoverlay halignment=right valignment=bottom shaded-background=true time-format="CLOCK: %D %H:%M:%S" font-desc="Sans, 12" ! autovideosink
 ```
 ![Screenshot from 2022-03-02 22-39-37](https://user-images.githubusercontent.com/69444682/156395226-871885a5-8391-45ae-adbf-e0b66e39b318.png)
-
+## Capture from Webcam
+```shell
+gst-launch-1.0 v4l2src num-buffers=1 ! jpegenc ! filesink location=capture1.jpeg
+```
 ## UDP Streaming
 ```shell
 # get the IP address of receiver side
