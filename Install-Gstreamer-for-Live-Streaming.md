@@ -39,6 +39,12 @@ $ sudo ldconfig
 
 
 # Live Streaming 
+## Check quality video from webcam
+You can see cameras attached to your Jetson Nano with the command:
+```shell
+$ gst-device-monitor-1.0
+```
+![Screenshot from 2022-02-28 18-33-12](https://user-images.githubusercontent.com/69444682/156383528-00f42348-42af-47b8-9b47-e38ee7f9da06.png)
 ## UDP Streaming
 ```shell
 # get the IP address of receiver side
