@@ -9,7 +9,8 @@ Jetson Nano: jetpack 46
 [1st Step](#1stStep): Check gstreamer packages. 
 
 When you scan your system for GStreamer, you will find several packages of version 1.18.5. (if you using ubuntu 18.04) already installed.  
- 
+![Screenshot from 2022-03-02 13-52-45](https://user-images.githubusercontent.com/69444682/156381263-07db38fb-2cff-44ab-bd5b-16dc6efa6499.png)
+
 
 There are a few addition plugins you must install before you can stream live video. Please, follow the commands below. 
 ```shell
@@ -22,7 +23,8 @@ $ sudo apt-get install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libg
 ```
 
 Check Ubuntu Software  
-
+![Screenshot from 2022-03-02 20-32-22](https://user-images.githubusercontent.com/69444682/156381275-57978e89-512d-4d7f-9f3f-e5954f5ae9e1.png)
+![Screenshot from 2022-03-02 20-32-27](https://user-images.githubusercontent.com/69444682/156381310-0973ec98-dd45-4e2c-95d8-ffc43c9d2c19.png)
 [3rd Step](#3rdStep): If you build gst-rtsp-server from source , please let follow commands below:   
 ```shell
 $ sudo apt-get install gtk-doc-tools 
