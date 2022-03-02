@@ -48,6 +48,10 @@ You can see cameras attached to your Jetson Nano with the command:
 $ gst-device-monitor-1.0
 ```
 ![Screenshot from 2022-02-28 18-33-12](https://user-images.githubusercontent.com/69444682/156383528-00f42348-42af-47b8-9b47-e38ee7f9da06.png)
+## Show Video - You can dowload from ![link](https://www.elecard.com/storage/video/Elecard_about_Tomsk_part2_HEVC_UHD.mp4)
+```shell
+gst-launch-1.0 filesrc location=./Elecard_about_Tomsk_part2_HEVC_UHD.mp4 ! qtdemux ! queue ! avdec_h265 ! videoconvert ! videoscale ! video/x-raw, width=1980, height=1280 ! xvimagesink
+```
 ## UDP Streaming
 ```shell
 # get the IP address of receiver side
