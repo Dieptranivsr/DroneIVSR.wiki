@@ -52,6 +52,8 @@ $ gst-device-monitor-1.0
 ```shell
 gst-launch-1.0 filesrc location=./Elecard_about_Tomsk_part2_HEVC_UHD.mp4 ! qtdemux ! queue ! avdec_h265 ! videoconvert ! videoscale ! video/x-raw, width=1980, height=1280 ! xvimagesink
 ```
+![Video about Tomsk part 2](https://user-images.githubusercontent.com/69444682/156391332-ad5fbaea-34bb-47d8-98c0-b832e0b6bc7a.jpg)
+
 ## UDP Streaming
 ```shell
 # get the IP address of receiver side
