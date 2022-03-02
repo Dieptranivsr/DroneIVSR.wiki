@@ -6,7 +6,7 @@ Camera: webcam Logitech C310
 Server Desktop: Ubuntu 18.04 
 Jetson Nano: jetpack 46 
 
-1st Step: Check gstreamer packages. 
+1. [1st Step](#1stStep): Check gstreamer packages. 
 
 When you scan your system for GStreamer, you will find several packages of version 1.18.5. (if you using ubuntu 18.04) already installed.  
  
