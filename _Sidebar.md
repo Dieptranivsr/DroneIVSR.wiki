@@ -5,7 +5,7 @@
 1. [Ubuntu](#ubuntu)
     1. [Make all the Python scripts executable](https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable)
     1. [Alternative default is python 3](https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3)
-
+    1. [Install Gstreamer && Live Streaming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-Gstreamer-for-Live-Streaming)
 1. [Github](#github)
     1. [Command Line Github](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
 
