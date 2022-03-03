@@ -67,6 +67,8 @@ $ gst-launch-1.0 v4l2src num-buffers=1 ! jpegenc ! filesink location=capture1.jp
 ```
 ## Capture from Webcam every 10th frame
 ```shell
+* Because output image captures from webcam - video/x-raw, image/jpeg
+
 * jpeg format
 gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw,framerate=1/10 ! jpegenc ! multifilesink location=file-%02d.jpg
 * png format
