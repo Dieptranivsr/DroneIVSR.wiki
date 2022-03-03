@@ -65,6 +65,10 @@ $ gst-launch-1.0 v4l2src device=/dev/video0 ! videoconvert! videoscale ! video/x
 ```shell
 $ gst-launch-1.0 v4l2src num-buffers=1 ! jpegenc ! filesink location=capture1.jpeg
 ```
+## Capture from Webcam every 10th frame
+```shell
+gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw,framerate=1/10 ! jpegenc ! multifilesink location=file-%02d.jpg
+```
 ## UDP Streaming
 ```shell
 # get the IP address of receiver side
