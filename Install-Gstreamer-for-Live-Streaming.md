@@ -67,7 +67,7 @@ $ gst-launch-1.0 v4l2src num-buffers=1 ! jpegenc ! filesink location=capture1.jp
 ```
 ## Capture from Webcam every 10th frame
 ```shell
-* Because the output image captured from the webcam is in the form of video/x-raw, image/jpeg. 
+* Because the output image captured from the webcam is video/x-raw and image/jpeg format.
 * So you must use extra element( decodebin && videoconvert) to get png images 
 
 * jpeg format
