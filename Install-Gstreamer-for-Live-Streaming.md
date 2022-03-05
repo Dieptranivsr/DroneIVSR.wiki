@@ -128,7 +128,7 @@ $ gst-launch-1.0 -v v4l2src device=/dev/video0 num-buffers=-1 ! video/x-raw,widt
 # start the reciever (Laptop/Desktop)
 $ gst-launch-1.0 tcpclientsrc host=192.168.68.66 port=5000 ! jpegdec ! videoconvert ! autovideosink
 ```
-RTSP Streaming (ERROR - Updating ...)
+RTSP Streaming ERROR_Updating ...
 -------------------------------------
 ```shell
 # get the IP address of sender side
