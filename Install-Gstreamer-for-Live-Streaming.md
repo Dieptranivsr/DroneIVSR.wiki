@@ -38,8 +38,13 @@ $ make
 $ sudo make install 
 $ sudo ldconfig 
 ```
-
-
+# Using Gstreamer
+## Note
+| Command | Description |
+| --- | --- |
+| `gst-launch-1.0` | build and run GStreamer pipelines from the command line |
+| `gst-inspect-1.0` | find out what GStreamer elements you have available and their capabilities |
+| `gst-discoverer-1.0` |  discover the internal structure of media files |
 # Live Streaming 
 ## Check video quality from webcam
 You can see cameras attached to your Jetson Nano with the command:
