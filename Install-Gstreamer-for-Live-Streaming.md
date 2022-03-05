@@ -160,12 +160,12 @@ $ gst-launch-1.0 audiotestsrc num-buffers=1000 ! fakesink sync=false
 ```
 After the pipeline is over, you can see the .dot generated files, and the "*PLAYING_PAUSED*" one is typically used to generate the diagram.
 ```shell
- # ls /tmp
- 0.00.00.972540004-gst-launch.NULL_READY.dot
- 0.00.01.051387461-gst-launch.READY_PAUSED.dot
- 0.00.01.074729712-gst-launch.PAUSED_PLAYING.dot
- 0.00.12.187852589-gst-launch.PLAYING_PAUSED.dot
- 0.00.12.201485839-gst-launch.PAUSED_READY.dot
+$ ls /tmp
+0.00.00.972540004-gst-launch.NULL_READY.dot
+0.00.01.051387461-gst-launch.READY_PAUSED.dot
+0.00.01.074729712-gst-launch.PAUSED_PLAYING.dot
+0.00.12.187852589-gst-launch.PLAYING_PAUSED.dot
+0.00.12.201485839-gst-launch.PAUSED_READY.dot
  etc ...
 ```
 In your host machine, generate the diagram from the dot file
