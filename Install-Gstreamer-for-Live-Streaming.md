@@ -1,5 +1,5 @@
 <details>
-<summary><bb>Table of Contents :point_left:</bb></summary>
+<summary><b>Table of Contents :point_left:</b></summary>
 <!-- MarkdownTOC -->
 
 1. [x] [Install Gstreamer](#install-gstreamer)
