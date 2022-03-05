@@ -32,7 +32,8 @@ $ sudo apt-get install libx264-dev libjpeg-dev
 $ sudo apt-get install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-bad1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-doc gstreamer1.0-tools gstreamer1.0-x gstreamer1.0-alsa gstreamer1.0-gl gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio 
 ```
 
-Check Ubuntu Software  
+Check Ubuntu Software
+---------------------
 ![Screenshot from 2022-03-02 20-32-22](https://user-images.githubusercontent.com/69444682/156381275-57978e89-512d-4d7f-9f3f-e5954f5ae9e1.png)
 ![Screenshot from 2022-03-02 20-32-27](https://user-images.githubusercontent.com/69444682/156381310-0973ec98-dd45-4e2c-95d8-ffc43c9d2c19.png)
 [3rd Step](#3rdStep): If you build gst-rtsp-server from source , please let follow commands below:   
@@ -70,16 +71,19 @@ $ gst-launch-1.0 filesrc location=./Elecard_about_Tomsk_part2_HEVC_UHD.mp4 ! qtd
 ```
 ![Video about Tomsk part 2](https://user-images.githubusercontent.com/69444682/156391332-ad5fbaea-34bb-47d8-98c0-b832e0b6bc7a.jpg)
 
-## Show Video from Webcam
+Show Video from Webcam
+----------------------
 ```shell
 $ gst-launch-1.0 v4l2src device=/dev/video0 ! videoconvert! videoscale ! video/x-raw, width=1280, height=720 ! timeoverlay halignment=left valignment=bottom text="Time:" shaded-background=true font-desc="Sans, 12" ! clockoverlay halignment=right valignment=bottom shaded-background=true time-format="CLOCK: %D %H:%M:%S" font-desc="Sans, 12" ! autovideosink
 ```
 ![Screenshot from 2022-03-02 22-39-37](https://user-images.githubusercontent.com/69444682/156395226-871885a5-8391-45ae-adbf-e0b66e39b318.png)
-## Capture from Webcam
+Capture from Webcam
+-------------------
 ```shell
 $ gst-launch-1.0 v4l2src num-buffers=1 ! jpegenc ! filesink location=capture1.jpeg
 ```
-## Capture from Webcam every 10 second
+Capture from Webcam every 10 second
+-----------------------------------
 | Element  | Description |
 | ------------- | ------------- |
 | `videoconvert` | does raw video format conversion, making sure other elements can understand each other.  
@@ -94,9 +98,11 @@ gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw,framerate
 gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw,framerate=1/10 ! decodebin ! videoconvert ! pngenc  ! multifilesink location=file-%02d.png
 ```
 ![Screenshot from 2022-03-03 23-06-07](https://user-images.githubusercontent.com/69444682/156873099-86a6f97a-c61a-4d02-bd91-87443f663e89.png)
+
 Live streaming
 ==============
-## UDP Streaming
+UDP Streaming
+-------------
 ```shell
 # get the IP address of receiver side
 $ hostname -I
@@ -107,7 +113,8 @@ $ gst-launch-1.0 -v v4l2src device=/dev/video0 num-buffers=-1 ! video/x-raw, wid
 # start the reciever (Laptop/Desktop)
 $ gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, media=video, clock-rate=90000, payload=96 ! rtpjpegdepay ! jpegdec ! videoconvert ! autovideosink
 ```
-## TCP Streaming
+TCP Streaming
+-------------
 ```shell
 # get the IP address of sender side
 $ hostname -I
@@ -118,7 +125,8 @@ $ gst-launch-1.0 -v v4l2src device=/dev/video0 num-buffers=-1 ! video/x-raw,widt
 # start the reciever (Laptop/Desktop)
 $ gst-launch-1.0 tcpclientsrc host=192.168.68.66 port=5000 ! jpegdec ! videoconvert ! autovideosink
 ```
-## RTSP Streaming (ERROR - Updating ...)
+RTSP Streaming (ERROR - Updating ...)
+-------------------------------------
 ```shell
 # get the IP address of sender side
 $ hostname -I
