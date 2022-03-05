@@ -66,6 +66,10 @@ $ gst-launch-1.0 v4l2src device=/dev/video0 ! videoconvert! videoscale ! video/x
 $ gst-launch-1.0 v4l2src num-buffers=1 ! jpegenc ! filesink location=capture1.jpeg
 ```
 ## Capture from Webcam every 10th frame
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
 ```shell
 * Because the output image captured from the webcam is video/x-raw and image/jpeg format.
 * So you must use extra element( decodebin && videoconvert) to get png images. 
