@@ -1,3 +1,4 @@
+<details>
 <summary><b>Table of Contents :point_left:</b></summary>
 <!-- MarkdownTOC -->
 1. [x] [Install Gstreamer](#install-gstreamer)
@@ -9,6 +10,7 @@
    1. [x] [TCP Streaming](#tcp-streaming)
    1. [ ] [RTSP Streaming ERROR Updating](#RTSP-Streaming-ERROR-Updating)
 1. [x] [Generate a Gstreamer pipeline diagram](#generate-a-gstreamer-pipeline-diagram)
+</details>
 
 Install Gstreamer
 ================= 
