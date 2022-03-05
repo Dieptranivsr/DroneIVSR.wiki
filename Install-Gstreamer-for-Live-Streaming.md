@@ -6,7 +6,7 @@
 1. [x] [Live streaming](#live-streaming)
    1. [x] [UDP Streaming](#udp-streaming)
    1. [ ] [TCP Streaming](#tcp-streaming)
-   1. [ ] [RTSP Streaming (ERROR - Updating ...)](#RTSP-Streaming-ERROR-Updating-...)
+   1. [ ] [RTSP Streaming ERROR Updating ...](#RTSP-Streaming-ERROR-Updating-...)
 1. [x] [Generate a Gstreamer pipeline diagram](#generate-a-gstreamer-pipeline-diagram)
 
 Install Gstreamer
