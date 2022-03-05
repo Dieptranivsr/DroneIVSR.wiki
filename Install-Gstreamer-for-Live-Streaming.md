@@ -141,3 +141,30 @@ $ ./test-launch "v4l2src device=/dev/video0 ! video/x-h264, width=640, height=48
 # start the reciever (Laptop/Desktop)
 $ gst-launch-1.0 rtspsrc location=rtsp://192.168.68.66:8554/test/ latency=10 ! decodebin ! autovideosink
 ```
+Generate a Gstreamer pipeline diagram
+=====================================
+
+Install Dot
+```shell
+$ sudo apt-get install graphviz
+```
+In the target, run:
+```shell
+$ export GST_DEBUG_DUMP_DOT_DIR=/tmp/
+```
+This will place the .dot generated files in your /tmp/ directory, you can change that directory if you need to.
+
+Run your pipeline, for example:
+```shell
+$ gst-launch-1.0 audiotestsrc num-buffers=1000 ! fakesink sync=false
+```
+After the pipeline is over, you can see the .dot generated files, and the "*PLAYING_PAUSED*" one is typically used to generate the diagram.
+```shell
+ # ls /tmp
+ 0.00.00.972540004-gst-launch.NULL_READY.dot
+ 0.00.01.051387461-gst-launch.READY_PAUSED.dot
+ 0.00.01.074729712-gst-launch.PAUSED_PLAYING.dot
+ 0.00.12.187852589-gst-launch.PLAYING_PAUSED.dot
+ 0.00.12.201485839-gst-launch.PAUSED_READY.dot
+ etc ...
+```
