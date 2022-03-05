@@ -6,7 +6,7 @@
 1. [x] [Live streaming](#live-streaming)
    1. [x] [UDP Streaming](#udp-streaming)
    1. [ ] [TCP Streaming](#tcp-streaming)
-   1. [ ] [RTSP Streaming ERROR Updating ...](#RTSP-Streaming-ERROR-Updating-...)
+   1. [ ] [RTSP Streaming ERROR Updating](#RTSP-Streaming-ERROR-Updating-...)
 1. [x] [Generate a Gstreamer pipeline diagram](#generate-a-gstreamer-pipeline-diagram)
 
 Install Gstreamer
@@ -128,7 +128,7 @@ $ gst-launch-1.0 -v v4l2src device=/dev/video0 num-buffers=-1 ! video/x-raw,widt
 # start the reciever (Laptop/Desktop)
 $ gst-launch-1.0 tcpclientsrc host=192.168.68.66 port=5000 ! jpegdec ! videoconvert ! autovideosink
 ```
-RTSP Streaming ERROR Updating ...
+RTSP Streaming ERROR Updating
 -------------------------------------
 ```shell
 # get the IP address of sender side
