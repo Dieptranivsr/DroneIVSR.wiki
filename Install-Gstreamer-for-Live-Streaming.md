@@ -65,7 +65,7 @@ $ gst-launch-1.0 v4l2src device=/dev/video0 ! videoconvert! videoscale ! video/x
 ```shell
 $ gst-launch-1.0 v4l2src num-buffers=1 ! jpegenc ! filesink location=capture1.jpeg
 ```
-## Capture from Webcam every 10th frame
+## Capture from Webcam every 10 second
 | Element  | Description |
 | ------------- | ------------- |
 | `videoconvert` | does raw video format conversion, making sure other elements can understand each other.  
