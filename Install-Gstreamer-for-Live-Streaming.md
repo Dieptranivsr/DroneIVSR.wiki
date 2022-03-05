@@ -70,7 +70,9 @@ $ gst-launch-1.0 v4l2src num-buffers=1 ! jpegenc ! filesink location=capture1.jp
 * Because the output image captured from the webcam is video/x-raw and image/jpeg format.
 * So you must use extra element( decodebin && videoconvert) to get png images. 
 * An 'videoconvert' - an element which does raw video format conversion, making sure other elements can understand each other
-* This element automatically constructs a decoding pipeline using available decoders and demuxers via auto-plugging until raw media is obtained. It is used internally by 'uridecodebin' which is often more convenient to use, as it creates a suitable source element as well. It replaces the old 'decodebin' element. It acts like a demuxer, so it offers as many source pads as streams are found in the media.
+* This element automatically constructs a decoding pipeline using available decoders and demuxers via auto-plugging until raw media is obtained. 
+* It is used internally by 'uridecodebin' which is often more convenient to use, as it creates a suitable source element as well. 
+* It replaces the old 'decodebin' element. It acts like a demuxer, so it offers as many source pads as streams are found in the media.
 
 * jpeg format
 gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw,framerate=1/10 ! jpegenc ! multifilesink location=file-%02d.jpg
