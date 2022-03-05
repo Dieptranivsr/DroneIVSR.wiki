@@ -1,12 +1,13 @@
 # Table of contents
-1. [x] Install Gstreamer
+1. [x] [Install Gstreamer](#install-gstreamer)
 1. [ ] Using Gstreamer
 1. [ ] Live streaming
    1. [ ] Sub-task 1
    1. [x] Sub-task 2
 1. [ ] Generate a Gstreamer pipeline diagram
 
-# Install Gstreamer 
+Install Gstreamer
+================= 
 ## <Master(Receiver Side): Server Desktop – Slave(Sender Side): Jetson Nano> 
 * Camera: webcam Logitech C310  
 * Server Desktop: Ubuntu 18.04 
