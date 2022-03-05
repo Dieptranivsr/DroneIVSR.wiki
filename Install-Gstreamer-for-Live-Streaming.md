@@ -66,12 +66,10 @@ $ gst-launch-1.0 v4l2src device=/dev/video0 ! videoconvert! videoscale ! video/x
 $ gst-launch-1.0 v4l2src num-buffers=1 ! jpegenc ! filesink location=capture1.jpeg
 ```
 ## Capture from Webcam every 10th frame
-| First Header  | Second Header |
+| Element  | Description |
 | ------------- | ------------- |
-| videoconvert  | an element which does raw video format conversion, making sure other elements can understand each other.  
-| Content Cell  | This element automatically constructs a decoding pipeline using available decoders and demuxers via auto-plugging until raw media is obtained. |
-| | It is used internally by 'uridecodebin' which is often more convenient to use, as it creates a suitable source element as well. |
-| | It replaces the old 'decodebin' element. It acts like a demuxer, so it offers as many source pads as streams are found in the media.|
+| videoconvert  | does raw video format conversion, making sure other elements can understand each other.  
+| Content Cell  | automatically constructs a decoding pipeline using available decoders and demuxers via auto-plugging until raw media is obtained. It is used internally by 'uridecodebin' which is often more convenient to use, as it creates a suitable source element as well. It replaces the old 'decodebin' element. It acts like a demuxer, so it offers as many source pads as streams are found in the media.|
 ```shell
 * Because the output image captured from the webcam is video/x-raw and image/jpeg format.
 * So you must use extra element( decodebin && videoconvert) to get png images. 
