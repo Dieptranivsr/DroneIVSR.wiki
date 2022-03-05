@@ -168,3 +168,15 @@ After the pipeline is over, you can see the .dot generated files, and the "*PLAY
  0.00.12.201485839-gst-launch.PAUSED_READY.dot
  etc ...
 ```
+In your host machine, generate the diagram from the dot file
+
+This step implies that you know how to transfer the .dot file from your target to your host machine. Once you've done that, you can generate the .png image using the "dot" command in your host:
+```shell
+$ dot -Tpng 0.00.24.846778049-gst-launch.PLAYING_PAUSED.dot > pipeline.png
+```
+5. Open up your image
+
+Once the image has been created, you can open it with your favorite image viewer, for example:
+```shell
+$ eog pipeline.png
+```
