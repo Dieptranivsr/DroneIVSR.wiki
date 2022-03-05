@@ -180,3 +180,7 @@ Once the image has been created, you can open it with your favorite image viewer
 ```shell
 $ eog pipeline.png
 ```
+Example: Capture from webcam every 10 second
+![pipeline2](https://user-images.githubusercontent.com/69444682/156893918-9566a357-d5a5-42f9-accc-3af6234ffe39.png)
+
+
