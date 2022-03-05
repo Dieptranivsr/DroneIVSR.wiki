@@ -1,5 +1,10 @@
-# Install Gstreamer 
+# Table of contents
+1. [x] Completed task
+1. [ ] Incomplete task
+   1. [ ] Sub-task 1
+   1. [x] Sub-task 2
 
+# Install Gstreamer 
 ## <Master(Receiver Side): Server Desktop – Slave(Sender Side): Jetson Nano> 
 * Camera: webcam Logitech C310  
 * Server Desktop: Ubuntu 18.04 
