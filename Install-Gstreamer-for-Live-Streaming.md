@@ -2,8 +2,9 @@
 1. [x] [Install Gstreamer](#install-gstreamer)
 1. [x] [Using Gstreamer](#using-gstreamer)
 1. [x] [Live streaming](#live-streaming)
-   1. [x] Sub-task 1
-   1. [ ] Sub-task 2
+   1. [x] [UDP Streaming](#udp-streaming)
+   1. [ ] [TCP Streaming](#tcp-streaming)
+   1. [ ] [RTSP Streaming (ERROR - Updating ...)](#RTSP-Streaming-(ERROR---Updating-...)]
 1. [x] [Generate a Gstreamer pipeline diagram](#generate-a-gstreamer-pipeline-diagram)
 
 Install Gstreamer
