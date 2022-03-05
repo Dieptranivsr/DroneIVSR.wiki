@@ -1,6 +1,8 @@
 # Table of contents
 1. [x] [Install Gstreamer](#install-gstreamer)
 1. [x] [Using Gstreamer](#using-gstreamer)
+   1. [x] [Capture from Webcam](#Capture-from-webcam)
+   1. [x] [Capture from Webcam every 10 second](#Capture-from-Webcam-every-10-second)
 1. [x] [Live streaming](#live-streaming)
    1. [x] [UDP Streaming](#udp-streaming)
    1. [ ] [TCP Streaming](#tcp-streaming)
