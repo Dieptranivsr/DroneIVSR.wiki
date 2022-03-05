@@ -1,10 +1,10 @@
 # Table of contents
 1. [x] [Install Gstreamer](#install-gstreamer)
-1. [ ] [Using Gstreamer](#using-gstreamer)
-1. [ ] Live streaming
-   1. [ ] Sub-task 1
-   1. [x] Sub-task 2
-1. [ ] Generate a Gstreamer pipeline diagram
+1. [x] [Using Gstreamer](#using-gstreamer)
+1. [x] [Live streaming](#live-streaming)
+   1. [x] Sub-task 1
+   1. [] Sub-task 2
+1. [x] Generate a Gstreamer pipeline diagram
 
 Install Gstreamer
 ================= 
@@ -94,6 +94,8 @@ gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw,framerate
 gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw,framerate=1/10 ! decodebin ! videoconvert ! pngenc  ! multifilesink location=file-%02d.png
 ```
 ![Screenshot from 2022-03-03 23-06-07](https://user-images.githubusercontent.com/69444682/156873099-86a6f97a-c61a-4d02-bd91-87443f663e89.png)
+Live streaming
+==============
 ## UDP Streaming
 ```shell
 # get the IP address of receiver side
