@@ -1,6 +1,6 @@
 # Table of contents
 1. [x] [Install Gstreamer](#install-gstreamer)
-1. [ ] Using Gstreamer
+1. [ ] [Using Gstreamer](#using-gstreamer)
 1. [ ] Live streaming
    1. [ ] Sub-task 1
    1. [x] Sub-task 2
@@ -53,7 +53,8 @@ $ sudo ldconfig
 | `gst-launch-1.0` | build and run GStreamer pipelines from the command line |
 | `gst-inspect-1.0` | find out what GStreamer elements you have available and their capabilities |
 | `gst-discoverer-1.0` |  discover the internal structure of media files |
-# Live Streaming 
+Live Streaming
+==============
 ## Check video quality from webcam
 You can see cameras attached to your Jetson Nano with the command:
 ```
