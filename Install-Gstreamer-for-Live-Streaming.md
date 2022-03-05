@@ -1,4 +1,5 @@
-# Table of contents
+<summary><b>Table of Contents :point_left:</b></summary>
+<!-- MarkdownTOC -->
 1. [x] [Install Gstreamer](#install-gstreamer)
 1. [x] [Using Gstreamer](#using-gstreamer)
    1. [x] [Capture from Webcam](#Capture-from-webcam)
