@@ -3,8 +3,8 @@
 1. [x] [Using Gstreamer](#using-gstreamer)
 1. [x] [Live streaming](#live-streaming)
    1. [x] Sub-task 1
-   1. [] Sub-task 2
-1. [x] Generate a Gstreamer pipeline diagram
+   1. [ ] Sub-task 2
+1. [x] [Generate a Gstreamer pipeline diagram](#generate-a-gstreamer-pipeline-diagram)
 
 Install Gstreamer
 ================= 
