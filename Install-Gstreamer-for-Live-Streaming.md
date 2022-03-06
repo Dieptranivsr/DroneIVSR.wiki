@@ -12,6 +12,7 @@
    1. [ ] [RTSP Streaming ERROR Updating](#RTSP-Streaming-ERROR-Updating)
 1. [x] [Generate a Gstreamer pipeline diagram](#generate-a-gstreamer-pipeline-diagram)
 </details>
+
 https://user-images.githubusercontent.com/69444682/156928603-819374cf-bbfd-499c-bb46-68f1a6cbdcba.mp4
 
 Install Gstreamer
