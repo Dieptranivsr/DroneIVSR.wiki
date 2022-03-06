@@ -13,10 +13,6 @@
 1. [x] [Generate a Gstreamer pipeline diagram](#generate-a-gstreamer-pipeline-diagram)
 </details>
 
-
-https://user-images.githubusercontent.com/69444682/156928603-819374cf-bbfd-499c-bb46-68f1a6cbdcba.mp4
-
-
 Install Gstreamer
 ================= 
 ## <Master(Receiver Side): Server Desktop – Slave(Sender Side): Jetson Nano> 
@@ -192,4 +188,8 @@ $ eog pipeline.png
 Example: [Capture from webcam every 10 second](#Capture-from-Webcam-every-10-second)
 ![pipeline2](https://user-images.githubusercontent.com/69444682/156893918-9566a357-d5a5-42f9-accc-3af6234ffe39.png)
 
+
+
+
+https://user-images.githubusercontent.com/69444682/156928603-819374cf-bbfd-499c-bb46-68f1a6cbdcba.mp4
 
