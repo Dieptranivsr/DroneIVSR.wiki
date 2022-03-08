@@ -188,3 +188,8 @@ $ eog pipeline.png
 Example: [Capture from webcam every 10 second](#Capture-from-Webcam-every-10-second)
 ![pipeline2](https://user-images.githubusercontent.com/69444682/156893918-9566a357-d5a5-42f9-accc-3af6234ffe39.png)
 
+```shell
+gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.38 port=5200
+
+gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, payload=96 ,encoding-name=JPEG ! rtpjpegdepay ! videorate ! image/jpeg,framerate=1/10  !  decodebin ! videoconvert ! pngenc ! multifilesink location=/home/dieptran/code/image_data/file-%03d.png
+```
