@@ -148,6 +148,7 @@ $ gst-launch-1.0 rtspsrc location=rtsp://192.168.68.66:8554/test/ latency=10 ! d
 ```
 
 Send image through UDP Streaming and Save file (10 second/frame)
+----------------------------------------------------------------
 ```shell
 # start the sender (Jetson Nano)
 gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.38 port=5200
