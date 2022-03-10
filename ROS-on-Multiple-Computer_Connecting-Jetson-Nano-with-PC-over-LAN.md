@@ -1,6 +1,7 @@
 # Communicate to Jetson Nano over LAN from Laptop/PC Desktop
 
 1. Know IP address's of your Laptop/PC Desktop
+----------------------------------------------
 ```shell
 $ ifconfig
 or
@@ -13,6 +14,7 @@ So finally:
 - Slave PC IP/ Jetson Nano: 192.168.68.66
 
 2. Configuring the .bashrc file
+-------------------------------
 
 We need to say our computer who is the master computer running ROS and what is there's IP in the network. Since Computers running ROS don’t know there IP address.
 
@@ -39,4 +41,13 @@ export ROS_MASTER_URI=http://192.168.68.38:11311/
 export ROS_HOSTNAME=192.168.68.66
 export ROS_IP=192.168.68.66
 ```
+You can see the change  we here specified ROS_MASTER_URI as http://192.168.68.38:11311/ here 192.168.68.66 is IP address of our master PC. We tell the IP address of master PC  to our Pi. Rest of the line specifies IP address of the own just it.
 
+Finally, you have to source your .bashrc file
+```
+$ source .bashrc
+```
+In above steps please specify correct IP address of your devices
+
+3. Testing the communication
+----------------------------
