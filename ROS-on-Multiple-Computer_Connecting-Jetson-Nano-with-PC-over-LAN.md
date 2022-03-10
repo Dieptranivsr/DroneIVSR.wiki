@@ -15,7 +15,8 @@ So finally:
 2. Configuring the .bashrc file
 
 We need to say our computer who is the master computer running ROS and what is there's IP in the network. Since Computers running ROS don’t know there IP address.
-
+MASTER SIDE
+-----------
 Firstly, in Master PC, open terminal and type:
 ```shell
 $ gedit .bashrc
@@ -30,3 +31,11 @@ In the first line, we specify the address of the master along with the port to o
 ```shell
 export ROS_MASTER_URI=http://localhost:11311/
 ```
+SLAVE SIDE
+----------
+```shell
+export ROS_MASTER_URI=http://192.168.68.38:11311/
+export ROS_HOSTNAME=192.168.68.66
+export ROS_IP=192.168.68.66
+```
+
