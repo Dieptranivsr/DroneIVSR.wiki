@@ -160,10 +160,10 @@ gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw, framerat
 gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, payload=96 ,encoding-name=JPEG ! rtpjpegdepay ! videorate ! decodebin ! videoconvert ! pngenc ! multifilesink location=/home/dieptran/code/image_data4/file-%03d.png
 ```
 Pipeline on sender side
-![pipeline2](https://user-images.githubusercontent.com/69444682/157189244-1b903551-034e-4cd9-8f51-ee6454f43ef4.png)
+![pipelinex](https://user-images.githubusercontent.com/69444682/157583968-dfa76f30-4cf5-42f9-833f-a2466ba2228d.png)
 
 Pipeline on receiver side
-![pipeline4](https://user-images.githubusercontent.com/69444682/157189250-12aa45fb-ba2c-4fac-901b-be72fdc77226.png)
+![pipeline7n](https://user-images.githubusercontent.com/69444682/157583982-e441eca2-5059-4f78-8983-d8f98b69d993.png)
 
 Generate a Gstreamer pipeline diagram
 =====================================
