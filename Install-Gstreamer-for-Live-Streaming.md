@@ -154,10 +154,10 @@ Send image through UDP Streaming and Save file (10 second/frame)
 gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw, framerate=1/10 ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.38 port=5200
 
 # Check time on sender side
-gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw, framerate=1/10 ! timeoverlay halignment=left valignment=bottom text="Time:" shaded-background=true font-desc="Sans, 12" ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.38 port=5200
+gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw, framerate=5/1 ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.17 port=5200
 
 # start the reciever (Laptop/Desktop)
-gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, payload=96 ,encoding-name=JPEG ! rtpjpegdepay ! videorate ! decodebin ! videoconvert ! pngenc ! multifilesink location=/media/data/team_ROS/tien/files/automatic_reconstruction/images/file-%03d.png
+gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, payload=96, encoding-name=JPEG ! rtpjpegdepay ! videorate ! image/jpeg, framerate=1/5 ! decodebin ! videoconvert ! pngenc ! multifilesink location=/media/data/team_ROS/tien/files/automatic_reconstruction/images/file-%03d.png
 ```
 Pipeline on sender side
 ![pipelinex](https://user-images.githubusercontent.com/69444682/157583968-dfa76f30-4cf5-42f9-833f-a2466ba2228d.png)
