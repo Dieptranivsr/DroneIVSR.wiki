@@ -151,7 +151,7 @@ Send image through UDP Streaming and Save file (10 second/frame)
 ----------------------------------------------------------------
 ```shell
 # start the sender (Jetson Nano)
-gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw, framerate=1/10 ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.38 port=5200
+gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw, framerate=5/1 ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.17 port=5200
 
 # Check time on sender side
 gst-launch-1.0 -v v4l2src device=/dev/video0 ! videorate ! video/x-raw, framerate=5/1 ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.17 port=5200
