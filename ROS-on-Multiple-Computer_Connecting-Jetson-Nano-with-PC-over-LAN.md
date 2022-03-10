@@ -51,3 +51,8 @@ In above steps please specify correct IP address of your devices
 
 Testing the communication
 ----------------------------
+Now we just have to test if they are communicating with each other. We can do different thing to check it like running a publisher in Master PC and subscribing the topic in our Jetson Nano.
+
+We will use turtle sim node to test the communication
+
+Firstly in your master PC run roscore
