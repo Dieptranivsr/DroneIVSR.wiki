@@ -6,7 +6,7 @@ $ ifconfig
 or
 $ hostname -I
 ```
-![156893918-9566a357-d5a5-42f9-accc-3af6234ffe39](https://user-images.githubusercontent.com/69444682/157685572-2e3b45e8-df5b-46d6-91fd-fc494cd5086a.png)
+![Screenshot from 2022-03-10 21-42-52](https://user-images.githubusercontent.com/69444682/157686635-6e683abe-80d3-4da2-8bce-6f650c27e11d.png)
 
 So finally:
 - Master PC IP: 192.168.68.38
