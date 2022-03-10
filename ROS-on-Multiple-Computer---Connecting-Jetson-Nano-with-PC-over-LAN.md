@@ -1,0 +1,1 @@
+In this blog I will provide instruction for setting up Network Configuration on both of your raspberry pi and PC. In my last blog i showed the way to install ROS on raspberry pi zero , so now we can use raspberry pi zero to make it communicate to our main PC over LAN.
