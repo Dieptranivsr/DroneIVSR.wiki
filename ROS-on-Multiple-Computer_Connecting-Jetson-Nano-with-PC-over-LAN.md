@@ -57,6 +57,8 @@ We will use turtle sim node to test the communication
 
 Firstly in your master PC run roscore
 ```shell
+$ roslaunch mavros px4.launch fcu_url:=/dev/ttyTHS1:921600
+$ roslaunch realsense2_camera rs_camera.launch depth_width:=640 depth_height:=480 depth_fps:=15
 $ roslaunch esdf_planner exp_esdf_planner
 ```
 
