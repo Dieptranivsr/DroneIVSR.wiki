@@ -56,3 +56,12 @@ Now we just have to test if they are communicating with each other. We can do di
 We will use turtle sim node to test the communication
 
 Firstly in your master PC run roscore
+```shell
+$ roslaunch esdf_planner exp_esdf_planner
+```
+
+Now we can see the map under construction on Jetson Nano. In the Laptop/ PC Desktop terminal, you run command line below
+```shell
+$ rviz file.rviz
+```
+
