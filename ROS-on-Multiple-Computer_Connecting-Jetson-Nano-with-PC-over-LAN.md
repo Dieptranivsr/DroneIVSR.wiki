@@ -15,6 +15,7 @@ So finally:
 2. Configuring the .bashrc file
 
 We need to say our computer who is the master computer running ROS and what is there's IP in the network. Since Computers running ROS don’t know there IP address.
+
 MASTER SIDE
 -----------
 Firstly, in Master PC, open terminal and type:
