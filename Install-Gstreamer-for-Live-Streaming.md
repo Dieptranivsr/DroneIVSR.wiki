@@ -165,6 +165,17 @@ Pipeline on sender side
 Pipeline on receiver side
 ![pipeline7n](https://user-images.githubusercontent.com/69444682/157583982-e441eca2-5059-4f78-8983-d8f98b69d993.png)
 
+
+Jetson With Camera D435
+-----------------------
+```shell
+# start the sender (Jetson Nano)
+gst-launch-1.0 -v v4l2src device=/dev/video2 ! videorate ! video/x-raw, framerate=6/1 ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.17 port=5200
+
+# start the reciever (Laptop/Desktop)
+gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, payload=96, encoding-name=JPEG ! rtpjpegdepay ! videorate ! image/jpeg, framerate=1/3 ! decodebin ! videoconvert ! pngenc ! multifilesink location=/media/data/team_ROS/tien/files/automatic_reconstruction/images/file-%03d.png
+```
+
 Generate a Gstreamer pipeline diagram
 =====================================
 
