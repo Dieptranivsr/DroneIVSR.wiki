@@ -70,9 +70,16 @@ You can see cameras attached to your Jetson Nano with the command:
 Note for this cases: autovideosink ~= xvimagesink
 ```
 ```shell
-$ gst-device-monitor-1.0
+$ gst-device-monitor-1.0              # Camera Logitech C310
 ```
 ![Screenshot from 2022-02-28 18-33-12](https://user-images.githubusercontent.com/69444682/156383528-00f42348-42af-47b8-9b47-e38ee7f9da06.png)
+
+```shell
+$ gst-device-monitor-1.0              # Depth Camera D435
+```
+![Screenshot from 2022-03-11 17-36-09](https://user-images.githubusercontent.com/69444682/158006784-9eaf98e7-1400-430e-8038-e50861c159c5.png)
+![Screenshot from 2022-03-11 17-36-16](https://user-images.githubusercontent.com/69444682/158006787-26720612-dcd4-4a72-bffc-d3f1cff6efb6.png)
+
 ## Show Video - You can dowload from [link](https://www.elecard.com/storage/video/Elecard_about_Tomsk_part2_HEVC_UHD.mp4)
 ```shell
 $ gst-launch-1.0 filesrc location=./Elecard_about_Tomsk_part2_HEVC_UHD.mp4 ! qtdemux ! queue ! avdec_h265 ! videoconvert ! videoscale ! video/x-raw, width=1980, height=1280 ! xvimagesink
