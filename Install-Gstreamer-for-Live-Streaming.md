@@ -201,7 +201,8 @@ gst-launch-1.0 -v v4l2src device=/dev/video2 ! videorate ! video/x-raw, framerat
 # start the reciever (Laptop/Desktop)
 gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, payload=96, encoding-name=JPEG ! rtpjpegdepay ! videorate ! image/jpeg, framerate=1/5 ! decodebin ! videoconvert ! pngenc ! multifilesink location=/media/data/team_ROS/tien/files/automatic_reconstruction/images/file-%03d.png
 ```
-
+![h](https://user-images.githubusercontent.com/69444682/158009976-1755e153-46bf-478e-8d92-26a1ce57c381.png)
+![j](https://user-images.githubusercontent.com/69444682/158009977-e18c50ac-cbc4-45e1-98ad-ff439f028c84.png)
 
 Generate a Gstreamer pipeline diagram
 =====================================
