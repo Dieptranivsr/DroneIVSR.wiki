@@ -176,7 +176,8 @@ gst-launch-1.0 -v v4l2src device=/dev/video2 ! videorate ! video/x-raw, framerat
 gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, payload=96, encoding-name=JPEG ! rtpjpegdepay ! videorate ! image/jpeg, framerate=1/3 ! decodebin ! videoconvert ! pngenc ! multifilesink location=/media/data/team_ROS/tien/files/automatic_reconstruction/images/file-%03d.png
 ```
 Send image from D435
-```
+--------------------
+```shell
 # Depth camera D435
 # start the sender (Jetson Nano)
 gst-launch-1.0 -v v4l2src device=/dev/video2 ! videorate ! video/x-raw, framerate=6/1 ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.17 port=5200
