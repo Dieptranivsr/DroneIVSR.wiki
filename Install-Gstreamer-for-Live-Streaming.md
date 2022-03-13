@@ -182,6 +182,19 @@ gst-launch-1.0 -v v4l2src device=/dev/video2 ! videorate ! video/x-raw, framerat
 # start the reciever (Laptop/Desktop)
 gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, payload=96, encoding-name=JPEG ! rtpjpegdepay ! videorate ! image/jpeg, framerate=1/3 ! decodebin ! videoconvert ! pngenc ! multifilesink location=/media/data/team_ROS/tien/files/automatic_reconstruction/images/file-%03d.png
 ```
+| Element | Description |
+| --- | --- |
+| `v4l2src` | build and run GStreamer pipelines from the command line |
+| `videorate` | find out what GStreamer elements you have available and their capabilities |
+| `capsfilter` |  discover the internal structure of media files |
+| `videoconvert` | build and run GStreamer pipelines from the command line |
+| `jpegenc` | find out what GStreamer elements you have available and their capabilities |
+| `rtpjpegpay` |  discover the internal structure of media files |
+| `udpsink` | build and run GStreamer pipelines from the command line |
+| `udpsrc` | find out what GStreamer elements you have available and their capabilities |
+| `capsfilter` |  discover the internal structure of media files |
+| `rtpjpegdepay` | build and run GStreamer pipelines from the command line |
+| `multifilesink` | find out what GStreamer elements you have available and their capabilities |
 
 Send image from D435
 --------------------
