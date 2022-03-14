@@ -73,6 +73,8 @@ $ sudo ./install_geographiclib_datasets.sh
 ```shell
 $ sudo apt-get install python-jinja2
 
+$ sudo apt install python-pip
+
 $ sudo pip install numpy toml
 ```
 
