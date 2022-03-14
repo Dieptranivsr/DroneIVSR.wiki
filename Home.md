@@ -70,6 +70,10 @@ $ chmod +x install_geographiclib_datasets.sh
 
 $ sudo ./install_geographiclib_datasets.sh 
 ```
+```shell
+$ sudo apt-get install python-jinja2
+```
+
 
 #### if it happens error 
 ![Screenshot from 2022-01-18 16-12-40](https://user-images.githubusercontent.com/69444682/149906485-2c94cb40-21ef-4748-a66f-7a12e77b9f46.png)
