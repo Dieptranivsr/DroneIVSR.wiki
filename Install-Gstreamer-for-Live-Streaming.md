@@ -187,9 +187,9 @@ gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, payload=96, encoding-nam
 | `v4l2src` | can be used to capture video from v4l2 devices, like webcams and tv cards |
 | `videorate` | This element takes an incoming stream of timestamped video frames. It will produce a perfect stream that matches the source pad's framerate. <br/> The correction is performed by dropping and duplicating frames, no fancy algorithm is used to interpolate frames (yet). <br/> By default the element will simply negotiate the same framerate on its source and sink pad. |
 | `capsfilter` |  The element does not modify data as such, but can enforce limitations on the data format. |
-| `videoconvert` | build and run GStreamer pipelines from the command line |
-| `jpegenc` | find out what GStreamer elements you have available and their capabilities |
-| `rtpjpegpay` |  discover the internal structure of media files |
+| `videoconvert` | Convert video frames between a great variety of video formats |
+| `jpegenc` | Encodes jpeg images |
+| `rtpjpegpay` |  Payload encode JPEG pictures into RTP packets according to RFC 2435. For detailed information see: http://www.rfc-editor.org/rfc/rfc2435.txt <br/> The payloader takes a JPEG picture, scans the header for quantization tables (if needed) and constructs the RTP packet header followed by the actual JPEG entropy scan. <br/> The payloader assumes that correct width and height is found in the caps. |
 | `udpsink` | build and run GStreamer pipelines from the command line |
 | `udpsrc` | find out what GStreamer elements you have available and their capabilities |
 | `capsfilter` |  discover the internal structure of media files |
