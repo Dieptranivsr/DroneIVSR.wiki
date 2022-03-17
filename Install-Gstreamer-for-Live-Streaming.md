@@ -24,7 +24,7 @@ $ gst-launch-1.0 -v udpsrc port=5022 ! application/x-rtp, payload=100, encoding-
 ### X264 encode/decode ===========> Export File
 gst-launch-1.0 -e v4l2src device=/dev/video3 ! video/x-raw, framerate=15/1 ! videoconvert ! x264enc tune=zerolatency ! rtph264pay ! udpsink host=192.168.68.38 port=5200
 
-gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, payload=100, encoding-name=H264 ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=RGB ! videorate ! video/x-raw,framerate=1/5 ! jpegenc ! multifilesink location=/home/dieptran/Pictures/Dot_File/test%03d.jpg
+gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, payload=100, encoding-name=H264 ! rtph264depay ! h264parse ! avdec_h264 ! videoconvert ! video/x-raw,format=RGB ! videorate ! video/x-raw,framerate=2/1 ! jpegenc ! multifilesink location=/home/dieptran/Pictures/Dot2/test%03d.jpg
 ``` 
 
 Install Gstreamer
