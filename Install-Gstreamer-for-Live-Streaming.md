@@ -13,6 +13,12 @@
 1. [x] [Generate a Gstreamer pipeline diagram](#generate-a-gstreamer-pipeline-diagram)
 </details>
 
+```shell
+### X264 encode/decode
+$ gst-launch-1.0 -e v4l2src device=/dev/video3 ! video/x-raw, framerate=15/1 ! videoconvert ! x264enc tune=zerolatency ! rtph264pay ! udpsink host=192.168.68.38 port=5022
+
+$ gst-launch-1.0 -v udpsrc port=5022 ! application/x-rtp, payload=100, encoding-name=H264 ! rtph264depay ! avdec_h264 ! videoconvert ! ximagesink
+``` 
 Install Gstreamer
 ================= 
 ## <Master(Receiver Side): Server Desktop – Slave(Sender Side): Jetson Nano> 
