@@ -31,4 +31,7 @@ How to list available devices
 ```
 ffmpeg -devices
 ```
-
+How to checks formats
+```
+ffmpeg -formats
+```
