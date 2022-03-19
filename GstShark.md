@@ -29,6 +29,17 @@ Tracers
 
 Installing GstShark Tracers
 ---------------------------
-GstShark is an open-source source project by Ridgerun Engineering. It is publicly available here[1](https://github.com/RidgeRun/gst-shark).
+GstShark is an open-source source project by Ridgerun Engineering. It is publicly available [here](https://github.com/RidgeRun/gst-shark).
 
 You can download the source using git:
+```
+$ git clone https://github.com/RidgeRun/gst-shark.git
+```
+Install Graphviz, octave, epstool and babeltrace
+```
+$ sudo apt install graphviz libgraphviz-dev
+$ sudo apt install octave epstool babeltrace
+```
+
+
+
