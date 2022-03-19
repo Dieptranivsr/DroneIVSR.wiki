@@ -20,6 +20,7 @@
         1. [CPU usage tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/CPU-usage-tracer)
 1. [FFmpeg](#ffmpeg)
     1. [Install FFmpeg on Ubuntu 18.04](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-FFmpeg-on-Ubuntu-18.04)
+    1. [FFmpeg Live streaming](https://github.com/Dieptranivsr/DroneIVSR/wiki/FFmpeg-Live-streaming)
 1. [Github](#github)
     1. [Command Line Github](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
 
