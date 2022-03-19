@@ -17,6 +17,7 @@
         1. [Framerate tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/Framerate-tracer)
         1. [InterLatency tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/InterLatency-tracer)
         1. [Schedule time tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/Schedule-time-tracer)
+        1. [CPU usage tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/CPU-usage-tracer)
 1. [FFmpeg](#ffmpeg)
     1. [Install FFmpeg on Ubuntu 18.04](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-FFmpeg-on-Ubuntu-18.04)
 1. [Github](#github)
