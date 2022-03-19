@@ -16,7 +16,6 @@
         1. [InterLatency tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/InterLatency-tracer)
         1. [Processing Time tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/Processing-Time-tracer)
         1. [Framerate tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/Framerate-tracer)
-        1. [InterLatency tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/InterLatency-tracer)
         1. [Schedule time tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/Schedule-time-tracer)
         1. [CPU usage tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/CPU-usage-tracer)
 1. [FFmpeg](#ffmpeg)
