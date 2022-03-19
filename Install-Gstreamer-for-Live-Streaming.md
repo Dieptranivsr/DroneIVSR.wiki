@@ -289,4 +289,11 @@ Tracers
 
 `GstShark` currently includes nine different tracers. They are described in detail in the tracers section later in this documentation.
 
-
+| Tracer | Description |
+| --- | --- |
+| `InterLatency` | build and run GStreamer pipelines from the command line |
+| `ProcTime` | find out what GStreamer elements you have available and their capabilities |
+| `Framerate` |  discover the internal structure of media files |
+| `Framerate` |  discover the internal structure of media files |
+| `Framerate` |  discover the internal structure of media files |
+| `Framerate` |  discover the internal structure of media files |
