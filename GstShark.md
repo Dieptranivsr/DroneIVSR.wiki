@@ -26,3 +26,9 @@ Tracers
 | `Bitrate` | Records a graphical representation of the current pipeline. |
 | `Queue Level` | Measures the amount of data queued in every queue element in the pipeline. |
 | `Buffer` | Prints information of every buffer that passes through every sink pad in the pipeline. This information contains PTS and DTS, duration, size, flags and even refcount. |
+
+Installing GstShark Tracers
+---------------------------
+GstShark is an open-source source project by Ridgerun Engineering. It is publicly available here[1]{https://github.com/RidgeRun/gst-shark}.
+
+You can download the source using git:
