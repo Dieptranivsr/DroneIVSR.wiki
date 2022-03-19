@@ -5,7 +5,7 @@ This tutorial covers the steps required to install `FFmpeg` on `Ubuntu 18.04`. W
 Installing FFmpeg 3.x on Ubuntu
 -------------------------------
 
-1.Start by updating the packages list:
+1. Start by updating the packages list:
 ```shell
 sudo apt update
 ```
