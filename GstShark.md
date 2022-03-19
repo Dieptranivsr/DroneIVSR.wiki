@@ -72,11 +72,12 @@ $ sudo make install
 ```
 
 Available Tracker
------------------
+=================
 
 `GstShark` currently includes nine different tracers. They were selected as the initial set of tracers based on RidgeRun's previous experiences fine-tuning GStreamer pipelines. These are known to provide very valuable debugging/profiling information, data that otherwise may only be available by hacking the source code of the core and involved elements. GstShark, however, is a very active project and new tracers are continuously developed and released.
 
 List of tracers
+---------------
 The following list provides a summary of the current tracers. Detailed descriptions and guides to each tracer are provided in the next pages.
 * InterLatency
 * Processing time
