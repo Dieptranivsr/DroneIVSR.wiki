@@ -34,6 +34,7 @@ Once installed, run command to check software version:
 ```shell
 ffmpeg -version
 ```
+![Screenshot from 2022-03-20 00-45-23](https://user-images.githubusercontent.com/69444682/159132447-7b1dae46-52b8-4695-92bb-dffd5bb1c7cc.png)
 
 How to Restore Stock FFmpeg version:
 ------------------------------------
