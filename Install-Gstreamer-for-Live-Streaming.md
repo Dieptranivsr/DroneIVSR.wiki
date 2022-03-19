@@ -294,6 +294,9 @@ Tracers
 | `InterLatency` | build and run GStreamer pipelines from the command line |
 | `ProcTime` | find out what GStreamer elements you have available and their capabilities |
 | `Framerate` |  discover the internal structure of media files |
-| `Framerate` |  discover the internal structure of media files |
-| `Framerate` |  discover the internal structure of media files |
-| `Framerate` |  discover the internal structure of media files |
+| `Schedule Time` |  discover the internal structure of media files |
+| `CPU Usage` |  discover the internal structure of media files |
+| `Graphic` |  discover the internal structure of media files |
+| `Bitrate` | Records a graphical representation of the current pipeline. |
+| `Queue Level` | Measures the amount of data queued in every queue element in the pipeline. |
+| `Buffer` | Prints information of every buffer that passes through every sink pad in the pipeline. This information contains PTS and DTS, duration, size, flags and even refcount. |
