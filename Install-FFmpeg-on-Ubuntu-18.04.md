@@ -5,15 +5,15 @@ This tutorial covers the steps required to install `FFmpeg` on `Ubuntu 18.04`. W
 Installing FFmpeg 3.x on Ubuntu
 -------------------------------
 
-[1]{#1} Start by updating the packages list:
+1. Start by updating the packages list:
 ```shell
 sudo apt update
 ```
-Next, install FFmpeg by typing the following command:
+2. Next, install FFmpeg by typing the following command:
 ```shell
 sudo apt install ffmpeg
 ```
-To validate that the package is installed properly use the ffmpeg -version command which prints the FFmpeg version:
+3. To validate that the package is installed properly use the ffmpeg -version command which prints the FFmpeg version:
 ```shell
 ffmpeg -version
 ```
@@ -36,4 +36,16 @@ To print all available FFmpeg’s encoders and decoders type:
 ```shell
 ffmpeg -encoders
 ffmpeg -decoders
+```
+That’s it. FFmpeg 3 is now installed on your system, and you can start using it.
+
+Installing FFmpeg 4.x on Ubuntu
+-------------------------------
+The FFmpeg version 4.x adds a number of new filters, encoders, and decoders.
+
+The easiest way is to install FFmpeg 4.x on Ubuntu 18.04 is by using the snappy packaging system.
+
+Open your terminal by pressing Ctrl+Alt+T and install the FFmpeg snap package, by typing:
+```shell
+sudo snap install ffmpeg
 ```
