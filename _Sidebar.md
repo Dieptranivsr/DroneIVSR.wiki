@@ -14,7 +14,7 @@
     1. [GstShark](https://github.com/Dieptranivsr/DroneIVSR/wiki/GstShark)
         1. [InterLatency tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/InterLatency-tracer)
         1. [Processing Time tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/Processing-Time-tracer)
-        1. [InterLatency tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/InterLatency-tracer)
+        1. [Framerate tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/Framerate-tracer)
         1. [InterLatency tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/InterLatency-tracer)
 1. [FFmpeg](#ffmpeg)
     1. [Install FFmpeg on Ubuntu 18.04](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-FFmpeg-on-Ubuntu-18.04)
