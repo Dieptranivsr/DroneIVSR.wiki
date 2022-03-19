@@ -40,6 +40,10 @@ Install Graphviz, octave, epstool and babeltrace
 $ sudo apt install graphviz libgraphviz-dev
 $ sudo apt install octave epstool babeltrace
 ```
+Install `gtk-doc-tools` - dependencies
+```shell
+$ sudo apt-get install gtk-doc-tools
+```
 
 Building GstShark Tracers
 -------------------------
