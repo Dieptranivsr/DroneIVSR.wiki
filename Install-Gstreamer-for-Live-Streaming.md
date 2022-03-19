@@ -15,9 +15,9 @@
 
 ```shell
 ### X264 encode/decode
-$ gst-launch-1.0 -e v4l2src device=/dev/video3 ! video/x-raw, framerate=15/1 ! videoconvert ! x264enc tune=zerolatency ! rtph264pay ! udpsink host=192.168.68.38 port=5022
+$ gst-launch-1.0 -e v4l2src device=/dev/video3 ! video/x-raw, framerate=15/1 ! videoconvert ! x264enc pass=pass1 quantizer=20 tune=zerolatency ! video/x-h264 ! rtph264pay pt=50 ! udpsink host=192.168.68.38 port=5000 sync=false
 
-$ gst-launch-1.0 -v udpsrc port=5022 ! application/x-rtp, payload=100, encoding-name=H264 ! rtph264depay ! avdec_h264 ! videoconvert ! ximagesink
+$ gst-launch-1.0 -v udpsrc port=5000 ! application/x-rtp, payload=96, encoding-name=H264, clock-rate=9000 ! rtph264depay ! h264parse ! avdec_h264 ! videoconvert ! autovideosink/(ximagesink)
 ``` 
 
 ```shell
