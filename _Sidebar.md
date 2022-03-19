@@ -12,6 +12,7 @@
     1. [Using Gstreamer for Live Streaming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Using-Gstreamer-for-Live-Streaming)
     1. [Generate a Gstreamer pipeline diagram](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generate-a-Gstreamer-pipeline-diagram)
     1. [GstShark](https://github.com/Dieptranivsr/DroneIVSR/wiki/GstShark)
+        1. [gstshark plot](https://github.com/Dieptranivsr/DroneIVSR/wiki/gstshark-plot)
         1. [InterLatency tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/InterLatency-tracer)
         1. [Processing Time tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/Processing-Time-tracer)
         1. [Framerate tracer](https://github.com/Dieptranivsr/DroneIVSR/wiki/Framerate-tracer)
