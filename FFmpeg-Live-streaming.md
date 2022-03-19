@@ -1,3 +1,17 @@
+
+How to list available devices
+```
+ffmpeg -hide_banner -loglevel error -devices
+```
+![Screenshot from 2022-03-19 23-53-55](https://user-images.githubusercontent.com/69444682/159130623-9f908a93-41ae-4c47-bc15-156a4571c2bf.png)
+
+How to checks formats
+```
+ffmpeg -hide_banner -loglevel error -formats
+```
+![Screenshot from 2022-03-19 23-54-52](https://user-images.githubusercontent.com/69444682/159130651-47a5e621-5391-4126-85fc-0056f6df4661.png)
+
+
 ```shell
 ffmpeg -loglevel error ^
 -f dshow ^
@@ -27,11 +41,3 @@ Test with VLC
 udp://@192.168.0.123:35001
 ```
 
-How to list available devices
-```
-ffmpeg -devices
-```
-How to checks formats
-```
-ffmpeg -formats
-```
