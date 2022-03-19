@@ -1,0 +1,3 @@
+`FFmpeg` is a free and open-source command-line tool for transcoding multimedia files. It contains a set of shared audio and video libraries such as `libavcodec`, `libavformat`, and `libavutil`. With `FFmpeg`, you can convert between various video and audio formats, set sample rates, and resize videos.
+
+This tutorial covers the steps required to install `FFmpeg` on `Ubuntu 18.04`. We will show you how to install the distro stable version and the latest version of `FFmpeg`.
