@@ -7,19 +7,13 @@ What all the arguments mean ?
 | `-f dshow` | build and run GStreamer pipelines from the command line |
 | `-i video="USB Video Device":audio="Microphone (USB Audio Device)"` | find out what GStreamer elements you have available and their capabilities |
 | `-vcodec libx264` | - video codec (libx264 for h264). |
--acodec aac - audio codec (aac).
-
--preset ultrafast - encoding preset (ultrafast, superfast, veryfast, faster, fast, medium, slow, slower, veryslow, placebo).
-
--tune zerolatency - tune zerolatency sends an I-Frame (complete pic) every frame so that users to not need to wait for intermetiate frames to complete.
-
--thread_type slice - slice-based threading tells all CPU threads work on the same frame, reducing latency a lot.
-
--slices 1 - has to be 1 for vMix to decode the stream, don't know why.
-
--intra-refresh 1 intra-refresh has to be set to 1 because vMix expects a latency of 1 frame, I think.
-
--r 30 - framerate.
+| `-acodec aac` | audio codec (aac). |
+| `-preset ultrafast` | encoding preset (ultrafast, superfast, veryfast, faster, fast, medium, slow, slower, veryslow, placebo). |
+| `-tune zerolatency` | tune zerolatency sends an I-Frame (complete pic) every frame so that users to not need to wait for intermetiate frames to complete.|
+| `-thread_type slice` | slice-based threading tells all CPU threads work on the same frame, reducing latency a lot.|
+| `-slices 1` | has to be 1 for vMix to decode the stream, don't know why.|
+| `-intra-refresh 1` | intra-refresh has to be set to 1 because vMix expects a latency of 1 frame, I think. |
+| `-r 30` | framerate. |
 
 -g 60 - GOP (Group of Pictures), simply multiply your output frame rate * 2.
 
