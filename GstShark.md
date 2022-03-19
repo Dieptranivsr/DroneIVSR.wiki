@@ -41,5 +41,29 @@ $ sudo apt install graphviz libgraphviz-dev
 $ sudo apt install octave epstool babeltrace
 ```
 
+Building GstShark Tracers
+-------------------------
 
+The GstShark project comes packed as a typical GNU open source project. Use autogen/make to build the project:
+```shell
+$ ./autogen.sh $OPTIONS # CHOOSE THE APPROPRIATE CONFIGURATION FROM THE TABLE BELOW
+$ make
+```
+For the most common build targets, the recommended options are listed below.
+
+Table 1. Platform configuration options
+| System | Configure Option |
+| --- | --- |
+| Ubuntu 64 bits | --prefix /usr/ --libdir /usr/lib/x86_64-linux-gnu/ |
+| RidgeRun's Embedded FS | --prefix /usr/ |
+| Raspbian/Raspberry Pi | --prefix /usr/lib/ --libdir /usr/lib/arm-linux-gnueabihf/ |
+| NVIDIA Jetson SoCs TX1 TX2 Nano Xavier NX | --prefix /usr/ --libdir /usr/lib/aarch64-linux-gnu/ |
+
+Installing GstShark Tracers
+---------------------------
+
+To install the tracers, use the install rules of the Makefile.
+```shell
+$ sudo make install
+```
 
