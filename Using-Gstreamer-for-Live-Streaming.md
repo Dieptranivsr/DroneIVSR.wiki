@@ -15,6 +15,13 @@ $ gst-launch-1.0 -v v4l2src device=/dev/video0 ! video/x-raw, width=640, height=
 $ gst-launch-1.0 udpsrc port=5000 ! application/x-rtp,encoding-name=H264,payload=96 ! rtph264depay ! h264parse ! avdec_h264 ! videoconvert ! video/x-raw,format=RGB ! jpegenc ! multifilesink location=/home/nguyenanhquang/Pictures/images/file-%03d.jpg
 ```
 
+```shell
+### VP8
+$ gst-launch-1.0 -v v4l2src device=/dev/video0 ! video/x-raw, width=640, height=480, framerate=15/1 ! omxvp8enc ! rtpvp8pay mtu=1400 ! udpsink host=192.168.68.38 port=5000 sync=false async=false
+
+$ gst-launch-1.0 udpsrc port=5000 ! application/x-rtp,encoding-name=VP8,payload=96 ! rtpvp8depay ! avdec_vp8 ! videoconvert ! video/x-raw,format=RGB ! jpegenc ! multifilesink location=/home/nguyenanhquang/Pictures/images/file-%03d.jpg
+```
+
 # Using Gstreamer
 ## Note
 | Command | Description |
