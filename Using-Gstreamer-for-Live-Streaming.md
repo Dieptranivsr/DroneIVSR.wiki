@@ -2,7 +2,7 @@ Special Command Line
 ====================
 
 ```shell
-$ gst-launch-1.0 
+$ gst-launch-1.0 -v v4l2src device=/dev/video0 ! video/x-raw, width=640, height=480, framerate=15/1 ! videoconvert ! omxh264enc control-rate=2 bitrate=4000000 ! video/x-h264, stream-format=byte-stream ! rtph264pay mtu=1400 ! udpsink host=192.168.68.38 port=5200 sync=false async=false
 ```
 
 # Using Gstreamer
