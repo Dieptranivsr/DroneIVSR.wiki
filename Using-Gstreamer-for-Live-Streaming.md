@@ -1,3 +1,9 @@
+Special Command Line
+====================
+
+```shell
+$ gst-launch-1.0 
+```
 
 # Using Gstreamer
 ## Note
