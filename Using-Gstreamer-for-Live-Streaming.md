@@ -2,6 +2,11 @@ Special Command Line
 ====================
 
 ```shell
+$ gst-launch-1.0 -v v4l2src device=/dev/video0 ! video/x-raw,width=640,height=480,framerate=15/1 ! nvjpegenc ! udpsink host=192.168.68.38 port=5000 sync=false async=false
+$ gst-launch-1.0 udpsrc port=5000 ! application/x-rtp,encoding-name=JPEG,payload=96 ! jpegdec ! videoconvert !
+```
+
+```shell
 ### H.264
 $ gst-launch-1.0 -v v4l2src device=/dev/video0 ! video/x-raw,width=640,height=480,framerate=15/1 ! omxh264enc control-rate=2 bitrate=4000000 ! video/x-h264, stream-format=byte-stream ! rtph264pay mtu=1400 ! udpsink host=192.168.68.38 port=5000 sync=false async=false
 
