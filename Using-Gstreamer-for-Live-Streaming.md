@@ -5,7 +5,7 @@ Special Command Line
 ### Nvidia JPEG encode/decoder
 $ gst-launch-1.0 -v v4l2src device=/dev/video0 ! video/x-raw,width=640,height=480,framerate=15/1 ! nvjpegenc ! rtpjpegpay ! udpsink host=192.168.68.38 port=5000 sync=false async=false
 
-$ gst-launch-1.0 udpsrc port=5000 ! application/x-rtp,encoding-name=JPEG,payload=96 ! rtpjpegdepay !
+$ gst-launch-1.0 udpsrc port=5000 ! application/x-rtp,encoding-name=JPEG,payload=96 ! rtpjpegdepay ! multifilesink location=/home/dieptran/Pictures/images/file-%03d.jpg
 ```
 
 ```shell
