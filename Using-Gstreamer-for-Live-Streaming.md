@@ -14,13 +14,13 @@ $ gst-launch-1.0 -v v4l2src device=/dev/video2 ! video/x-raw, framerate=6/1 ! vi
 # NVENC V4L2
 $ gst-launch-1.0 -v v4l2src device=/dev/video2 ! video/x-raw,framerate=6/1 ! nvvidconv ! omxh264enc control-rate=2 bitrate=4000000 ! video/x-h264, stream-format=byte-stream ! rtph264pay mtu=1400 ! udpsink host=192.168.68.38 port=5000 sync=false async=false
 
-$ gst-launch-1.0 udpsrc port=5000 ! application/x-rtp,encoding-name=H264,payload=96 ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=RGB ! decodebin ! videoconvert ! pngenc  ! multifilesink location=/home/dieptran/Pictures/Test/file-%03d.png
+$ gst-launch-1.0 udpsrc port=5000 ! application/x-rtp,encoding-name=H264,payload=96 ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=RGB ! decodebin ! videoconvert ! pngenc ! multifilesink location=/home/dieptran/Pictures/Test/file-%03d.png
 ```
 ```shell
 # NVENC V4L2
 $ gst-launch-1.0 -v v4l2src device=/dev/video2 ! video/x-raw,framerate=6/1 ! nvvidconv ! nvv4l2h265enc bitrate=8000000 insert-sps-pps=true ! rtph265pay mtu=1400 ! udpsink host=192.168.68.66 port=5000 sync=false async=false
 
-$ gst-launch-1.0 udpsrc port=5000 ! application/x-rtp,encoding-name=H265,payload=96 ! rtph265depay ! avdec_h265 ! videoconvert ! video/x-raw,format=RGB ! decodebin ! videoconvert ! pngenc ! multifilesink location=/home/dieptran/Pictures/images/file-%03d.png
+$ gst-launch-1.0 udpsrc port=5000 ! application/x-rtp,encoding-name=H265,payload=96 ! rtph265depay ! avdec_h265 ! videoconvert ! video/x-raw,format=RGB ! decodebin ! videoconvert ! pngenc ! multifilesink location=/home/dieptran/Pictures/Test/file-%03d.png
 ```
 # Advance
 ```shell
