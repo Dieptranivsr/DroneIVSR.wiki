@@ -6,6 +6,10 @@ Special Command Line
 $ gst-launch-1.0 -v v4l2src device=/dev/video2 ! video/x-raw,framerate=15/1 ! nvvidconv! nvjpegenc ! rtpjpegpay ! udpsink host=192.168.68.38 port=5000 sync=false async=false
 
 $ gst-launch-1.0 udpsrc port=5000 ! application/x-rtp,encoding-name=JPEG,payload=96 ! rtpjpegdepay ! multifilesink location=/home/dieptran/Pictures/images/file-%03d.jpg
+# -----------------------------
+$ gst-launch-1.0 -v v4l2src device=/dev/video2 ! video/x-raw, framerate=6/1 ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=192.168.68.17 port=5200
+
+
 ```
 
 ```shell
