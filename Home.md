@@ -99,6 +99,12 @@ from "/usr/include/opencv" to "/usr/include/opencv4"
 [Err] [REST.cc:205] Error in REST request
 -----------------------------------------
 
+Preflight Fail: High Accelerometer Bias
+[ERROR] [1648489720.906407535, 3544.900000000]: FCU: Preflight Fail: High Accelerometer Bias
+-------------------------------------------------------------------------------------------------------------------------------------------------
+![Screenshot from 2022-03-29 01-26-41](https://user-images.githubusercontent.com/69444682/160462764-7e5360e3-38ae-4aa6-8377-9dd8f57cd5b6.png)
+
+
 ----------------------------------------------
 ## Hi, everyone. Welcome to tdbot !
 
