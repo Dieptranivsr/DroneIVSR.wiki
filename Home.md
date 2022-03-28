@@ -95,7 +95,10 @@ change link directory to opencv folder :
 from "/usr/include/opencv" to "/usr/include/opencv4"
 ```
 ![Screenshot from 2022-01-18 16-09-11](https://user-images.githubusercontent.com/69444682/149905917-53eaa17c-bfca-4d3d-b44f-52834eef0e96.png)
- 
+
+[Err] [REST.cc:205] Error in REST request
+-----------------------------------------
+
 ----------------------------------------------
 ## Hi, everyone. Welcome to tdbot !
 
