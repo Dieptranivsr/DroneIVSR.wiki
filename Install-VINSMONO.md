@@ -1,3 +1,5 @@
+NOTE: yet install OpenCV & install ros-melodic-full-desktop
+
 Step 1: Install ROS and prerequisites
 -------------------------------------
 
