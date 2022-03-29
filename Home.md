@@ -104,6 +104,11 @@ Preflight Fail: High Accelerometer Bias
 -------------------------------------------------------------------------------------------------------------------------------------------------
 ![Screenshot from 2022-03-29 01-26-41](https://user-images.githubusercontent.com/69444682/160462764-7e5360e3-38ae-4aa6-8377-9dd8f57cd5b6.png)
 
+Error about Rosbag Reacord
+--------------------------
+```shell
+$ rosbag record -o ~/ -a -x "(.*)theora(.*)|(.*)compressed(.*)"
+```
 
 ----------------------------------------------
 ## Hi, everyone. Welcome to tdbot !
