@@ -39,8 +39,9 @@ $ make test
 $ sudo make install
 ```
 
+Step 3: Install VINSMONO
+------------------------
 ```shell
-# Step 3: Install VINSMONO
 $ cd ~/catkin_ws/src
 $ git clone https://github.com/HKUST-Aerial-Robotics/VINS-Mono.git
 $ cd ../
@@ -48,7 +49,8 @@ $ catkin build
 $ source ~/catkin_ws/devel/setup.bash
 ```
 
+Step 4: Test VINSMONO
+---------------------
 ```shell
-# Step 4: Test VINSMONO
 https://github.com/HKUST-Aerial-Robotics/VINS-Mono part 3
 ```
