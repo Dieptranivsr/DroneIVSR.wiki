@@ -4,6 +4,7 @@
 
 1. [Graduate Project](#graduateproject)
     1. [px4_fas_planner]() 
+    1. [vinsmono](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-VINSMONO)
 
 1. [Ubuntu](#ubuntu)
     1. [Make all the Python scripts executable](https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable)
