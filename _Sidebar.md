@@ -2,6 +2,9 @@
 <summary><b>Table of Contents :point_left:</b></summary>
 <!-- MarkdownTOC -->
 
+1. [Graduate Project](#graduateproject)
+    1. [px4_fas_planner]() 
+
 1. [Ubuntu](#ubuntu)
     1. [Make all the Python scripts executable](https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable)
     1. [Alternative default is python 3](https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3)
