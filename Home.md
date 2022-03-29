@@ -107,7 +107,7 @@ Preflight Fail: High Accelerometer Bias
 Error about Rosbag Reacord
 --------------------------
 ```shell
-$ rosbag record -o ~/ -a -x "(.*)theora(.*)|(.*)compressed(.*)"
+$ rosbag record -o ~/ -a -x "(.*)theora(.*)|(.*)compressed(.*)|(.*)global_position(.*)|(.*)imu(.*)"
 ```
 
 ----------------------------------------------
