@@ -1,9 +1,9 @@
 Running VINS-Mono with Realsense D435i from scratch
 ===================================================
-(1) Install and check librealsense SDK 2.0
-(2) Install and check realsense
-(3) Install and test VINS-Mono
-(4) Run VINS-Mono on D435i
+1. Install and check librealsense SDK 2.0
+2. Install and check realsense
+3. Install and test VINS-Mono
+4. Run VINS-Mono on D435i
 
 The process of testing D435i this time went relatively smoothly, it only took an afternoon to complete, much better than the previous test of ZR300 and SR300, here is the whole process of running VINS-Mono with D435i (no technical content), firstly Under My Computer Configuration.
 
