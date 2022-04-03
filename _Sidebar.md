@@ -11,7 +11,7 @@
     1. [Alternative default is python 3](https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3)
     1. [Install Gstreamer && Live Streaming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-Gstreamer-for-Live-Streaming)
     1. [ROS on Multiple Computer Connecting Jetson Nano with PC over LAN](https://github.com/Dieptranivsr/DroneIVSR/wiki/ROS-on-Multiple-Computer_Connecting-Jetson-Nano-with-PC-over-LAN)
-    1. [How to enable NVIDIA Graphics Driver]()
+    1. [How to enable NVIDIA Graphics Driver](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-to-enable-NVIDIA-Graphics-Driver)
 
 1. [Gstreamer](#gstreamer)
     1. [Install Gstreamer for Live Streaming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-Gstreamer-for-Live-Streaming)
