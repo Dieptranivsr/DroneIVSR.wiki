@@ -1,9 +1,6 @@
-
-1. [Graduate Project](#graduateproject)
-    1. [enable full map of view](#full-map) 
-    1. [Fix bug about virtual ceiling](#fix-bug-about-virtual-ceiling)
-
-1. [Big Project](https://github.com/Dieptranivsr/DroneIVSR/wiki/TFmini-s-Lidar-with-Jetson-Nano)
+## Table of contents
+1. [enable full map of view](#full-map) 
+1. [Fix bug about virtual ceiling](#fix-bug-about-virtual-ceiling)
 
 [Full Map](#full-map)
 ========
