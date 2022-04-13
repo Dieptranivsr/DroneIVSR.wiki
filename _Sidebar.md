@@ -3,7 +3,7 @@
 <!-- MarkdownTOC -->
 
 1. [Graduate Project](#graduateproject)
-    1. [px4_fas_planner]() 
+    1. [px4_fas_planner](https://github.com/Dieptranivsr/DroneIVSR/wiki/Note-Fast-Planner) 
     1. [vinsmono](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-VINSMONO)
 
 1. [Big Project](https://github.com/Dieptranivsr/DroneIVSR/wiki/TFmini-s-Lidar-with-Jetson-Nano)
