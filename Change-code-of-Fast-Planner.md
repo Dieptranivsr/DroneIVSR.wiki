@@ -1,8 +1,8 @@
 ## Table of contents
-1. [enable full map of view](#full-map) 
+1. [Enable full map of view](#full-map) 
 1. [Fix bug about virtual ceiling](#fix-bug-about-virtual-ceiling)
 
-[Full Map](#full-map)
+[Enable full map of view](#full-map)
 ========
 
 ![Screenshot from 2022-04-13 13-47-25](https://user-images.githubusercontent.com/69444682/163116791-f66c1923-3598-4483-8e57-135370095541.png)
