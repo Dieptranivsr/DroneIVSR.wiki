@@ -15,5 +15,5 @@
 
 FIX code
 
-<img src="https://user-images.githubusercontent.com/69444682/163224216-cf42009e-417c-4e58-a4d4-87523ea3a117.png" width="500">
+<img src="https://user-images.githubusercontent.com/69444682/163224216-cf42009e-417c-4e58-a4d4-87523ea3a117.png" width="700">
 
