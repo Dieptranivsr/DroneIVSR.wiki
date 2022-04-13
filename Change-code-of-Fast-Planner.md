@@ -5,7 +5,7 @@
 [Enable full map of view](#enable-full-map-of-view)
 ========
 
-<img src="https://user-images.githubusercontent.com/69444682/163225331-1517e3e0-8fb6-4862-b46b-85b1977d6e5b.png" width="400">
+<img src="https://user-images.githubusercontent.com/69444682/163225331-1517e3e0-8fb6-4862-b46b-85b1977d6e5b.png" width="450">
 
 [Fix bug about virtual ceiling](#fix-bug-about-virtual-ceiling)
 =============================
