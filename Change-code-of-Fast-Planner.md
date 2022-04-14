@@ -23,10 +23,11 @@ FIX code => Comment code lines
 
 Increase map size
 
-<img src="https://user-images.githubusercontent.com/69444682/163340742-96fbfab0-fbf5-4470-8a00-a59b8b69a806.png" width="500">
+<img src="https://user-images.githubusercontent.com/69444682/163340735-003e6f5b-153f-4add-b152-e290dd87ee8b.png" width="500">
 
 Change the depth camera's parameter
- 
-<img src="https://user-images.githubusercontent.com/69444682/163340735-003e6f5b-153f-4add-b152-e290dd87ee8b.png" width="500">
+
+<img src="https://user-images.githubusercontent.com/69444682/163340742-96fbfab0-fbf5-4470-8a00-a59b8b69a806.png" width="500">
+
 
 
