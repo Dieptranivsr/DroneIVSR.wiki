@@ -3,7 +3,9 @@
 <!-- MarkdownTOC -->
 
 1. [Graduate Project](#graduateproject)
-    1. [px4_fas_planner](https://github.com/Dieptranivsr/DroneIVSR/wiki/Change-code-of-Fast-Planner) 
+    1. [Fast Planner](#fast-planner)
+        1. [getKinoTraj]()
+        1. [px4_fas_planner](https://github.com/Dieptranivsr/DroneIVSR/wiki/Change-code-of-Fast-Planner) 
     1. [vinsmono](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-VINSMONO)
 
 1. [Big Project](https://github.com/Dieptranivsr/DroneIVSR/wiki/TFmini-s-Lidar-with-Jetson-Nano)
