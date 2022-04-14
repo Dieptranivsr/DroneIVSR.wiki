@@ -1,7 +1,7 @@
 ## Table of contents
 1. [Enable full map of view](#enable-full-map-of-view) 
 1. [Fix bug about virtual ceiling](#fix-bug-about-virtual-ceiling)
-1. [Please adjust your parameters accordingly](#please-adjust-your-parameters-accordingly)
+1. [Adjust your parameters accordingly](#please-adjust-your-parameters-accordingly)
 
 [Enable full map of view](#enable-full-map-of-view)
 ========
@@ -14,9 +14,18 @@
 <img src="https://user-images.githubusercontent.com/69444682/163221180-e3db8934-4d29-4212-843d-ef0cb5b154e8.png" width="409">
 <img src="https://user-images.githubusercontent.com/69444682/163221190-54142ecd-c2b4-4a40-9722-e1bf10dc1a33.png" width="400">
 
-FIX code
+FIX code => Comment code lines
 
 <img src="https://user-images.githubusercontent.com/69444682/163224216-cf42009e-417c-4e58-a4d4-87523ea3a117.png" width="700">
 
-[Please adjust your parameters accordingly](#please-adjust-your-parameters-accordingly)
-=========================================
+[Adjust your parameters accordingly](#please-adjust-your-parameters-accordingly)
+====================================
+
+Increase map size
+<img src="https://user-images.githubusercontent.com/69444682/163340742-96fbfab0-fbf5-4470-8a00-a59b8b69a806.png" width="400">
+![Screenshot from 2022-04-14 14-58-41]()
+
+Change the depth camera's parameter 
+<img src="https://user-images.githubusercontent.com/69444682/163340735-003e6f5b-153f-4add-b152-e290dd87ee8b.png" width="400">
+
+
