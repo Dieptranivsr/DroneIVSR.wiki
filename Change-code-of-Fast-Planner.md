@@ -29,5 +29,5 @@ Change the depth camera's parameter
 
 <img src="https://user-images.githubusercontent.com/69444682/163340742-96fbfab0-fbf5-4470-8a00-a59b8b69a806.png" width="500">
 
-Stay tuned for the next update at next weeks
+Stay tuned for the next update next weeks
 
