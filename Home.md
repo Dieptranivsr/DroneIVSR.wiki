@@ -23,8 +23,11 @@ Output: pip 9.0.1 from /usr/lib/python2.7/dist-packages (python 2.7)
 5) Install Jetson stats
 ``` 
 $ sudo -H pip install -U jetson-stats
+
+# active
+$ sudo systemctl restart jetson_stats.service
 ```
-Then enable swapfile 8GB
+Logout or reboot this board, then enable swapfile 8GB
 
 6) Install Catkin tools
 ```shell
