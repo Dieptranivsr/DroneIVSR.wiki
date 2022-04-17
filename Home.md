@@ -1,11 +1,16 @@
 ## Setup Ubuntu For Fast Planner
 1) Set up Jetpack 46
 
-2) Install Nano
+2) Update & Upgrade
+```shell
+$ sudo apt-get update
+$ sudo apt-get upgrade
+```
+3) Install Nano
 ``` 
 $ sudo apt-get install nano
 ```
-3) Install pip for Python 
+4) Install pip for Python 
 ```
 $ sudo apt install python3-pip
 $ pip3 --version
@@ -15,17 +20,17 @@ $ sudo apt install python-pip
 $ pip --version
 Output: pip 9.0.1 from /usr/lib/python2.7/dist-packages (python 2.7)
 ```
-4) Install Jetson stats
+5) Install Jetson stats
 ``` 
 $ sudo -H pip install -U jetson-stats
 ```
 Then enable swapfile 8GB
 
-5) Install Catkin tools
+6) Install Catkin tools
 ```shell
 $ sudo apt-get install ros-melodic-catkin python-catkin-tools 
 ```
-6) Install ROS-Melodic
+7) Install ROS-Melodic
 
 ```shell
 ## Install ROS ##
@@ -59,7 +64,7 @@ $ sudo rosdep init
 
 $ rosdep update 
 ```
-7) Install Mavros
+8) Install Mavros
 
 ```shell
 $ sudo apt install ros-melodic-mavros ros-melodic-mavros-msgs ros-melodic-mavros-extras 
