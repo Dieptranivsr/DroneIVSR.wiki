@@ -18,6 +18,10 @@ FIX code => Comment code lines
 
 <img src="https://user-images.githubusercontent.com/69444682/163224216-cf42009e-417c-4e58-a4d4-87523ea3a117.png" width="700">
 
+OR
+
+<img src="https://user-images.githubusercontent.com/69444682/163784111-94b1a4e3-3297-47a9-8493-d841e7a88942.png" width="700">
+
 [Adjust your parameters accordingly](#please-adjust-your-parameters-accordingly)
 ====================================
 
