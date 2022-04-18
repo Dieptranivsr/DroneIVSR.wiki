@@ -20,6 +20,7 @@ FIX code
 | --- | --- |
 | Comment this code lines | Increase `sdf_map/virtual_ceil_height` parameter accordingly with map size |
 | <img src="https://user-images.githubusercontent.com/69444682/163224216-cf42009e-417c-4e58-a4d4-87523ea3a117.png" width="500"> | <img src="https://user-images.githubusercontent.com/69444682/163784178-e6325ae8-dd43-48fd-aa0c-44d171fc2439.png" width="500"> |
+| <img src="https://user-images.githubusercontent.com/69444682/163785504-aabf157f-1438-41cd-9bac-bb797af6650c.png" width="500"> |  |
 
 [Adjust your parameters accordingly](#please-adjust-your-parameters-accordingly)
 ====================================
