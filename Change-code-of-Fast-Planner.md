@@ -20,7 +20,7 @@ FIX code => Comment code lines
 
 OR
 
-<img src="https://user-images.githubusercontent.com/69444682/163784111-94b1a4e3-3297-47a9-8493-d841e7a88942.png" width="700">
+<img src="https://user-images.githubusercontent.com/69444682/163784178-e6325ae8-dd43-48fd-aa0c-44d171fc2439.png" width="700">
 
 [Adjust your parameters accordingly](#please-adjust-your-parameters-accordingly)
 ====================================
