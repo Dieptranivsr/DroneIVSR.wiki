@@ -22,6 +22,11 @@ OR
 
 <img src="https://user-images.githubusercontent.com/69444682/163784178-e6325ae8-dd43-48fd-aa0c-44d171fc2439.png" width="700">
 
+| Command | Description |
+| --- | --- |
+| <img src="https://user-images.githubusercontent.com/69444682/163224216-cf42009e-417c-4e58-a4d4-87523ea3a117.png" width="300">
+ | <img src="https://user-images.githubusercontent.com/69444682/163784178-e6325ae8-dd43-48fd-aa0c-44d171fc2439.png" width="300"> |
+
 [Adjust your parameters accordingly](#please-adjust-your-parameters-accordingly)
 ====================================
 
