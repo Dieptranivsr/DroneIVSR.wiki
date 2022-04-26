@@ -6,7 +6,7 @@
     1. [Fast Planner](#fast-planner)
         1. [getKinoTraj]()
         1. [px4_fas_planner](https://github.com/Dieptranivsr/DroneIVSR/wiki/Change-code-of-Fast-Planner) 
-        1. [Spline](https://github.com/Dieptranivsr/DroneIVSR/wiki/Spline)
+        1. [B_Spline](https://github.com/Dieptranivsr/DroneIVSR/wiki/B_Spline)
     1. [vinsmono](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-VINSMONO)
     1. [TOEIC](https://github.com/Dieptranivsr/DroneIVSR/wiki/TOEIC)
 
