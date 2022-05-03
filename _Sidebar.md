@@ -34,6 +34,7 @@
     1. [FFmpeg Live streaming](https://github.com/Dieptranivsr/DroneIVSR/wiki/FFmpeg-Live-streaming)
 1. [Github](#github)
     1. [Command Line Github](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
+    1. [Diagram Syntax](https://github.com/Dieptranivsr/DroneIVSR/wiki/Diagram-Syntax)
 
 1. [C++](#c++)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array)
