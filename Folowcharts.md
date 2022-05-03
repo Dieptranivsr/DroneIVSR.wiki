@@ -13,7 +13,10 @@ flowchart LR
     id
 ```
 
-> **Note** The id is what is displayed in the box.
+```mermaid
+flowchart LR
+    id
+```
 
 ### A node with text
 
