@@ -5,6 +5,7 @@
 1. [Github](#github)
     1. [Command Line Github](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
     1. [Diagram Syntax](https://github.com/Dieptranivsr/DroneIVSR/wiki/Diagram-Syntax)
+        1. [Flowchart](https://github.com/Dieptranivsr/DroneIVSR/wiki/Folowcharts)
 1. [Graduate Project](#graduateproject)
     1. [Fast Planner](#fast-planner)
         1. [getKinoTraj]()
