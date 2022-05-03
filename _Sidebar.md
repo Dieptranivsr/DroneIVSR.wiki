@@ -2,6 +2,9 @@
 <summary><b>Table of Contents :point_left:</b></summary>
 <!-- MarkdownTOC -->
 
+1. [Github](#github)
+    1. [Command Line Github](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
+    1. [Diagram Syntax](https://github.com/Dieptranivsr/DroneIVSR/wiki/Diagram-Syntax)
 1. [Graduate Project](#graduateproject)
     1. [Fast Planner](#fast-planner)
         1. [getKinoTraj]()
@@ -32,9 +35,6 @@
 1. [FFmpeg](#ffmpeg)
     1. [Install FFmpeg on Ubuntu 18.04](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-FFmpeg-on-Ubuntu-18.04)
     1. [FFmpeg Live streaming](https://github.com/Dieptranivsr/DroneIVSR/wiki/FFmpeg-Live-streaming)
-1. [Github](#github)
-    1. [Command Line Github](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
-    1. [Diagram Syntax](https://github.com/Dieptranivsr/DroneIVSR/wiki/Diagram-Syntax)
 
 1. [C++](#c++)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array)
