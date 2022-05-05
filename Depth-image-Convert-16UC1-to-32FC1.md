@@ -1,6 +1,6 @@
 Check parameter:
-1. [check.cpp](#check-cpp)
-1. [CMakeLists.txt](#cmakelists-txt)
+1. [check.cpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/Depth-image-Convert-16UC1-to-32FC1#checkcpp)
+1. [CMakeLists.txt](https://github.com/Dieptranivsr/DroneIVSR/wiki/Depth-image-Convert-16UC1-to-32FC1#cmakelists-txt)
 1. [package.xml](#package-xml)
 
 # check.cpp
