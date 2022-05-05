@@ -63,7 +63,7 @@ find_package(PCL 1.7 REQUIRED)
 
 catkin_package(
 # INCLUDE_DIRS include
-# LIBRARIES checkDepthCam
+# LIBRARIES check_depthcamera
 # CATKIN_DEPENDS roscpp
 #  DEPENDS system_lib
 )
