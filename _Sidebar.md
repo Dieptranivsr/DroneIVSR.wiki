@@ -13,6 +13,7 @@
         1. [B_Spline](https://github.com/Dieptranivsr/DroneIVSR/wiki/B_Spline)
     1. [vinsmono](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-VINSMONO)
     1. [TOEIC](https://github.com/Dieptranivsr/DroneIVSR/wiki/TOEIC)
+    1. [Depth image Convert 16UC1 to 32FC1](https://github.com/Dieptranivsr/DroneIVSR/wiki/Depth-image-Convert-16UC1-to-32FC1)
 
 1. [Big Project](https://github.com/Dieptranivsr/DroneIVSR/wiki/TFmini-s-Lidar-with-Jetson-Nano)
 
