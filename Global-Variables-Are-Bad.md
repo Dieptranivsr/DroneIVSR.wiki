@@ -420,3 +420,12 @@ code may become this.
    String_ListManager myListManager = new myListManager(myList); // local
    etc...
 ```
+
+Of course, listFactory is global, so **you ought to start the de-globalizing process all over the same again**, because you hace created new globals somewhere to deal with the new extensions. I have found that at any random point of the program, I always need/have some global variable or other. I just try reducing them to the minim. For this example, probably listFactory can be left as global. I would only convert it to local if I foresaw some need for n different List_Factory methods in the future. -- Enric Naval October 2005 
+
+## Basic OO Concept - Cohesive Methods
+
+One of the major arguments against global variables is that they defy the basic OO concept of cohesive methods. With a global variable all of the accesses and operations on the variable are scattered around the code. By pulling all of the methods into a single class or module, they can be evaluated and maintained as a unit.
+
+Pervasive use of accessors for loading and storing at least moves problems from "state" space into "behavior" space, where they can be addressed more straightforwardly. Mechanisms for limiting the visibility of methods are more mature and are more effectively supported by various language alternatives. 
+
