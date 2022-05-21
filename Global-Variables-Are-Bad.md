@@ -97,16 +97,50 @@ making it work correctly in a concurrent environment.
 * "I don't want to pass it around all the time."
 * "I'm not sure in what class this data belongs, so I'll make it global."
 
+**Problem:** Adding globals is really easy. It's easy to get in the habit of
+declaring them. It is much faster than thinking of a good design.
+
+**Compounded:** In some simple circumstances, it really is the simplest thing
+to do.
+
+**Even worse:** Once you have a global variable, it's much harder to get rid of it
+as time goes on.
+
+**Question:** How does a programmer learn to avoid this temptation except in
+the simplest of cases?
+
+For experienced programmers, there is little temptation. Using a local or the
+SingletonPattern is usually easy, even if it does take a few extra seconds to
+type. After you get burned a couple of times, you will forget the notion that
+globals would make things easier.
+
+But SingletonsAreEvil. But besides that contentious fact, could you give a toy
+example of how using a local or parameter would be fairly easy (remember,
+the list is being used 'in a lot of different places').
+
+Perhaps SingletonsAreEvil, but SingletonsAreBetterThanGlobals. Wouldn't
+that mean that GlobalVariablesAreBad is an understatement?
+
+A toy example is unlikely to demonstrate any problem with globals. How
+about we start with you giving a real example of code that you think is
+simplest with globals, and then somebody can show equivalent global-less
+code?
+
+I currently don't have any real examples, since I avoid globals like the plague,
+and any examples I may have come across in the past are not mine to publish
+(and would take up lots of space anyway).
+
+*Well, here's a toy example, which I'm sure will convince nobody. Say you have
+to write a program that reads a bunch of strings from files and then does
+things with that list of strings. Here's the globals-are-simplest approach:*
 
 ```c++
 list<string> myList;
 // global
 void read_strings() { /* read strings into myList */ }
-void print_strings() { /* write contents of myList to stdout
-*/ }
+void print_strings() { /* write contents of myList to stdout */ }
 void sort_strings() { /* sort contents of myList */ }
-void sort_strings_reverse() { /* reverse-sort contents of
-myList */ }
+void sort_strings_reverse() { /* reverse-sort contents of myList */ }
 void unique_strings() { /* remove duplicate strings */ }
 
 int main()
