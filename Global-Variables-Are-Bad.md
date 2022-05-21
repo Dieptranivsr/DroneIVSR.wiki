@@ -74,14 +74,13 @@ Agree, most of the problems stated is possible with any construct that allows th
 
 [[ Perhaps I have a mental block...what's the difference between C "static" and C++ "static"? ]]
 
-Static in C has the following uses: 1) Declare a function/variable to be at file scope - in other words, the opposite of extern. 2) Declare a variable within a function to be common to all invocations of the function, the opposite of automatic.
+*Static in C has the following uses: 1) Declare a function/variable to be at file scope - in other words, the opposite of extern. 2) Declare a variable within a function to be common to all invocations of the function, the opposite of automatic.*
 
-In ANSI C++; use 1) is deprecated and replaced with anonymous namespaces; though much C++ code still uses static in this manner (and as a
-result, it likely won't disappear from the language for a long time). Use 2 is still valid. C++ also adds 3) indicates that a variable class attribute (data member) is to be common to all objects of the class; and 4) indicates that a class method doesn't have a this pointer - instead, it acts like a free function rather than a member function.
+*In ANSI C++; use 1) is deprecated and replaced with anonymous namespaces; though much C++ code still uses static in this manner (and as a result, it likely won't disappear from the language for a long time). Use 2 is still valid. C++ also adds 3) indicates that a variable class attribute (data member) is to be common to all objects of the class; and 4) indicates that a class method doesn't have a this pointer - instead, it acts like a free function rather than a member function.*
 
-For completeness, Java has uses 2-4; it does not have use 1.
+*For completeness, Java has uses 2-4; it does not have use 1.*
 
-Use 2 (common to both) and use 3 (C++ only) are the meanings of "static" which make sense in this context. Original poster, what was your intendedmeaning for the question?
+*Use 2 (common to both) and use 3 (C++ only) are the meanings of "static" which make sense in this context. Original poster, what was your intendedmeaning for the question?*
 
 I know lots of programmers who start working on a problem and their first instinct is, "I need that list in a lot of different places. No problem, we'll just add a global variable... et voila!". When the number of globals starts to get unmanageable, they sometimes put all the globals into one big global list of globals.
 
@@ -93,13 +92,13 @@ I know lots of programmers who start working on a problem and their first instin
 
 **Question:** How does a programmer learn to avoid this temptation except in the simplest of cases?
 
-For experienced programmers, there is little temptation. Using a local or the SingletonPattern is usually easy, even if it does take a few extra seconds to type. After you get burned a couple of times, you will forget the notion that globals would make things easier.
+*For experienced programmers, there is little temptation. Using a local or the SingletonPattern is usually easy, even if it does take a few extra seconds to type. After you get burned a couple of times, you will forget the notion that globals would make things easier.*
 
 But SingletonsAreEvil. But besides that contentious fact, could you give a toy example of how using a local or parameter would be fairly easy (remember, the list is being used 'in a lot of different places').
 
 Perhaps SingletonsAreEvil, but SingletonsAreBetterThanGlobals. Wouldn't that mean that GlobalVariablesAreBad is an understatement?
 
-A toy example is unlikely to demonstrate any problem with globals. How about we start with you giving a real example of code that you think is simplest with globals, and then somebody can show equivalent global-less code?
+*A toy example is unlikely to demonstrate any problem with globals. How about we start with you giving a real example of code that you think is simplest with globals, and then somebody can show equivalent global-less code?*
 
 I currently don't have any real examples, since I avoid globals like the plague, and any examples I may have come across in the past are not mine to publish (and would take up lots of space anyway).
 
@@ -127,7 +126,7 @@ int main()
 }
 ```
 
-Here's the globals-are-unnecessary approach:
+*Here's the globals-are-unnecessary approach:
 
 ```c++
 class String_List
@@ -158,7 +157,7 @@ int main()
 
 Which is better? I think the global-less one is better, but if anyone disagrees, I can't explain it to them.
 
-Any time you find that you need a particular thing in 'a lot of different places', chances are that all those places are conceptually related, and so you can create a class, a namespace, a function, or some other higher-level organizational unit to represent that relationship. This makes the program easier to understand.
+*Any time you find that you need a particular thing in 'a lot of different places', chances are that all those places are conceptually related, and so you can create a class, a namespace, a function, or some other higher-level organizational unit to represent that relationship. This makes the program easier to understand.*
 
 Well this is a very limited example, and perhaps in this case (if you're never going to reuse the code) the globals are not bad. However if you're ever planning on extending the software, you'll have to start moving things around. And it's handier to have a class to move around, than a set of functions. Also if you ever change the structure of m_list, it's easier to look up which methods (just look in the same class) than go through all the sources to see if anyone else besides the -intended- functions are using that structure. -- ChristophePoucet
 
@@ -252,7 +251,7 @@ Pervasive use of accessors for loading and storing at least moves problems from 
 
 You're [RefactoringLegacyCode](http://wiki.c2.com/?RefactoringLegacyCode), you see a global, you want to get rid of it. How do you do this? What are the steps?
 
-Exactly what to do depends on how the global is used. The first step is to find all uses of the global throughout the code, and get a feel for what the significance of the variable is and how it relates to the rest of the program. Pay particular attention to the "lifetime" of the variable (when it gets initialized, when it is first used, when it is last used, how it gets cleaned up). Then, you will probably make the global a data member of a class (for OO languages), or you will write some get/set functions. Converting to the [SingletonPattern](http://wiki.c2.com/?SingletonPattern) is common, but you may discover that it makes more sense for the data element to be a member of an existing singleton, or maybe even an instance variable.
+*Exactly what to do depends on how the global is used. The first step is to find all uses of the global throughout the code, and get a feel for what the significance of the variable is and how it relates to the rest of the program. Pay particular attention to the "lifetime" of the variable (when it gets initialized, when it is first used, when it is last used, how it gets cleaned up). Then, you will probably make the global a data member of a class (for OO languages), or you will write some get/set functions. Converting to the [SingletonPattern](http://wiki.c2.com/?SingletonPattern) is common, but you may discover that it makes more sense for the data element to be a member of an existing singleton, or maybe even an instance variable.*
 
 The following steps work for me.
 
@@ -263,7 +262,11 @@ The following steps work for me.
 1. Review the calls to the read method and see if a more complex functionality should be applied. Follow the approach for writes and unless implementations are identical, create separate access functions.
 1. Analyze the access functions for duplication.
 
-**Ah, it's step #2 which I was missing.**
+*Ah, it's step #2 which I was missing.*
+
+A discussion about whether databases are depositories of "global variables" or not is under [DatabaseNotMoreGlobalThanClasses](http://wiki.c2.com/?DatabaseNotMoreGlobalThanClasses).
+
+*An interesting idea for consideration is what if the database stored the current object, i.e., data and code instead of just the data? Difficulties include multiple language use and disk and memory size on the database.*
 
 See the article "Global Variables Considered Harmful" by W.A. Wulf, M. Shaw. [GlobalVariablesConsideredHarmful](http://wiki.c2.com/?GlobalVariablesConsideredHarmful)
 
@@ -275,7 +278,7 @@ Forced Categorization?
 
 A good example of a global variable is LoginId (or NetworkId) whereby the app is making a lot of security or role-based calls and must pass this all over the place nearly everywhere. Also constants and enums make for a lot of good global variables. Things like colors and their hex values, provided they are used almost everywhere.
 
-Disagree: 1) constants/enums are constant, not variables, 2) they still often are better defined in a scope or namespace (such as color::red) if for no other reason than to avoid name collisions.
+*Disagree: 1) constants/enums are constant, not variables, 2) they still often are better defined in a scope or namespace (such as color::red) if for no other reason than to avoid name collisions.*
 
 Login-ID is not a constant in a language sense. The program likely will need to change it at run-time (near start-up). And even colors can change at run-time because some browsers render them slightly wrong when one is trying to match GIFs.
 
@@ -291,21 +294,21 @@ A compromise may be to make them global function calls. Or perhaps methods of a 
 
 It seems to me that it's impossible to avoid global variables altogether. Even if you have no explicit globals and no singletons, the types themselves are global, are they not? As are the highest-level namespaces. If Service.instance() is a disguised global, isn't it because Service is itself a global? I just took a look at [YouCantEncapsulateEverything](http://wiki.c2.com/?YouCantEncapsulateEverything), which seems to come to a similar conclusion. I'd go a bit further and say that even if the class in question were not a singleton, the statement "new Service()" would refer to the global Service. Of course, the arguments here for minimizing globals apply nonetheless. -- ThomSmith
 
-**The arguments here are for minimising global variables. Types, namespaces, and classes are not variables.**
+*The arguments here are for minimising global variables. Types, namespaces, and classes are not variables.*
 
-** And yet, when you have class variables, this attempt to distinguish classes (and things that contain classes) from global variables starts failing, though of course complexities remain. However, as for the the underlying concept, that classes are not variable:**
+* And yet, when you have class variables, this attempt to distinguish classes (and things that contain classes) from global variables starts failing, though of course complexities remain. However, as for the the underlying concept, that classes are not variable:*
 
 The distinction perhaps depends on the language.
 
-**Please explain?**
+*Please explain?*
 
 [For some languages (like Ruby and Smalltalk) types and classes are mutable objects and, therefore, variable. Consider [MetaObjectProtocol](http://wiki.c2.com/?MetaObjectProtocol). Namespaces may be variable, too, as in Scheme where the environment is reified.]
 
-**True, but that's not what ThomSmith or Top meant, is it?**
+*True, but that's not what ThomSmith or Top meant, is it?*
 
 [I cannot attest to what was meant, only what was said. The distinction does depend on the language. That said, Thom is incorrect. It is not "impossible" to avoid global variables, or even to avoid global references of all sorts. [ObjectCapabilityLanguage](http://wiki.c2.com/?ObjectCapabilityLanguage)s are designed around avoiding global references as a powerful security mechanism, and adherence to the principles eliminate the possibility of [SingletonPattern](http://wiki.c2.com/?SingletonPattern) (of which 'Service.instance()' seems to be an example) being introduced within the code itself. [ContextObject](http://wiki.c2.com/?ContextObject) containing object references to things outside the 'program' eliminates the need for Singletons, and design for threading of [ContextObject](http://wiki.c2.com/?ContextObject) can easily be added to the language ([DynamicScoping](http://wiki.c2.com/?DynamicScoping) or [ExplicitManagementOfImplicitContext](http://wiki.c2.com/?ExplicitManagementOfImplicitContext)). A function like 'Service.instance()' that always returns the same instance for some type 'Service' may be impossible to write.]
 
-**I should have said global references, rather than global variables, which makes the issue a bit different from what's discussed on this page. I meant to include the possibilities of types that are not first-class values, such as in Java. I'm not familiar with [ObjectCapabilityLanguage](http://wiki.c2.com/?ObjectCapabilityLanguage), so I can't comment on them. Lacking such knowledge, I was referring to more conventional languages. Of course, when you're talking about something like Java types, many of the disadvantages of global references are not applicable to begin with.** -- ThomSmith
+*I should have said global references, rather than global variables, which makes the issue a bit different from what's discussed on this page. I meant to include the possibilities of types that are not first-class values, such as in Java. I'm not familiar with [ObjectCapabilityLanguage](http://wiki.c2.com/?ObjectCapabilityLanguage), so I can't comment on them. Lacking such knowledge, I was referring to more conventional languages. Of course, when you're talking about something like Java types, many of the disadvantages of global references are not applicable to begin with.* -- ThomSmith
 
 ['static' variables for classes, and access to the OS via 'System', and access to implicit channels via 'print' or 'current time' and such, would certainly qualify as global references. I agree that it is hard to avoid these things in 'conventional languages', which is in part why conventional languages are not particularly secure - they provide very little confinement internally, so one has EggShellSecurity: one breach and everything's rotten.]
 
