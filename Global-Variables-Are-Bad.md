@@ -350,3 +350,44 @@ int main()
    return 0;
 }
 ```
+
+This way it is very easy to replace the list with new list for debugging
+purposes, or replacing the methods without replacing the list, when you want
+different results. You only have to replace the content of the local variables.
+Other parts of the program using the String_List class are unaffected, because
+they are still invoking the old classes in their own local variables.
+
+```c++
+   ////String_List myList; // local
+   ////String_ListManager myListManager = new myListManager(myList); // local
+   String_List myListTestValues; // local
+   String_ListManagerPerfected myListManager = new
+   myListManagerPerfected(myList); // local
+```
+
+At some point on the future, if the program gets more and more extended, the
+code may become this.
+
+```c++
+   String_List myList;
+   // local
+   if ( condition("avaluators" ) 
+      myList = listFactory.getAvaluatorList(); // filled from a file
+   else if ( condition("teachers" ) 
+      myList = listFactory.getTeacherList();
+      // filled from a file
+   else if ( condition("pupils" ) 
+      myList = listFactory.getPupilList();
+      // filled from a file
+   else if ( condition("DB" ) 
+      myList = listFactory.getList(myDB);
+      // pull data from DB
+   else if ( condition("again" ) myList = formerList;
+      // passed by argument
+   else
+      myList = listFactory.defaultList;
+      // hardcoded inside the class
+      //rest of code is not modified at all
+   String_ListManager myListManager = new myListManager(myList); // local
+   etc...
+```
