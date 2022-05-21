@@ -1,6 +1,4 @@
-> This is something I have a hard time putting in words. I've been bitten by
-> globals in the past, so I 'know' they're 'bad', but for the life of me, I can't
-> explain why. What I'd like is to have some straightforward "Here's why
+> This is something I have a hard time putting in words. I've been bitten by globals in the past, so I 'know' they're 'bad', but for the life of me, I can't explain why. What I'd like is to have some straightforward "Here's why
 > globals are bad" document I can point other people to, preferably with some
 > concrete (if toy) examples.
 
