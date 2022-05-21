@@ -334,10 +334,7 @@ up which methods (just look in the same class) than go through all the
 sources to see if anyone else besides the -intended- functions are using that
 structure. -- ChristophePoucet
 
-For non-globality to be useful, it has to allow extendability or give some
-other benefit. For programs that won't be extended, globals are fine. Allow
-me to rewrite the toy example to be extendable and replaceble. There are
-probably syntaxic errors.
+For non-globality to be useful, it has to allow extendability or give some other benefit. For programs that won't be extended, globals are fine. Allow me to rewrite the toy example to be extendable and replaceble. There are probably syntaxic errors.
 
 ```c++
 class String_List
@@ -380,11 +377,7 @@ int main()
 }
 ```
 
-This way it is very easy to replace the list with new list for debugging
-purposes, or replacing the methods without replacing the list, when you want
-different results. You only have to replace the content of the local variables.
-Other parts of the program using the String_List class are unaffected, because
-they are still invoking the old classes in their own local variables.
+This way it is very easy to replace the list with new list for debugging purposes, or replacing the methods without replacing the list, when you want different results. You only have to replace the content of the local variables. Other parts of the program using the String_List class are unaffected, because they are still invoking the old classes in their own local variables.
 
 ```c++
    ////String_List myList; // local
