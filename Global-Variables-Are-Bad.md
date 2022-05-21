@@ -156,23 +156,11 @@ int main()
 }
 ```
 
-Which is better? I think the global-less one is better, but if anyone disagrees, I
-can't explain it to them.
+Which is better? I think the global-less one is better, but if anyone disagrees, I can't explain it to them.
 
-Any time you find that you need a particular thing in 'a lot of different places',
-chances are that all those places are conceptually related, and so you can
-create a class, a namespace, a function, or some other higher-level
-organizational unit to represent that relationship. This makes the program
-easier to understand.
+Any time you find that you need a particular thing in 'a lot of different places', chances are that all those places are conceptually related, and so you can create a class, a namespace, a function, or some other higher-level organizational unit to represent that relationship. This makes the program easier to understand.
 
-Well this is a very limited example, and perhaps in this case (if you're never
-going to reuse the code) the globals are not bad. However if you're ever
-planning on extending the software, you'll have to start moving things
-around. And it's handier to have a class to move around, than a set of
-functions. Also if you ever change the structure of m_list, it's easier to look
-up which methods (just look in the same class) than go through all the
-sources to see if anyone else besides the -intended- functions are using that
-structure. -- ChristophePoucet
+Well this is a very limited example, and perhaps in this case (if you're never going to reuse the code) the globals are not bad. However if you're ever planning on extending the software, you'll have to start moving things around. And it's handier to have a class to move around, than a set of functions. Also if you ever change the structure of m_list, it's easier to look up which methods (just look in the same class) than go through all the sources to see if anyone else besides the -intended- functions are using that structure. -- ChristophePoucet
 
 For non-globality to be useful, it has to allow extendability or give some other benefit. For programs that won't be extended, globals are fine. Allow me to rewrite the toy example to be extendable and replaceble. There are probably syntaxic errors.
 
