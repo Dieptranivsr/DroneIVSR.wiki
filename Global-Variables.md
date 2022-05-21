@@ -6,7 +6,7 @@ See also the [SingletonPattern](http://wiki.c2.com/?SingletonPattern) and the [M
 
 Why are global variables verboten? I doubt you can write a serious application without a single global variable, not counting the given data, code and stack segment pointers. -- [SunirShah](http://wiki.c2.com/?SunirShah)
 
-    How ironic. I came to this page to disagree. Our latest application doesn't have a single global variable, as that's a restriction of the platform. -- [SunirShah](http://wiki.c2.com/?SunirShah)
+> How ironic. I came to this page to disagree. Our latest application doesn't have a single global variable, as that's a restriction of the platform. -- [SunirShah](http://wiki.c2.com/?SunirShah)
 
 There must be some reason that two opposing views are signed by the same person. It's probably a really amusing one.
 
