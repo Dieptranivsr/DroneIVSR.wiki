@@ -96,3 +96,28 @@ making it work correctly in a concurrent environment.
 * "I'm a slow typist. Globals save me keystrokes."
 * "I don't want to pass it around all the time."
 * "I'm not sure in what class this data belongs, so I'll make it global."
+
+
+```c++
+list<string> myList;
+// global
+void read_strings() { /* read strings into myList */ }
+void print_strings() { /* write contents of myList to stdout
+*/ }
+void sort_strings() { /* sort contents of myList */ }
+void sort_strings_reverse() { /* reverse-sort contents of
+myList */ }
+void unique_strings() { /* remove duplicate strings */ }
+
+int main()
+{
+   read_strings();
+   sort_strings();
+   print_strings();
+   sort_strings_reverse();
+   print_strings();
+   unique_strings();
+   print_strings();
+   return 0;
+}
+```
