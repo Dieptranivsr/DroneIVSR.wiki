@@ -12,7 +12,7 @@
 
 ## Why Global Variables Should Be Avoided When Unnecessary
 
-* Non-locality -- Source code is easiest to understand when the scope of its
+* **Non-locality** -- Source code is easiest to understand when the scope of its
 individual elements are limited. Global variables can be read or modified
 by any part of the program, making it difficult to remember or reason about
 every possible use.
