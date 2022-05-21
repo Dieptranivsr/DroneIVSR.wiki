@@ -287,6 +287,35 @@ int main()
 }
 ```
 
+Here's the globals-are-unnecessary approach:
+
+```c++
+class String_List
+{
+private:
+   list<string> m_List;  // member
+public:
+   void read_strings() { /* read strings into m_List */ }
+   void print_strings() { /* write contents of m_List to stdout */ }
+   void sort_strings() { /* sort contents of m_List */ }
+   void sort_strings_reverse() { /* reverse-sort contents of m_List */ }
+   void unique_strings() { /* remove duplicate strings */ }
+};
+
+int main()
+{
+   String_List myList;  // local
+   myList.read_strings();
+   myList.sort_strings();
+   myList.print_strings();
+   myList.sort_strings_reverse();
+   myList.print_strings();
+   myList.unique_strings();
+   myList.print_strings();
+   return 0;
+}
+```
+
 Which is better? I think the global-less one is better, but if anyone disagrees, I
 can't explain it to them.
 
