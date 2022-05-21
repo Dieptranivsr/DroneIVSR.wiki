@@ -291,17 +291,17 @@ A compromise may be to make them global function calls. Or perhaps methods of a 
 
 It seems to me that it's impossible to avoid global variables altogether. Even if you have no explicit globals and no singletons, the types themselves are global, are they not? As are the highest-level namespaces. If Service.instance() is a disguised global, isn't it because Service is itself a global? I just took a look at [YouCantEncapsulateEverything](http://wiki.c2.com/?YouCantEncapsulateEverything), which seems to come to a similar conclusion. I'd go a bit further and say that even if the class in question were not a singleton, the statement "new Service()" would refer to the global Service. Of course, the arguments here for minimizing globals apply nonetheless. -- ThomSmith
 
-** The arguments here are for minimising global variables. Types, namespaces, and classes are not variables. **
+**The arguments here are for minimising global variables. Types, namespaces, and classes are not variables.**
 
 ** And yet, when you have class variables, this attempt to distinguish classes (and things that contain classes) from global variables starts failing, though of course complexities remain. However, as for the the underlying concept, that classes are not variable:**
 
 The distinction perhaps depends on the language.
 
-** Please explain? **
+**Please explain?**
 
 [For some languages (like Ruby and Smalltalk) types and classes are mutable objects and, therefore, variable. Consider [MetaObjectProtocol](http://wiki.c2.com/?MetaObjectProtocol). Namespaces may be variable, too, as in Scheme where the environment is reified.]
 
-** True, but that's not what ThomSmith or Top meant, is it? **
+**True, but that's not what ThomSmith or Top meant, is it?**
 
 [I cannot attest to what was meant, only what was said. The distinction does depend on the language. That said, Thom is incorrect. It is not "impossible" to avoid global variables, or even to avoid global references of all sorts. [ObjectCapabilityLanguage](http://wiki.c2.com/?ObjectCapabilityLanguage)s are designed around avoiding global references as a powerful security mechanism, and adherence to the principles eliminate the possibility of [SingletonPattern](http://wiki.c2.com/?SingletonPattern) (of which 'Service.instance()' seems to be an example) being introduced within the code itself. [ContextObject](http://wiki.c2.com/?ContextObject) containing object references to things outside the 'program' eliminates the need for Singletons, and design for threading of [ContextObject](http://wiki.c2.com/?ContextObject) can easily be added to the language ([DynamicScoping](http://wiki.c2.com/?DynamicScoping) or [ExplicitManagementOfImplicitContext](http://wiki.c2.com/?ExplicitManagementOfImplicitContext)). A function like 'Service.instance()' that always returns the same instance for some type 'Service' may be impossible to write.]
 
