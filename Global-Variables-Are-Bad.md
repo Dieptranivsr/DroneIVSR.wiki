@@ -286,3 +286,67 @@ int main()
    return 0;
 }
 ```
+
+Which is better? I think the global-less one is better, but if anyone disagrees, I
+can't explain it to them.
+
+Any time you find that you need a particular thing in 'a lot of different places',
+chances are that all those places are conceptually related, and so you can
+create a class, a namespace, a function, or some other higher-level
+organizational unit to represent that relationship. This makes the program
+easier to understand.
+
+Well this is a very limited example, and perhaps in this case (if you're never
+going to reuse the code) the globals are not bad. However if you're ever
+planning on extending the software, you'll have to start moving things
+around. And it's handier to have a class to move around, than a set of
+functions. Also if you ever change the structure of m_list, it's easier to look
+up which methods (just look in the same class) than go through all the
+sources to see if anyone else besides the -intended- functions are using that
+structure. -- ChristophePoucet
+
+For non-globality to be useful, it has to allow extendability or give some
+other benefit. For programs that won't be extended, globals are fine. Allow
+me to rewrite the toy example to be extendable and replaceble. There are
+probably syntaxic errors.
+
+```c++
+class String_List
+{
+public:
+   list<string> m_List; // member
+}
+
+class String_List_Manager
+{
+private:
+   list<string> m_List; // member
+public:
+   String_List_Manager ( String_List m_List )
+   {
+      this.m_List = m_List;
+   }
+
+   void read_strings() { /* read strings into m_List */ }
+   void print_strings() { /* write contents of m_List to stdout */ }
+   void sort_strings() { /* sort contents of m_List */ }
+   void sort_strings_reverse() { /* reverse-sort contents of m_List */ }
+   void unique_strings() { /* remove duplicate strings */
+}
+};
+
+int main()
+{
+   String_List myList; // local
+   String_ListManager myListManager = new
+   myListManager(myList); // local
+   myListManager.read_strings();
+   myListManager.sort_strings();
+   myListManager.print_strings();
+   myListManager.sort_strings_reverse();
+   myListManager.print_strings();
+   myListManager.unique_strings();
+   myListManager.print_strings();
+   return 0;
+}
+```
