@@ -87,7 +87,7 @@ may be thin, but it is valuable.*
 Even in the above cases, it's wise to consider using one of the Alternatives to
 Global Variables to control access to this facility. While this does help future-
 proof the code -- e.g. when your 'small' program grows into a very large one -
-- it can also simplify more immediate problems such as testing the code or
+it can also simplify more immediate problems such as testing the code or
 making it work correctly in a concurrent environment.
 
 ## Really Bad Reasons to Use Global Variables
