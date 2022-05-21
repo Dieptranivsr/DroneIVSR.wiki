@@ -61,5 +61,38 @@ running more than one 'copy' of a system simultaneously, which is greatly
 hindered by any use of shared services - including global memory - that are
 not provided for sharing as part of the test.
 
-## Why the Convenience of Global Variables Sometimes Outweighs the
-Potential Problems
+## Why the Convenience of Global Variables Sometimes Outweighs the Potential Problems
+
+* In a very small or one-off programs, especially of the 'plugin' sort where
+you're essentially writing a single object or short script for a larger system,
+using globals can be the simplest thing that works.
+
+* When global variables represent facilities that truly are available
+throughout the program, their use simplifies the code.
+Some programming languages provide no support or minimal support for
+non-global variables.
+
+* Some people jump through very complicated hoops to avoid using globals.
+Many uses of the SingletonPattern are just thinly veiled globals. If
+something really should be a global, make it a global. Don't do something
+complicated because you might need it someday. *If a global variable exists,
+I would assume that it is used. If it is used, there are methods associated
+with it. Colocate those methods in a single class and one has created a
+singleton. It really is better to specify all of the rules for use of a global
+variable in one place where they can be reviewed for consistency. The veil
+may be thin, but it is valuable.*
+
+=> Example ?
+
+Even in the above cases, it's wise to consider using one of the Alternatives to
+Global Variables to control access to this facility. While this does help future-
+proof the code -- e.g. when your 'small' program grows into a very large one -
+- it can also simplify more immediate problems such as testing the code or
+making it work correctly in a concurrent environment.
+
+## Really Bad Reasons to Use Global Variables
+* "What's a 'local variable'?"
+* "What's a 'data member'?"
+* "I'm a slow typist. Globals save me keystrokes."
+* "I don't want to pass it around all the time."
+* "I'm not sure in what class this data belongs, so I'll make it global."
