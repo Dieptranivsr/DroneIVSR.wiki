@@ -1,0 +1,23 @@
+To quote [AlexanderStepanov](http://wiki.c2.com/?AlexanderStepanov):
+
+> Generic programming is a programming method that is based in finding the most abstract representations of efficient algorithms. That is, you start with an algorithm and find the most general set of requirements that allows it to perform and to perform efficiently. The amazing thing is that many different algorithms need the same set of requirements and there are multiple implementations of these requirements.
+
+Generic programming arose out of Stepanov's work with [AdaLanguage](http://wiki.c2.com/?AdaLanguage), and was then moved over to [CeePlusPlus](http://wiki.c2.com/?CeePlusPlus) to form the [StandardTemplateLibrary](http://wiki.c2.com/?StandardTemplateLibrary). It's also been argued that Lisp supported generic programming well before Stepanov's work, in the form of macros. [LispMacro](http://wiki.c2.com/?LispMacro)s (combined with [DynamicTyping](http://wiki.c2.com/?DynamicTyping)) allow one to express any code fragment in terms of its barest parameters, allowing a level of abstraction that [TemplateMetaprogramming](http://wiki.c2.com/?TemplateMetaprogramming) is only beginning to match.
+
+In some ways, generic programming is simply [WellFactoredCode](http://wiki.c2.com/?WellFactoredCode). The process of breaking a system into reusable chunks will naturally lead to more abstract and generalized routines. One possible difference is that generic programming seeks to determine the most general representation in isolation, while [ReFactoring](http://wiki.c2.com/?ReFactoring) only generalizes code as the client system requires.
+
+There is some confusion in C++ circles over the definition of [GenericProgramming](http://wiki.c2.com/?GenericProgramming), as the most common use for the STL is to provide parameterized container types. This is an instance of generic programming (it seeks to make code more general), but is more properly termed [ParametricPolymorphism](http://wiki.c2.com/?ParametricPolymorphism). Generic programming also covers parameterization over behavior ([HigherOrderFunction](http://wiki.c2.com/?HigherOrderFunction)s) and the use of interfaces or [TypeClasses](http://wiki.c2.com/?TypeClasses) to specify algorithm requirements.
+
+[ConceptCpp](http://wiki.c2.com/?ConceptCpp) introduces [GenericProgramming](http://wiki.c2.com/?GenericProgramming) into [CeePlusPlus](http://wiki.c2.com/?CeePlusPlus) in a more rigorous way and can be used, for example, to enforce requirements when using the STL. [OnceAndOnlyOnce](http://wiki.c2.com/?OnceAndOnlyOnce) requires generalizing code via [ReFactoring](http://wiki.c2.com/?ReFactoring) in order to simplify the implementation. By this method, many abstractions precipitate out of the code, abstractions that we wouldn't even see otherwise. There's the rub. How do you know what abstractions are useful? And how do you know your abstractions are usefully implemented? Yes, there are standard data structures and algorithms. But anything from a specific problem domain we probably won't understand enough to abstract until we write a few systems, as per the [RuleOfThree](http://wiki.c2.com/?RuleOfThree). (See also [ThreeStrikesAndYouRefactor](http://wiki.c2.com/?ThreeStrikesAndYouRefactor), [ThreeStrikesAndYouAutomate](http://wiki.c2.com/?ThreeStrikesAndYouAutomate), [UseBeforeReuse](http://wiki.c2.com/?UseBeforeReuse).) Usually, writing the abstraction up-front is [PrematureAbstraction](http://wiki.c2.com/?PrematureAbstraction).
+
+At the very least, you need to leave the abstraction in flux, even if you know up-front that you'll need an abstraction and know the problem domain. When I write a reusable class-library for a domain in which I am expert, I find I need to tweak the library's [ApplicationProgrammingInterface](http://wiki.c2.com/?ApplicationProgrammingInterface) for the first few applications that use it, no matter how thorough my planning was. This is true even if that planning involved analyzing other implementations. Most of the tweaked library code ends up being refactored from the applications themselves.
+
+--[TimKing](http://wiki.c2.com/?TimKing)
+
+[GenericProgramming](http://wiki.c2.com/?GenericProgramming) was pioneered in other languages prior to STL/templates in C++, but did the name "generic programming" itself come from Stepanov? I can't clearly recall.
+
+Thanks for creating this page; I've been referencing it for a long time. :-) -- [DougMerritt](http://wiki.c2.com/?DougMerritt)
+
+    I think I made this comment back in Jan 2004 or so...how time flies... 
+
+In this day and age, comments about [GenericProgramming](http://wiki.c2.com/?GenericProgramming) in Java and C# would doubtless be of interest.
