@@ -16,8 +16,6 @@
     1. [Depth image Convert 16UC1 to 32FC1](https://github.com/Dieptranivsr/DroneIVSR/wiki/Depth-image-Convert-16UC1-to-32FC1)
 
 1. [Good things for coding](#good-things-for-coding)
-    1. [Global Variables Are Bad](https://github.com/Dieptranivsr/DroneIVSR/wiki/Global-Variables-Are-Bad)
-    1. [Compile Time](https://github.com/Dieptranivsr/DroneIVSR/wiki/Compile-Time)
 
 1. [Big Project](https://github.com/Dieptranivsr/DroneIVSR/wiki/TFmini-s-Lidar-with-Jetson-Nano)
 
