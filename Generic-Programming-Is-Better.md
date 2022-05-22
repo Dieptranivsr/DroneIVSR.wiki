@@ -45,8 +45,10 @@ Please correct the Nice example if it's wrong.
 
 Type-safety (in addition to the "must-explicitly-descend-from-the-interface" problem. If we assume that autoboxing is on pretend that Integer descends from Comparable, you must use the Java example like this:
 
-     int a = ...; int b = ...;
-     int c = (int) max(a, b);
+```c++
+   int a = ...; int b = ...;
+   int c = (int) max(a, b);
+```
 
 That's alright. It's just one extra cast. But then, consider:
 
