@@ -85,24 +85,24 @@ Trusted computing is an authoritarian doctrine where the implementor of the OS d
 
 In that sense, TC can be viewed as a type system. But all TC implementations I'm aware of are dynamically typed; questionable objects are inspected for signatures (backed by crypto so they cannot be forged) before they are used. Given the sort of attacks TC systems need to defend against (swapping out of EEPROMs, modification of circuit boards), systems based on static analysis are insufficient.
 
-Type safety has always been a blatantly stupid approach to security. First, because it is obscure and impossible to understand. Second, because it has an incredibly coarse grain. Users want to allow or deny access to individual objects or groups of objects, not types of objects. The only reason why language implementors prefer non-working fads like type safety over proven systems like capabilities, is "because it is convenient to me".
+*Type safety has always been a blatantly stupid approach to security. First, because it is obscure and impossible to understand. Second, because it has an incredibly coarse grain. Users want to allow or deny access to individual objects or groups of objects, not types of objects. The only reason why language implementors prefer non-working fads like type safety over proven systems like capabilities, is "because it is convenient to me".*
 
 In most cases, the purpose of type safety isn't security; however it has its applications there. As stated above, [StaticTyping](http://wiki.c2.com/?StaticTyping) is often insufficient because of the possibility of post-analysis tampering by an untrusted party.
 
 You might go read [AdvancedTopicsInTypesAndProgrammingLanguages](http://wiki.c2.com/?AdvancedTopicsInTypesAndProgrammingLanguages).
 
-Apparently I was unclear as to my meaning. In a statically typed system, the compiler writer decides in advance that "someObject someUndefinedMethod" won't compile. The compiler will simply refuse to compile it because it is the compiler writer's wish to not run the method. In a dynamically typed system, the compiler writer has to compile the method regardless of type and even has to try to run the method with the wrong type. Of course it will fail, but that's irrelevant. What's relevant is that it will try. What's relevant is that the system WILL succeed in running programs from the non-empty set that are correct but whose type safety can't be determined statically ahead of time. What's relevant is that despite the compiler writer being in a position of power, they don't abuse this power to place burdens upon the user but take up the burden themselves.
+*Apparently I was unclear as to my meaning. In a statically typed system, the compiler writer decides in advance that "someObject someUndefinedMethod" won't compile. The compiler will simply refuse to compile it because it is the compiler writer's wish to not run the method. In a dynamically typed system, the compiler writer has to compile the method regardless of type and even has to try to run the method with the wrong type. Of course it will fail, but that's irrelevant. What's relevant is that it will try. What's relevant is that the system WILL succeed in running programs from the non-empty set that are correct but whose type safety can't be determined statically ahead of time. What's relevant is that despite the compiler writer being in a position of power, they don't abuse this power to place burdens upon the user but take up the burden themselves.*
 
 It depends on the language. Nothing prevents a statically-typed language from providing user-definable [DoesNotUnderstand](http://wiki.c2.com/?DoesNotUnderstand) semantics (in a way similar to Smalltalk); some of them do exactly this. Java programmers can use reflection APIs to determine at runtime if a given method exists for a given object; and take whatever recovery steps they like if it doesn't. Or they can use the standard syntax, in which case the compiler will guarantee it for the programmer. However, in languages with good type systems--forcing runtime lookup in this manner is usually not necessary. Besides, the proper way to view static/dynamic typing (like many other things) is on a continuum, not as a binary decision. Some of the interesting new languages out there are taking this approach.
 
-And don't assume I don't know what I'm talking about just because I think in a different way from you, because I have concerns that you don't.
+*And don't assume I don't know what I'm talking about just because I think in a different way from you, because I have concerns that you don't.*
 
 Certainly. Of course, you'll extend the rest of us the same courtesy in return, naturally.
 
 Now regarding TC. In the situation where the user orders a program to process an object which it can process but whose type information is wrong ...
 
-    if the system refuses, then it is statically typed
-    if the system obeys like a good little tool/servant should, then it is dynamically typed
+> * if the system refuses, then it is statically typed
+> * if the system obeys like a good little tool/servant should, then it is dynamically typed
 
 But a strongly-typed (dynamic) system doesn't obey, it says [DoesNotUnderstand](http://wiki.c2.com/?DoesNotUnderstand). You're again confusing static typing with strong typing--what you want (to avoid TC) is the OS-level equivalent of ReinterpretCast; the ability to tell the OS to ignore an object's type and treat the thing as a [BitBucket](http://wiki.c2.com/?BitBucket). In other words, weak typing. [PointerMetaprogramming](http://wiki.c2.com/?PointerMetaprogramming). Which Smalltalk does not provide you.
 
