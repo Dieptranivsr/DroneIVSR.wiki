@@ -19,11 +19,9 @@ Comparable max (Comparable a, Comparable b){
 }
 ```
 
-I'm not suggesting, however, that C++'s template facility is perfect: it is often necessary to artificially restrict the class of entities that a template function of class may operate on or with. This leads to all sorts of hackery with typename tags, c.f. bidirectional_iterator_tag.
+*I'm not suggesting, however, that C++'s template facility is perfect: it is often necessary to artificially restrict the class of entities that a template function of class may operate on or with. This leads to all sorts of hackery with typename tags, c.f. bidirectional_iterator_tag.* -- [DustinAleksiuk](http://wiki.c2.com/?DustinAleksiuk)
 
--- DavidKTurner
-
-**So could somebody explain to this open-minded Java programmer why the template above is better than the interface above? I'm used to looking at interfaces and so the advantage of templates in the example above isn't clear to me. Maybe some elaboration on the comment "doesn't require the attributes of the objects being manipulated to be explicitly declared or known" would help me.** -- [DustinAleksiuk](http://wiki.c2.com/?DustinAleksiuk)
+*So could somebody explain to this open-minded Java programmer why the template above is better than the interface above? I'm used to looking at interfaces and so the advantage of templates in the example above isn't clear to me. Maybe some elaboration on the comment "doesn't require the attributes of the objects being manipulated to be explicitly declared or known" would help me.* -- [DustinAleksiuk](http://wiki.c2.com/?DustinAleksiuk)
 
 One problem with the interfaces implementation is that if you decide to write a new method that depends on some property of your objects not covered explicitly by the existing interfaces, you then have to go back and extend each of your existing objects with a new interface. Also you tend to pollute your objects with a whole lot of interfaces only indirectly related to the object's function. Plus the usage syntax is a bit ugly.
 
