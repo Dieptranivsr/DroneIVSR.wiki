@@ -36,9 +36,10 @@ abstract interface Comparable<T> {
 ```
 And in Scala, provided that everything you use with max() descends from Comparable:
 
-```c++
+```python
 def max[T <: Comparable[T]](a : T, b : T) = if(a.compareTo(b)) a else b
 ```
+
 Please correct the Nice example if it's wrong.
 
 **could somebody explain to this open-minded Java programmer why the template above is better than the interface above?**
@@ -52,29 +53,36 @@ Type-safety (in addition to the "must-explicitly-descend-from-the-interface" pro
 
 That's alright. It's just one extra cast. But then, consider:
 
-     int a = ...; String b = ...;
-     int c = (int) max(a, b);
+```c++
+   int a = ...; String b = ...;
+   int c = (int) max(a, b);
+```
 
 In this case, there's no telling just what Integer#compareTo(String) would do. Probably throw an exception. The thing is, there's no typechecking for this sort of thing, so it can't be checked at runtime. Remember, in Java, generics are actually just syntactic sugar for inserting casts everywhere, but they are also typechecked. In this case, parameterizing either the type Comparable or the method max() would solve the problem, although parameterizing Comparable would require parameterizing max(). Additionally, you could do something as simple and stupid as this:
 
-     String a = ...; String b = ...;
-     // Really long amount of code later:
-     int c = (int) max(a, b) // oops!  Should be int c = max(String.parseInt(a), String.parseInt(b)), but the compiler can't check that!
+```c++
+   String a = ...; String b = ...;
+   // Really long amount of code later:
+   int c = (int) max(a, b) // oops!  Should be int c = max(String.parseInt(a), String.parseInt(b)), but the compiler can't check that!
+```
 
 Instead, max() should be written:
 
-     public <T extends Comparable> T max(T a, T b) {
-         if (a.compareTo(b) > 0) return a; return b;
-     }
+```c++
+   public <T extends Comparable> T max(T a, T b) {
+      if (a.compareTo(b) > 0) return a; return b;
+   }
+```
 
 And that solves the problem. Integers can only be compared to integers, strings to strings, etc.
 
 There's another problem, where we don't know that T is comparable to itself. In theory, T could implement Comparable<U> where U has nothing to do with T (I agree, it doesn't make sense for anyone would do that, but the type system must be rigorous, so must not allow such unsafe possibilities.) Parameterizing Comparable to Comparable<T> would help solve this problem:
 
-      public <T extends Comparable<T>> T max(T a, T b) {
-         if (a.compareTo(b) > 0) return a; return b;
-     }
-
+```c++
+   public <T extends Comparable<T>> T max(T a, T b) {
+      if (a.compareTo(b) > 0) return a; return b;
+   }
+```
 However, there's one more problem that has to do with subclassing. Supppose class A implements Comparable<A>. Then suppose class B extends A. Then class B automatically inherits the implementation of Comparable<A>. Class B can't also implement Comparable<B> in addition to Comparable<A>, because at runtime there is just one compareTo() method. Since class B doesn't implement Comparable<B>, our max() method doesn't work for type B. To solve this, we allow a slightly looser bound on the parameter of Comparable:
 
       public <T extends Comparable<? super T>> T max(T a, T b) {
