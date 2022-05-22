@@ -1,22 +1,22 @@
 [GenericProgramming](http://wiki.c2.com/?GenericProgramming) is better because it doesn't require the attributes of the objects being manipulated to be explicitly declared or known. The canonical example is the templated max() function:
 
 ```c++
-template <typename T>
-T max (T a, T b){
-   return (b < a) ? a : b;
-}
+   template <typename T>
+   T max (T a, T b){
+      return (b < a) ? a : b;
+   }
 ```
 
 Under what circumstances will T be acceptable to the max function? First, it has to have a strict weak ordering with other objects of its class (operator < must be defined). Second, it must be possible to make a new T from an old T (as is implicitly done by the return statement). Contrast this with the sample problem solved using interfaces:
 
 ```c++
-interface Comparable{
-   bool isLess(Comparable x);
-}
+   interface Comparable{
+      bool isLess(Comparable x);
+   }
 
-Comparable max (Comparable a, Comparable b){
-   return b.isLess(a) ? a : b;
-}
+   Comparable max (Comparable a, Comparable b){
+      return b.isLess(a) ? a : b;
+   }
 ```
 
 *I'm not suggesting, however, that C++'s template facility is perfect: it is often necessary to artificially restrict the class of entities that a template function of class may operate on or with. This leads to all sorts of hackery with typename tags, c.f. bidirectional_iterator_tag.* -- [DustinAleksiuk](http://wiki.c2.com/?DustinAleksiuk)
@@ -28,16 +28,16 @@ One problem with the interfaces implementation is that if you decide to write a 
 I think [NiceLanguage](http://wiki.c2.com/?NiceLanguage) has something to support this sort of problem, and I know [ScalaLanguage](http://wiki.c2.com/?ScalaLanguage) has type bounds, although they can't do everything. In Nice:
 
 ```c++
-abstract interface Comparable<T> {
-   bool compareTo(T other);
-}
+   abstract interface Comparable<T> {
+      bool compareTo(T other);
+   }
 
-<Comparable<T> T> T max(T a, T b) = a.compareTo(b) ? a : b;
+   <Comparable<T> T> T max(T a, T b) = a.compareTo(b) ? a : b;
 ```
 And in Scala, provided that everything you use with max() descends from Comparable:
 
 ```python
-def max[T <: Comparable[T]](a : T, b : T) = if(a.compareTo(b)) a else b
+   def max[T <: Comparable[T]](a : T, b : T) = if(a.compareTo(b)) a else b
 ```
 
 Please correct the Nice example if it's wrong.
@@ -85,19 +85,19 @@ There's another problem, where we don't know that T is comparable to itself. In 
 ```
 However, there's one more problem that has to do with subclassing. Supppose class A implements Comparable<A>. Then suppose class B extends A. Then class B automatically inherits the implementation of Comparable<A>. Class B can't also implement Comparable<B> in addition to Comparable<A>, because at runtime there is just one compareTo() method. Since class B doesn't implement Comparable<B>, our max() method doesn't work for type B. To solve this, we allow a slightly looser bound on the parameter of Comparable:
 
-      public <T extends Comparable<? super T>> T max(T a, T b) {
-         if (a.compareTo(b) > 0) return a; return b;
-     }
+```c++
+   public <T extends Comparable<? super T>> T max(T a, T b) {
+      if (a.compareTo(b) > 0) return a; return b;
+   }
+```
 
 This is the final form that addresses all the problems. This is the same signature that is used for similar functions in the Java library.
 
 I have not found generics in general or C++ templates in particular to be very advantageous. It often requires quite a bit of programmer effort to force a class to work with a template and often the amount of work to adapt the class is equal to or exceeds the amount of value provided by the template.
 
-The generic part of the code is usually the trivial part. Please reference the example above. The comparison code is the difficult part to write. Once that is written returning the maximum of two values is simple.
+*The generic part of the code is usually the trivial part. Please reference the example above. The comparison code is the difficult part to write. Once that is written returning the maximum of two values is simple.* --[WayneMack](http://wiki.c2.com/?WayneMack)
 
---[WayneMack](http://wiki.c2.com/?WayneMack)
-
-Implementing generics in C++ can be a pain, and I dislike the design of templates in C++, but the advantages to the users of genericized services is vast and undeniable. C++ is crippled without them. -- [DougMerritt](http://wiki.c2.com/?DougMerritt)
+*Implementing generics in C++ can be a pain, and I dislike the design of templates in C++, but the advantages to the users of genericized services is vast and undeniable. C++ is crippled without them. * -- [DougMerritt](http://wiki.c2.com/?DougMerritt)
 
 I agree - implementing and particularly debugging template classes and methods is a lot harder than it should be. There's another advantage which I forgot to mention - generic code tends to help keep the details in places where they're relevant. When you want to use a particular [generic] property of a collection of objects you don't necessarily have to go extending each and every object to support a new interface. Mind you, traits classes and attributive typedefs can be even more hairy than a long list of "implements...". -- DKT.
 
