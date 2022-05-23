@@ -48,7 +48,7 @@
 > 1. [Python Language](#python)
 >    1. [Python Problems](https://github.com/Dieptranivsr/DroneIVSR/wiki/Python-Problems)
 >    1. [Optimize Later](https://github.com/Dieptranivsr/DroneIVSR/wiki/Optimize-Later)
-> 1. [Object Oriented](#object-oriented)
+> 1. [Object Oriented](https://github.com/Dieptranivsr/DroneIVSR/wiki/Object-Oriented)
 >    1. [Object Oriented Programming](#0)
 >    1. [Constructor Object](https://github.com/Dieptranivsr/DroneIVSR/wiki/Constructor-Object)
 >    1. [Class Factory](https://github.com/Dieptranivsr/DroneIVSR/wiki/Class-Factory)
