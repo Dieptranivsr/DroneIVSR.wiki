@@ -394,46 +394,65 @@ leading to
 	baz foo, bar
 	return (debaz bar)
  bing, bong)
+
 for inline application. I realize that at this point I'm basically a different language which happens to have a scent of call-with-cc-berry-py, but hey, that's what I do :p
 -- [WilliamUnderwood](http://wiki.c2.com/?WilliamUnderwood)
-A general-purpose proxy class should be simpler
+### A general-purpose proxy class should be simpler
+
 I won't say I don't like Python, but implementing object proxies with new-style classes is a BITCH. http://aspn.activestate.com/ASPN/Cookbook/Python/Recipe/252151
+
 It's not mega-important, but I hope they fix this as of Python 3.x.
+
 It's not really that bad, is it? If you just need to proxy regular attributes and methods, then your proxy class is simply:
- class Proxy(object):
-     def __init__(self, obj):
+```python
+   class Proxy(object):
+      def __init__(self, obj):
          self._obj = obj
-     def __getattr__(self, attrib):
+      def __getattr__(self, attrib):
          return getattr(self._obj, attrib)
-If you also need behind-the-scenes magic methods, then it increases to 17 lines plus comments. These lines are entirely reusable across projects - you only need to ever type it out once. How big would it be in C#?
-4. Entries that seem, on examination, not to be problems at all.
-No pre- or post- increment and decrement operators
+```
+**If you also need behind-the-scenes magic methods, then it increases to 17 lines plus comments. These lines are entirely reusable across projects - you only need to ever type it out once. How big would it be in C#?**
+
+## 4. Entries that seem, on examination, not to be problems at all.
+### No pre- or post- increment and decrement operators
+
 Although Python expressions are like C or Java, it has no increment or decrement operators (++/--). This is by design: the reasoning is that it's not that bad to write it out longhand, and that adding them would make the namespace rules confusing. [Note that given the bugs caused by confusion in C's [pre|post]-[inc|dec]rement operators the lack of these is probably a Good Thing]
-First-time dictionary entry increment workaround
+
+### First-time dictionary entry increment workaround
+
 When using a dictionary to keep a running tally:
- results = {}
- for each in somedata:
-	if each not in results:
-		results[each] = 1
-	else:
-		results[each] += 1
- print results
+```python
+   results = {}
+   for each in somedata:
+      if each not in results:
+         results[each] = 1
+      else:
+         results[each] += 1
+   print results
+```
 It is irritating to have to perform the 'in' check and initialise each entry in the dictionary.
 Solution (as of Python 2.5) is:
- results = collections.defaultdict(int)
- for each in somedata:
-     results[each] += 1
- print results
+```python
+   results = collections.defaultdict(int)
+   for each in somedata:
+      results[each] += 1
+   print results
+```
 Initialiase the defaultdict with the type of entries it is expected to hold (eg. the 'int' above), this type will be used to initialialise new entries when they are first referenced.
--- jJ summarised by [JonathanHartley](http://wiki.c2.com/?JonathanHartley)
-defaultdict is best, but if you can't use it for some reason, another option is to use the dictionary's get method:
- results = {}
- for each in somedata:
-    results[each] = results.get(each, 0) + 1
- print results
 
+-- jJ summarised by [JonathanHartley](http://wiki.c2.com/?JonathanHartley)
+
+defaultdict is best, but if you can't use it for some reason, another option is to use the dictionary's get method:
+```python
+   results = {}
+   for each in somedata:
+      results[each] = results.get(each, 0) + 1
+   print results
+```
 Built-in 'range' should use generators
- range(1,3) # returns a list. It should return a generator.
+```python
+   range(1,3) # returns a list. It should return a generator.
+```
 As of Python 3, 'range' now does use generators. Specifically, 'range' returns an object which is a lot like an iterator, except that it can be reused. To get the same behaviour in older versions of Python, use 'xrange' instead.
 
 ### It would be nice to have a filter mechanism for generators.
