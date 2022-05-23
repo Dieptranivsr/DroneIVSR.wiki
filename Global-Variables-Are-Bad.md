@@ -4,57 +4,57 @@ As with all `HeuristicRules`, this is not a rule that applies 100% of the time. 
 
 ### Why Global Variables Should Be Avoided When Unnecessary
 
-* **Non-locality** -- Source code is easiest to understand when the scope of its individual elements are limited. Global variables can be read or modified by any part of the program, making it difficult to remember or reason about every possible use.
+> * **Non-locality** -- Source code is easiest to understand when the scope of its individual elements are limited. Global variables can be read or modified by any part of the program, making it difficult to remember or reason about every possible use.
 
-* **No Access Control or Constraint Checking** -- A global variable can be get or set by any part of the program, and any rules regarding its use can be easily broken or forgotten. (In other words, get/set accessors are generally preferable over direct data access, and this is even more so for global data.) By extension, the lack of access control greatly hinders achieving security in situations where you may wish to run untrusted code (such as working with 3rd party plugins).
+> * **No Access Control or Constraint Checking** -- A global variable can be get or set by any part of the program, and any rules regarding its use can be easily broken or forgotten. (In other words, get/set accessors are generally preferable over direct data access, and this is even more so for global data.) By extension, the lack of access control greatly hinders achieving security in situations where you may wish to run untrusted code (such as working with 3rd party plugins).
 
-* **Implicit coupling** -- A program with many global variables often has tight couplings between some of those variables, and couplings between variables and functions. Grouping coupled items into cohesive units usually leads to better programs.
+> * **Implicit coupling** -- A program with many global variables often has tight couplings between some of those variables, and couplings between variables and functions. Grouping coupled items into cohesive units usually leads to better programs.
 
-* **Concurrency issues** -- if globals can be accessed by multiple threads of execution, synchronization is necessary (and too-often neglected). When dynamically linking modules with globals, the composed system might not be thread-safe even if the two independent modules tested in dozens of different contexts were safe.
+> * **Concurrency issues** -- if globals can be accessed by multiple threads of execution, synchronization is necessary (and too-often neglected). When dynamically linking modules with globals, the composed system might not be thread-safe even if the two independent modules tested in dozens of different contexts were safe.
 
-* **Namespace pollution** -- Global names are available everywhere. You may unknowingly end up using a global when you think you are using a local (by misspelling or forgetting to declare the local) or vice versa. Also, if you ever have to link together modules that have the same global variable names, if you are lucky, you will get linking errors. If you are unlucky, the linker will simply treat all uses of the same name as the same object. 
+> * **Namespace pollution** -- Global names are available everywhere. You may unknowingly end up using a global when you think you are using a local (by misspelling or forgetting to declare the local) or vice versa. Also, if you ever have to link together modules that have the same global variable names, if you are lucky, you will get linking errors. If you are unlucky, the linker will simply treat all uses of the same name as the same object. 
 
-* **Memory allocation issues** -- Some environments have memory allocation schemes that make allocation of globals tricky. This is especially true in languages where "constructors" have side-effects other than allocation (because, in that case, you can express unsafe situations where two globals mutually depend on one another). Also, when dynamically linking modules, it can be unclear whether different libraries have their own instances of globals or whether the globals are shared.
+> * **Memory allocation issues** -- Some environments have memory allocation schemes that make allocation of globals tricky. This is especially true in languages where "constructors" have side-effects other than allocation (because, in that case, you can express unsafe situations where two globals mutually depend on one another). Also, when dynamically linking modules, it can be unclear whether different libraries have their own instances of globals or whether the globals are shared.
 
-* **Testing and Confinement** - source that utilizes globals is somewhat more difficult to test because one cannot readily set up a 'clean' environment between runs. More generally, source that utilizes global services of any sort (e.g. reading and writing files or databases) that aren't explicitly provided to that source is difficult to test for the same reason. For communicating systems, the ability to test system invariants may require running more than one 'copy' of a system simultaneously, which is greatly hindered by any use of shared services - including global memory - that are not provided for sharing as part of the test.
+> * **Testing and Confinement** - source that utilizes globals is somewhat more difficult to test because one cannot readily set up a 'clean' environment between runs. More generally, source that utilizes global services of any sort (e.g. reading and writing files or databases) that aren't explicitly provided to that source is difficult to test for the same reason. For communicating systems, the ability to test system invariants may require running more than one 'copy' of a system simultaneously, which is greatly hindered by any use of shared services - including global memory - that are not provided for sharing as part of the test.
 
 ### Why the Convenience of Global Variables Sometimes Outweighs the Potential Problems
 
-* In a very small or one-off programs, especially of the 'plugin' sort where you're essentially writing a single object or short script for a larger system, using globals can be the simplest thing that works.
+> * In a very small or one-off programs, especially of the 'plugin' sort where you're essentially writing a single object or short script for a larger system, using globals can be the simplest thing that works.
 
-* When global variables represent facilities that truly are available throughout the program, their use simplifies the code.
+> * When global variables represent facilities that truly are available throughout the program, their use simplifies the code.
 Some programming languages provide no support or minimal support for non-global variables.
 
-* Some people jump through very complicated hoops to avoid using globals. Many uses of the SingletonPattern are just thinly veiled globals. If something really should be a global, make it a global. Don't do something complicated because you might need it someday. *If a global variable exists, I would assume that it is used. If it is used, there are methods associated with it. Colocate those methods in a single class and one has created a singleton. It really is better to specify all of the rules for use of a global variable in one place where they can be reviewed for consistency. The veil may be thin, but it is valuable.*
+> * Some people jump through very complicated hoops to avoid using globals. Many uses of the SingletonPattern are just thinly veiled globals. If something really should be a global, make it a global. Don't do something complicated because you might need it someday. *If a global variable exists, I would assume that it is used. If it is used, there are methods associated with it. Colocate those methods in a single class and one has created a singleton. It really is better to specify all of the rules for use of a global variable in one place where they can be reviewed for consistency. The veil may be thin, but it is valuable.*
 
 => Example ?
 
 Even in the above cases, it's wise to consider using one of the Alternatives to Global Variables to control access to this facility. While this does help future-proof the code -- e.g. when your 'small' program grows into a very large one - it can also simplify more immediate problems such as testing the code or making it work correctly in a concurrent environment.
 
 ### Really Bad Reasons to Use Global Variables
-* "What's a 'local variable'?"
-* "What's a 'data member'?"
-* "I'm a slow typist. Globals save me keystrokes."
-* "I don't want to pass it around all the time."
-* "I'm not sure in what class this data belongs, so I'll make it global."
+> * "What's a 'local variable'?"
+> * "What's a 'data member'?"
+> * "I'm a slow typist. Globals save me keystrokes."
+> * "I don't want to pass it around all the time."
+> * "I'm not sure in what class this data belongs, so I'll make it global."
 
 ### Alternatives to Global Variables
-* **ContextObject** -- allows you to package up and abstract global dependencies then move them around in a program, effectively operating
+> * **ContextObject** -- allows you to package up and abstract global dependencies then move them around in a program, effectively operating
 like global variables but far easier to override and manipulate locally. Unfortunately, most languages provide no support for ContextObjects, which requires one "pass it around all the time". Threading of a ContextObject through the code is aided significantly by
 DynamicScoping/SpecialVariables, or by syntactic sugar of the sort used for Haskell monads, or (to far a lesser degree) by use of
 ThreadLocalStorage. Related: ExplicitManagementOfImplicitContext.
 
-* **DependencyInjection**  -- the ability to set up complex object graphs in a program greatly reduces the need to pass 'variables' around that carry global/context information. The strength of this approach is visible in paradigms that make much less use of globals, such as
+> * **DependencyInjection**  -- the ability to set up complex object graphs in a program greatly reduces the need to pass 'variables' around that carry global/context information. The strength of this approach is visible in paradigms that make much less use of globals, such as
 DataflowProgramming. Some languages (such as Java) have mature DependencyInjection frameworks that often work in a somewhat static
 manner (e.g. from a configuration file, or not integrating live objects) - and that alone is enough to match many common uses of 'globals'. FirstClass support for DependencyInjection and construction of dataflow or object graphs additionally allows one to compose complex systems on the fly at runtime (allowing a means of composition for object primitives that is missing in traditional OO languages), and additionally allows an enormous range of optimizations wrgt. dead-code removal, partial evaluation, etc. making this a rather attractive alternative to globals.
 
-* **Hidden Globals** -- hidden globals have a well-defined access scope, and would include, for example, private 'static' variables in classes and 'static' variables in '.c' files and variables in anonymous namespaces in C++. This solution cages and localizes globals rather than tames them - you'll still get bitten when it comes to concurrency and modularization and testing/confinement, but at least all such problems will be localized and easy to repair, and there won't be linking problems.
+> * **Hidden Globals** -- hidden globals have a well-defined access scope, and would include, for example, private 'static' variables in classes and 'static' variables in '.c' files and variables in anonymous namespaces in C++. This solution cages and localizes globals rather than tames them - you'll still get bitten when it comes to concurrency and modularization and testing/confinement, but at least all such problems will be localized and easy to repair, and there won't be linking problems.
 
-* **Stateful Procedures** -- a global set of setters and getters or operations that act over what is, implicitly, underlying state. These suffer many of the problems associated with globals with regards to testing, concurrency, and allocation/intialization. However, they offer improved access control, opportunity for synchronization, and considerable ability to abstract away the implementation (e.g. one could put the global state into a database).
+> * **Stateful Procedures** -- a global set of setters and getters or operations that act over what is, implicitly, underlying state. These suffer many of the problems associated with globals with regards to testing, concurrency, and allocation/intialization. However, they offer improved access control, opportunity for synchronization, and considerable ability to abstract away the implementation (e.g. one could put the global state into a database).
 
-* **SingletonPattern** -- construct an object globally, allow access to it via a stateful procedure. SingletonPattern offer convenient opportunity for one-time specialization of a global based on arguments and environment, and thus may serve well enough to abstract 'resources' that are truly part of the programming environment (e.g. monitors, speakers, console, etc.). However, SingletonPattern doesn't offer anywhere near the flexibility offered by DependencyInjection or ContextObject, and are on par with stateful procedures with what they help the programmer control and the problems users will still face.
+> * **SingletonPattern** -- construct an object globally, allow access to it via a stateful procedure. SingletonPattern offer convenient opportunity for one-time specialization of a global based on arguments and environment, and thus may serve well enough to abstract 'resources' that are truly part of the programming environment (e.g. monitors, speakers, console, etc.). However, SingletonPattern doesn't offer anywhere near the flexibility offered by DependencyInjection or ContextObject, and are on par with stateful procedures with what they help the programmer control and the problems users will still face.
 
-* **Database** or **TupleSpace** or **DataDistributionService** -- sometimes global variables are used to represent data. This is especially the case for global maps, global hashtables, global lists. To a lesser degree, it is also the case for task queues. For these cases where the data truly is 'global', especially if any part of the program is dedicated to pushing pieces of this global data to external users, using a dedicated system will greatly simplify the program and likely make it more robust at the same time.
+> * **Database** or **TupleSpace** or **DataDistributionService** -- sometimes global variables are used to represent data. This is especially the case for global maps, global hashtables, global lists. To a lesser degree, it is also the case for task queues. For these cases where the data truly is 'global', especially if any part of the program is dedicated to pushing pieces of this global data to external users, using a dedicated system will greatly simplify the program and likely make it more robust at the same time.
 
 Non-locality seems much much more convincing than any of concurrency, namespace, and memory allocation. However, the non-locality issue is much bigger than it seems. I'm thinking of situations when you come back to the code 2 weeks later, look at String important =
 global.getSomeImportantInfo(), and have to figure out why 'important' is getting the wrong value. Sure, non-locality describes it, but if Bob (above) asks "Why?" and Alice replies "Non-locality", I don't think Bob would learn
