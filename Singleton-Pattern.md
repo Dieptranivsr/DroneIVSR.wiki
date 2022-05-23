@@ -144,30 +144,52 @@ Much fuss has been made over how singletons can enforce their singleness, which 
 
 Here's a very simple implementation of a singleton [FooBar](http://wiki.c2.com/?FooBar) object:
 ```c++
-   [FooBar](http://wiki.c2.com/?FooBar) globalFooBar;  // Don't create any other instances!!!
+   FooBar globalFooBar;  // Don't create any other instances!!!
 ```
 (The "singletonness" of this object is enforced by humans: If you create your own instances, the system won't work right, and your project's technical lead will slap you upside the head. ;-)
 Singletons have one main advantage over this approach. You only create a singleton object if your program execution uses it. Besides, singletons are the logical way to simulate global variables in Java.
+
+---
+
 Moved from [SingletonsAreEvil](http://wiki.c2.com/?SingletonsAreEvil)
+
 Without the pressure of testing, though, we would never have found those improvements. And all because of that dang Singleton... -- Kent
+
 I don't understand the problem here. The simplest thing worked. Then it no longer worked, so you changed it. If the interface was good in the first place, the change should have been trivial. Isn't this supposed to be how it works? Isn't this refactoring? Calling singletons evil because your requirements changed means there is a lot of evil in the world. It should have been trivially obvious that a singleton is not the way to go when your data sets change with every invocation. If the singleton was a strategy object which was passed a data set that might have worked. Again don't make singletons out as the bad guy when your design was seriously flawed to begin with. -- [AnonymousDonor](http://wiki.c2.com/?AnonymousDonor)
+
 My take is this: The system I program for is embedded, ie. it has and can only have one screen, it has and can only have only keyboard, etc. Don't singletons work perfectly in these cases?
+
 We have very little memory, and most memory shuffling (aka realloc(), etc) causes severe fragmentation. Because of this, most of our lists are merely pointer-lists with their nodes allocated from a global pool. One such list is our messaging system lists which all of our objects rely on. Because this pool is allocated at runtime, it happens after global object construction takes place. Any globals we would have had are rendered useless which also makes the Singleton pattern extremely useful. -- [MichaelAbbott](http://wiki.c2.com/?MichaelAbbott)
+
 Singleton is a social disease. Because Singleton is so easy to understand, it is the single pattern that almost anybody who merely thumbed through GoF at the bookstore can remember and explain. That leads to unwarranted exuberance for the pattern among those who can least afford such exuberence.
+
 I would always promote Singletons as a very pragmatic approach to resource allocation. However, using a Singleton is an implementation decision which should not affect the interface of the given class. I would advise to
-... let the Singleton class implement an interface.
-... use an [AbstractFactory](http://wiki.c2.com/?AbstractFactory) to retrieve the reference to the Singleton instance (not! a static [FactoryMethod](http://wiki.c2.com/?FactoryMethod)).
-... not expose any static methods in the interface of any given class (so the way I see it, "public static" or "protected static" are definitely evil.)
+> * ... let the Singleton class implement an interface.
+> * ... use an [AbstractFactory](http://wiki.c2.com/?AbstractFactory) to retrieve the reference to the Singleton instance (not! a static [FactoryMethod](http://wiki.c2.com/?FactoryMethod)).
+> * ... not expose any static methods in the interface of any given class (so the way I see it, "public static" or "protected static" are definitely evil.)
+
 This means, instead of
-  ResourceHolder rh = ResourceHolder.getInstance();
+```c++
+   ResourceHolder rh = ResourceHolder.getInstance();
+```
 where ResourceHolder would be a concrete implementation class with a static factory method, you would have
-  ResourceHolder rh = getResourceHolderFactory().getResourceHolder();
+```c++
+   ResourceHolder rh = getResourceHolderFactory().getResourceHolder();
+```
 where the ResourceHolderFactory was set by [DependencyInjection](http://wiki.c2.com/?DependencyInjection) and ResourceHolder itself is an abstract interface. Et voila, you have the advantages of the [SingletonPattern](http://wiki.c2.com/?SingletonPattern) and the flexibility of decoupling at the same time. This means in fact introducing the overhead of [DependencyInjection](http://wiki.c2.com/?DependencyInjection), but that will be the point where decoupling takes place.
+
 -- LarsStitz
+
+---
+
 Now, we manage the dependencies between packages fairly strictly so that it is very clear which other packages a package is allowed to use (and thus which singletons). But we don't do XP - the structure of the system is determined during high level design. Perhaps in an environment where the structure evolves it is too easy to add an inappropriate dependency on a singleton.
+
 -- [JamesCrawford](http://wiki.c2.com/?JamesCrawford)
+
 These aren't XP projects where I've seen the problems with Singleton. If you write lots of unit tests, you quickly get away from global variables, even for stuff that seems global. -- [KentBeck](http://wiki.c2.com/?KentBeck)
+
 You pretty much live with the fact that you can only have a single instance, in process, of the code that depends on the singleton. Consequently, writing [UnitTest](http://wiki.c2.com/?UnitTest)s becomes painful. -- [MichaelFeathers](http://wiki.c2.com/?MichaelFeathers)
+
 They can be a real boat anchor on an app if they have state. Whole sections of the code can't be spun off into different threads. -- [MichaelFeathers](http://wiki.c2.com/?MichaelFeathers)
 It is possible (though not necessarily easy) to use [SingletonPattern](http://wiki.c2.com/?SingletonPattern) with threads. That is, to have a single "globally accessible" object per thread, instead of one per process. Use [ThreadLocalStorage](http://wiki.c2.com/?ThreadLocalStorage). -- [JeffGrigg](http://wiki.c2.com/?JeffGrigg)
 One more point: some Singletons can induce a tremendous drag on concurrency in heavily-loaded systems. (Java folks, to see an example, profile your Oracle JDBC driver under heavy load from several threads.) Watching all your threads queue up waiting for their turn to use a shared resource is no fun.
