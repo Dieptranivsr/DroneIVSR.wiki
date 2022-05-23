@@ -190,131 +190,158 @@ These aren't XP projects where I've seen the problems with Singleton. If you wri
 
 You pretty much live with the fact that you can only have a single instance, in process, of the code that depends on the singleton. Consequently, writing [UnitTest](http://wiki.c2.com/?UnitTest)s becomes painful. -- [MichaelFeathers](http://wiki.c2.com/?MichaelFeathers)
 
+---
+
 They can be a real boat anchor on an app if they have state. Whole sections of the code can't be spun off into different threads. -- [MichaelFeathers](http://wiki.c2.com/?MichaelFeathers)
+
 It is possible (though not necessarily easy) to use [SingletonPattern](http://wiki.c2.com/?SingletonPattern) with threads. That is, to have a single "globally accessible" object per thread, instead of one per process. Use [ThreadLocalStorage](http://wiki.c2.com/?ThreadLocalStorage). -- [JeffGrigg](http://wiki.c2.com/?JeffGrigg)
+
 One more point: some Singletons can induce a tremendous drag on concurrency in heavily-loaded systems. (Java folks, to see an example, profile your Oracle JDBC driver under heavy load from several threads.) Watching all your threads queue up waiting for their turn to use a shared resource is no fun.
+
 I am from the world of embedded systems. In my world there are things which only exist once. The point of using a singleton is exactly to make sure, that the state which describes these one time only things also exists only once. Of course this will block concurrency. But the reason is that these one time only things cannot be used concurrently; so this is not a problem of the singleton pattern, it is a constraint placed upon you by the physical realities of your system. What happens if your system writes to a GLOBAL log file ? To me it seems a singleton perfectly models the access to such a global log file. -- Ingo Rohloff
+
+---
+
 A Singleton is singular to a particular domain. Most of the problems with using them appear to be problems trying to use the available implicit class scopes in architecturally richer environments e.g. distributed or context-variable. This leads me to avoid the implicit class scope forms of Singleton. No worries so far. -- [RichardHenderson](http://wiki.c2.com/?RichardHenderson).
 Not everything works in every environment and it is silly to criticize a technology as inferior solely because it is not best in every case. I have found that I use stateless singletons that implement some interface and get returned from within a factory. The user does not know they are using a singleton. I can change my mind later if I so choose and not use a singleton. The advantage is that my system does not do a massive amount of object creation and cleanup. I avoid static method classes since they do not work well with interfaces in Java. I tend to always strive to leave open the option to use an interface. -- JohnWright
-Singletons simulating global variables
+
+---
+
+### Singletons simulating global variables
 An anti-pattern. You are very familiar with global variables and have no problems with them. You want the ability to invoke methods on some particular objects from any other class but you don't want any accessors or navigation. You add another Singleton. Pretty soon there are tons of Singletons lying around. -- [HafizAhsan](http://wiki.c2.com/?HafizAhsan)
+
 What is your alternate strategy? What are its downsides? What makes you like those downsides better?
 A common complaint about Singletons (found here too) is that the one class has two functions:
-Ensuring that the number of instances is controlled and
-whatever it is that the object is supposed to do (control printer access etc.)
+
+> * Ensuring that the number of instances is controlled and
+> * whatever it is that the object is supposed to do (control printer access etc.)
+
 Was the current implementation chosen because namespaces were not yet popular when the GOF book was written? Java and packages weren't around either.
+
 Seems to me, it should be possible to put two distinct classes in the same namespace (or package) exclusively and get the same behavior without the aforesaid problem.
+
 Basically, PrintDriverInstanceController.getDriverInstance() would return a PrinterDriver instance. PrinterDriver would not have a private constructor. Instead, it would be constructable only from within the same namespace (package level access in Java). PrinterDriverInstanceController would be an extreme case of a Factory object and would be in the same namespace as PrinterDriver.
+
 I am eager to get responses on this suggestion.
+
 -- [SriramGopalan](http://wiki.c2.com/?SriramGopalan)
+
+---
+
 Maybe it's just me, but I am not following any part of your suggestion, beginning with (but not limited to): what "current implementation" are you talking about?
+
+---
+
 I am talking about the standard class diagram for the Singleton pattern in GOF book. Most implementations follow that rather blindly.
+
 For example, let us say I want to implement a PrinterController. It purpose is to control access to a series of printers and route print jobs. Further assume that I want only one instance of this class because the algorithms used in job routing depend on this object holding exclusive control over the printers.
+
 Now, the standard implementation would be a class called PrinterController. It would have a private constructor and a getInstance method to get the only instance.
+
 What I am proposing is a package names com.mycompany.printercontroller. This package will have two classes - PCInstanceFactory and PrinterController. PCInstanceFactory will have a class variable of type PrinterController and the getInstance method which, in turn, uses the PrinterController's constructor. This constructor will be of package access, so only PCInstanceFactory will be able to invoke it.
+
 What does this get us? It gives us clearer separation of concern. Each class has one clear mandate. One will control the number of instances of the other and the other will have the algorithms that deal with print job routing. Wouldn't that alleviate the concern? -- [SriramGopalan](http://wiki.c2.com/?SriramGopalan)
-I've seen similar things. I've seen a lot of approaches to singletons; I wouldn't say most of them follow one approach.
-The first problem I see with your proposal is that surely it is massive overkill to create a singleton factory for a single type of singleton, so that it can never be reused. Creating PCInstanceFactory just to create a single object of type PrinterController is adding a lot of complexity to something that one would hope would be a simple problem.
+
+*I've seen similar things. I've seen a lot of approaches to singletons; I wouldn't say most of them follow one approach.*
+
+*The first problem I see with your proposal is that surely it is massive overkill to create a singleton factory for a single type of singleton, so that it can never be reused. Creating PCInstanceFactory just to create a single object of type PrinterController is adding a lot of complexity to something that one would hope would be a simple problem.*
+
 I have the same criticism of Alexandrescu's approach in "Modern C++ Design" (although his singleton holder is at least reusable).
+
 Ideally, simple problems should have simple solutions. Global variables are considered harmful, but if the alternative is 2,000 lines of singleton-related code per singleton instantiated, then the cure is worse than the disease.
+
+---
+
 H.N
 My solution is create a private synchronized method.
-	/**
-@return The unique instance of this class.
-/
-	static public Singleton instance() {
-	if(null == _instance) {
-		instance_helper();
-		System.out.println("CREATE NEW SYSTEM INSTANCE!!!!!!!!!!");		
-	}else{
-		System.out.println("REUSE THE SAME SYSTEM INSTANCE!!");
-	}
-	return _instance;
-	}
+```c++
+   /*
+   @return The unique instance of this class.
+   */
+   static public Singleton instance() {
+      if(null == _instance) {
+         instance_helper();
+         System.out.println("CREATE NEW SYSTEM INSTANCE!!!!!!!!!!");		
+      }else{
+         System.out.println("REUSE THE SAME SYSTEM INSTANCE!!");
+      }
+      return _instance;
+   }
 
-	/**
-Solution for thread safe issue, only one thread can create Singleton object.
-And reduce the expensive cost of synchonize since this method is only call
-only one time.
-/
-	static private synchronized Singleton instance_helper(){
-	_instance = new Singleton();
-	return _instance;
-	}
-
-Except it doesn't work. "_instance" can be null in the logic for multiple threads before instance_helper is called, leading to multiple instances being created. See [DoubleCheckedLockingIsBroken](http://wiki.c2.com/?DoubleCheckedLockingIsBroken).
+   /*
+   Solution for thread safe issue, only one thread can create Singleton object.
+   And reduce the expensive cost of synchonize since this method is only call
+   only one time.
+   */
+   static private synchronized Singleton instance_helper(){
+      _instance = new Singleton();
+      return _instance;
+   }
+```
+*Except it doesn't work. "_instance" can be null in the logic for multiple threads before instance_helper is called, leading to multiple instances being created.* See [DoubleCheckedLockingIsBroken](http://wiki.c2.com/?DoubleCheckedLockingIsBroken).
 H.N
-How about putting a flag in synchronized method ?
-	static private synchronized Singleton instance_helper(){
-	if(flag){
-		_instance = new Singleton();
-	}
-	flag = false;
-	return _instance;
-	}
 
+How about putting a flag in synchronized method ?
+```c++
+   static private synchronized Singleton instance_helper(){
+      if(flag){
+      _instance = new Singleton();
+      }
+      flag = false;
+      return _instance;
+   }
+```
 Why not just create a static instance and let the class loader do your work for you? It's much easier to read and guarantees one instance per class loader.
 The system I work on has a lot of singletons, and it suffers from several of the problems mentioned here, in [SingletonsAreEvil](http://wiki.c2.com/?SingletonsAreEvil), and in [SingletonGlobalProblems](http://wiki.c2.com/?SingletonGlobalProblems). I am in the process of converting things to an arrangement (mentioned by [JeffGrigg](http://wiki.c2.com/?JeffGrigg) above, four years ago!) where these objects are passed as parameters instead being fetched from well-known locations. In typical operation (that is, not under testing) there will still be exactly one instance of each such object. Team members usually still refer to these objects as "singletons" even though they no longer fit [SingletonPattern](http://wiki.c2.com/?SingletonPattern). Is there a need for a new term to describe objects for which there is only one instance, but which don't fit [SingletonPattern](http://wiki.c2.com/?SingletonPattern)? I've been trying to use the term "solo object" but this isn't very evocative.
+
 -- [StuartMarks](http://wiki.c2.com/?StuartMarks) 29 July 2005
+
+---
+
 I think Singleton discussion and conceptualization suffers from limiting the scope to the specific type of singleton discussed in [DesignPatterns](http://wiki.c2.com/?DesignPatterns). In reality, singletons and similar structures are varied and they can be classified from several points of view.
-Why do you want only one instance?
-Because multiple instances do not make sense.
-Because multiple instances, although they would operate correctly, are not needed and they would be wasteful of resources, memory or initialization effort.
-Because multiple instances would cause wrong behaviour.
-To disguise global data as instance variables.
+
+*Why do you want only one instance?*
+
+> * Because multiple instances do not make sense.
+> * Because multiple instances, although they would operate correctly, are not needed and they would be wasteful of resources, memory or initialization effort.
+> * Because multiple instances would cause wrong behaviour.
+> * To disguise global data as instance variables.
+
 Examples:
-Programs based on the OpenAL 3D sound library manage any number of Source objects, that make noise, and exactly one Listener object, from whose position all channels of audio output are computed. Without a Listener OpenAL couldn't perform its processing; with more than one Listener the outputs would disagree with themselves.
-Though conceivably such an application would want to account for two different listeners who are in different places with their own distinct sound system, etc. This would imply two different Listener objects combining multiple (identical) Source objects. The only question is if they are in the same process or two distinct ones. Either way, they don't feel like Singletons to me, as both are Listeners interacting with the same Source objects (same in the sense of externally-visible behavior if not necessarily actually in terms of object equality, if you are going with one process per listener).
-Strategies in [StrategyPattern](http://wiki.c2.com/?StrategyPattern) are usually defined as a class (their behaviour consists of methods) and immutable; they can be shared instead of creating duplicates that would behave identically.
-In the same [StrategyPattern](http://wiki.c2.com/?StrategyPattern), if strategies are stateful (e.g. they contain adaptively tuned parameters) not sharing them would cause incoherent behaviour.
-What do you do to have only one instance? In increasing order of strictness and amount of machinery:
-Multiple instances cannot exist at all, for example if an entity EJB corresponds to a one-record table.
-Nothing special, the object is created and then passed around and remembered in variables to bring it where it is needed.
-There is some kind of registry, e.g. a global variable or function, to retrieve the instance from unrelated places (decoupling creation and use); and some way to ensure the instance has been initialized before it is used, often by creating it just in time when requested.
-The singleton class itself or its helpers take steps to forbid creation of more than one instance by mistake.
+> * Programs based on the OpenAL 3D sound library manage any number of Source objects, that make noise, and exactly one Listener object, from whose position all channels of audio output are computed. Without a Listener OpenAL couldn't perform its processing; with more than one Listener the outputs would disagree with themselves.
+>   * Though conceivably such an application would want to account for two different listeners who are in different places with their own distinct sound system, etc. This would imply two different Listener objects combining multiple (identical) Source objects. The only question is if they are in the same process or two distinct ones. Either way, they don't feel like Singletons to me, as both are Listeners interacting with the same Source objects (same in the sense of externally-visible behavior if not necessarily actually in terms of object equality, if you are going with one process per listener).
+> * Strategies in [StrategyPattern](http://wiki.c2.com/?StrategyPattern) are usually defined as a class (their behaviour consists of methods) and immutable; they can be shared instead of creating duplicates that would behave identically.
+> * In the same [StrategyPattern](http://wiki.c2.com/?StrategyPattern), if strategies are stateful (e.g. they contain adaptively tuned parameters) not sharing them would cause incoherent behaviour.
+
+*What do you do to have only one instance? In increasing order of strictness and amount of machinery:*
+
+> * Multiple instances cannot exist at all, for example if an entity EJB corresponds to a one-record table.
+> * Nothing special, the object is created and then passed around and remembered in variables to bring it where it is needed.
+> * There is some kind of registry, e.g. a global variable or function, to retrieve the instance from unrelated places (decoupling creation and use); and some way to ensure the instance has been initialized before it is used, often by creating it just in time when requested.
+> * The singleton class itself or its helpers take steps to forbid creation of more than one instance by mistake.
+
 What is the scope of the singleton instance?
-Part of a program.
-A whole program.
-Multiple programs in a distributed system.
-A whole distributed system.
+
+> * Part of a program.
+> * A whole program.
+> * Multiple programs in a distributed system.
+> * A whole distributed system.
+
 Examples:
-Many Java setups have one virtual machine and multiple classloaders; typical singleton implementations based on class variables and methods ensure uniqueness only within each classloader, not across the whole application (the same class in different classloaders is treated as completely separate and formally different twins).
-What is the lifecycle of the singleton instance?
-Initialized unconditionally at program start (or before it is used), destroyed at program end.
-Initialized when first requested, destroyed at program end.
-Initialized when absent and requested, destroyed when not needed any more; possibly over and over again.
+> * Many Java setups have one virtual machine and multiple classloaders; typical singleton implementations based on class variables and methods ensure uniqueness only within each classloader, not across the whole application (the same class in different classloaders is treated as completely separate and formally different twins).
+
+*What is the lifecycle of the singleton instance?*
+
+> * Initialized unconditionally at program start (or before it is used), destroyed at program end.
+> * Initialized when first requested, destroyed at program end.
+> * Initialized when absent and requested, destroyed when not needed any more; possibly over and over again.
+
 What has a single instance? Classes in a program and classes in its design need not be coincident. Conceptually we can take care to share and preserve instances of:
-Immutable objects with the same class but containing different data, e.g. in the [FlyweightPattern](http://wiki.c2.com/?FlyweightPattern).
-The result of a long computation, in order not to do it again.
-Identical large data structures, in order to spare memory.
+
+> * Immutable objects with the same class but containing different data, e.g. in the [FlyweightPattern](http://wiki.c2.com/?FlyweightPattern).
+> * The result of a long computation, in order not to do it again.
+> * Identical large data structures, in order to spare memory.
+
 The "traditional" [SingletonPattern](http://wiki.c2.com/?SingletonPattern) spans only a small part of these design variations: fearful avoidance of multiple instances (allowing for classes that don't support them), strict enforcement (which implies mistrust of client code), use of class variables and methods instead of more general mechanisms. Often [SingletonsAreEvil](http://wiki.c2.com/?SingletonsAreEvil) in a specific context because these above choices are inappropriate and a good design would require some originality.
+
 -- [LorenzoGatti](http://wiki.c2.com/?LorenzoGatti)
-References:
-This is one of the [GangOfFour](http://wiki.c2.com/?GangOfFour) [DesignPatterns](http://wiki.c2.com/?DesignPatterns).
-See also:
-Implementation details by language:
-[JavaSingleton](http://wiki.c2.com/?JavaSingleton), [CppSingleton](http://wiki.c2.com/?CppSingleton), [PerlSingleton](http://wiki.c2.com/?PerlSingleton), [PhpSingleton](http://wiki.c2.com/?PhpSingleton), [PythonSingleton](http://wiki.c2.com/?PythonSingleton), [RubySingleton](http://wiki.c2.com/?RubySingleton), [SmalltalkSingletonProblem](http://wiki.c2.com/?SmalltalkSingletonProblem), [VbClassicSingleton](http://wiki.c2.com/?VbClassicSingleton).
-Applications:
-[ConnectionSingleton](http://wiki.c2.com/?ConnectionSingleton) manages database connections.
-Alternatives:
-The [MonostatePattern](http://wiki.c2.com/?MonostatePattern) is similar to the [SingletonPattern](http://wiki.c2.com/?SingletonPattern), except that instead of creating an instance, it uses all global members.
-The [ContextObject](http://wiki.c2.com/?ContextObject) groups together a number of global, contextual services into one object that can be passed into methods.
-The [InstanceManagerPattern](http://wiki.c2.com/?InstanceManagerPattern) uses an external class (or whatever) to manage the singleton; allowing the class in question to concentrate on it's intended purpose (logging or whatever) and not need to also have to manage it's own instance(s), and also allow for different management policies to be used without changing the class.
-Other issues:
-[SingletonsAreEvil](http://wiki.c2.com/?SingletonsAreEvil), [SingletonConsideredMisleadinglyNamed](http://wiki.c2.com/?SingletonConsideredMisleadinglyNamed), [ProducingSingletonGarbage](http://wiki.c2.com/?ProducingSingletonGarbage), [SingletonGlobalProblems](http://wiki.c2.com/?SingletonGlobalProblems), [UnitTestingSingletons](http://wiki.c2.com/?UnitTestingSingletons), [SingletonRefactorings](http://wiki.c2.com/?SingletonRefactorings)
-Singletons often use class methods to hold state, but [AreClassesObjects](http://wiki.c2.com/?AreClassesObjects)?
-Non-c2 references:
-http://home.earthlink.net/~huston2/dp/singleton.html
-http://wiki.cs.uiuc.edu/patternStories/SingletonPattern
-http://www-106.ibm.com/developerworks/library/co-single.html
-There was quite some discussion in [FebruaryZeroSix](http://wiki.c2.com/?FebruaryZeroSix) about the [SingletonPattern](http://wiki.c2.com/?SingletonPattern). Most of the following pages were created within one week. Some (most?) of these are probably redundant and should be merged when the topic cooles down:
-[SimpletonPattern](http://wiki.c2.com/?SimpletonPattern)
-[SimpletonPatternDiscussion](http://wiki.c2.com/?SimpletonPatternDiscussion)
-[ForThisPurposeSingletonsAreGlobals](http://wiki.c2.com/?ForThisPurposeSingletonsAreGlobals)
-[SingletonPatternTermAsCoined](http://wiki.c2.com/?SingletonPatternTermAsCoined)
-[CardinalityEnforcedInCode](http://wiki.c2.com/?CardinalityEnforcedInCode)
-[SingletonReplacements](http://wiki.c2.com/?SingletonReplacements)
-[SoloAntiPattern](http://wiki.c2.com/?SoloAntiPattern)
-[GlobalAntiPattern](http://wiki.c2.com/?GlobalAntiPattern)
-[SingletonPatternDeprecated](http://wiki.c2.com/?SingletonPatternDeprecated)
-[GuyWhoReopenedTheSingletonCanOfWorms](http://wiki.c2.com/?GuyWhoReopenedTheSingletonCanOfWorms)
