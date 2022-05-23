@@ -39,17 +39,17 @@ k-ary tree
 >           * [LeftistTree](http://wiki.c2.com/?LeftistTree) (another way of representing a [BalancedTree](http://wiki.c2.com/?BalancedTree) as an array)
 >         * [TernarySearchTree](http://wiki.c2.com/?TernarySearchTree)
 >         * [StringTrie](http://wiki.c2.com/?StringTrie) (SuffixTrie)
->       * [DirectedGraph](http://wiki.c2.com/?DirectedGraph) (graph in which the edges are ordered pairs)
+>   * [DirectedGraph](http://wiki.c2.com/?DirectedGraph) (graph in which the edges are ordered pairs)
 >     * [DirectedAcyclicGraph](http://wiki.c2.com/?DirectedAcyclicGraph) (directed graph with no cycles)
->     * WeightedGraph (graph in which each edge has a "weight")
-(unfortunately, this very page is organized as a RootedTree, so we cannot do these items justice since they can only have one parent each)
->       * [WeightedDirectedGraph](http://wiki.c2.com/?WeightedDirectedGraph)
->       * [WeightedDirectedAcyclicGraph](http://wiki.c2.com/?WeightedDirectedAcyclicGraph)
->   * [SkipList](http://wiki.c2.com/?SkipList)
->   * Relational tables? ([RelationalDatabase](http://wiki.c2.com/?RelationalDatabase), [MinimalTable](http://wiki.c2.com/?MinimalTable))
->   * Multi-dimensional
->     * Matrices (both 2-dimensional mathematical variety, and higher-rank matrices)
->     * SparseMatrices
+>   * WeightedGraph (graph in which each edge has a "weight")
+>   * (unfortunately, this very page is organized as a RootedTree, so we cannot do these items justice since they can only have one parent each)
+>     * [WeightedDirectedGraph](http://wiki.c2.com/?WeightedDirectedGraph)
+>     * [WeightedDirectedAcyclicGraph](http://wiki.c2.com/?WeightedDirectedAcyclicGraph)
+> * [SkipList](http://wiki.c2.com/?SkipList)
+> * Relational tables? ([RelationalDatabase](http://wiki.c2.com/?RelationalDatabase), [MinimalTable](http://wiki.c2.com/?MinimalTable))
+> * Multi-dimensional
+>   * Matrices (both 2-dimensional mathematical variety, and higher-rank matrices)
+>   * SparseMatrices
 and many more.
 [DataStructures](http://wiki.c2.com/?DataStructures) are often combined and used with algorithms. For more information and definitions: http://www.nist.gov/dads/
 [DataStructures](http://wiki.c2.com/?DataStructures) can utilize the following mechanisms:
