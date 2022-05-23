@@ -171,137 +171,203 @@ You can rebind; you just can't don't it without warning.
    x[5]=y.attr1=new_val 
 ```
 works. -- jJ
-If Python's [NestedScopes](http://wiki.c2.com/?NestedScopes) are "crippled" because of one specific rebinding restriction, then what are functional languages such as ML, Haskell or Erlang, where you never can rebind anything whatsoever...? In Python, when you want to wrap up some mutable state and some behavior, you typically write and instantiate a class - a pretty typical approach to OO, after all. Some important sets of cases are best handled by simpler means, such as closures and generators. When you want to pass some behavior (possibly wrapping state) as an argument, you pass a callable - a function, closure, bound-method, callable-instance, whatever. Pretty simple, really.
-And what's so crucial about keeping your functions _anonymous_ , anyway? That's all that lambda buys you (and it _is_ next to nothing, and Python would be better without it - pity that backwards compatibility means it will stay). Use def, give your functions a durned _name_, and off you go.
+
+*If Python's [NestedScopes](http://wiki.c2.com/?NestedScopes) are "crippled" because of one specific rebinding restriction, then what are functional languages such as ML, Haskell or Erlang, where you never can rebind anything whatsoever...? In Python, when you want to wrap up some mutable state and some behavior, you typically write and instantiate a class - a pretty typical approach to OO, after all. Some important sets of cases are best handled by simpler means, such as closures and generators. When you want to pass some behavior (possibly wrapping state) as an argument, you pass a callable - a function, closure, bound-method, callable-instance, whatever. Pretty simple, really.*
+
+*And what's so crucial about keeping your functions _anonymous_ , anyway? That's all that lambda buys you (and it _is_ next to nothing, and Python would be better without it - pity that backwards compatibility means it will stay). Use def, give your functions a durned _name_, and off you go.*
+
 An example from [JavaScript](http://wiki.c2.com/?JavaScript) can illustrate why it's good to have anonymous functions. I'll attempt to show how giving functions a durned name can be a PITA sometimes. Suppose you have a (common in JS) function that accepts a callback. You need your callback to do something really trivial. In JS, you can write this:
- var enclosed_variable;
- someObject.callMeBack(param, function(result) { enclosed_variable = result; });
-
+```python
+   var enclosed_variable;
+   someObject.callMeBack(param, function(result) { enclosed_variable = result; });
+```
 In Python, you have to give your function a durned name. Since the function is trivial, its name will be something stupid:
- enclosed_variable=None;
- def whatever(arg):
+```python
+   enclosed_variable=None;
+   def whatever(arg):
       enclosed_variable = arg
 
-  some_object.call_me_back(param, whatever)
-
+   some_object.call_me_back(param, whatever)
+```
 Later, the definition of whatever will inevitably get separated from the place where it's used:
- enclosed_variable=None;
- def whatever(arg):
+```python
+   enclosed_variable=None;
+   def whatever(arg):
       enclosed_variable = arg
 
-  # About half a screenful of code right here.
+   # About half a screenful of code right here.
 
-  some_object.call_me_back(param, whatever)
-
+   some_object.call_me_back(param, whatever)
+```
 It would be much better in that case if whatever could simply be written inline.
-Your last step is unreasonable - separating the definition from the use wouldn't pass code review on any project I've worked on. So what you're really comparing is your first shown Python against the Javascript. The Javascript does use one less line, (12 characters less) so that's nice. Of course, if the javascript anonymous function was even *slightly* longer, it would get broken across lines for readability:
-  var enclosed_variable;
-  someObject.callMeBack(param, function(result) {
+
+*Your last step is unreasonable - separating the definition from the use wouldn't pass code review on any project I've worked on. So what you're really comparing is your first shown Python against the Javascript. The Javascript does use one less line, (12 characters less) so that's nice. Of course, if the javascript anonymous function was even *slightly* longer, it would get broken across lines for readability:*
+```python
+   var enclosed_variable;
+   someObject.callMeBack(param, function(result) {
       enclosed_variable = result;
       somethingElse();
-  });
-
+   });
+```
 Which of course is barely any different from:
-  enclosed_variable=None;
-  def whatever(arg):
+```python
+   enclosed_variable=None;
+   def whatever(arg):
       enclosed_variable = arg
       somethingElse()
-  some_object.call_me_back(param, whatever)
-
+   some_object.call_me_back(param, whatever)
+```
 Except that in giving it a durned name, we open up the possibiity for 'whatever' to be used elsewhere, called from tests, etc.
+
 lambda can be used as an expression, rather than a full statement. Personally, I just define it on the line above, but I can understand the desire to define it _right_ at use. -- jJ
 Python scope sucks, but if you write a lambda that refers to locals you can build a closure by passing them into a named function. Still a hack, though, but the above paragraph was correct in spirit but not in the exact details. lambdas create closures with a single expression, but the closure itself can be big.
+
 Why is Python going to all the trouble of introducing [ListComprehension](http://wiki.c2.com/?ListComprehension)s and iterators and generators, when it could achieve all that functionality much more elegantly by simply removing the restrictions on its almost-blocks?
 What do you mean, _all that functionality_? Take the typical Haskell example of list comprehensions, Pythonized:
- def quick(xs):
-	if not xs: return []
-	return quick([x for x in xs if x<xs[0]])+[xs[0]]+quick([x for x in xs[1:] if x>=xs[0]])
+```python
+   def quick(xs):
+      if not xs: return []
+      return quick([x for x in xs if x<xs[0]])+[xs[0]]+quick([x for x in xs[1:] if x>=xs[0]])
+```
 How do you do write a "three-line quicksort" `by simply removing restrictions on blocks`?!
 Here's how I'd do it in Ruby:
-  class Array
-	def quicksort
-	return [] if self.empty?
-	return select { |x| x < self[0] }.quicksort + [self[0]] + self[1..-1].select { |x| x >= self[0] }.quicksort
-	end
-  end
+```
+   class Array
+      def quicksort
+      return [] if self.empty?
+      return select { |x| x < self[0] }.quicksort + [self[0]] + self[1..-1].select { |x| x >= self[0] }.quicksort
+      end
+   end
+```
 A few things to note:
-I decided to do it as a method on the built-in Array class, rather than a free-floating function. Seems cleaner that way, but you can make up your own mind.
-I didn't need a special language feature like [ListComprehension](http://wiki.c2.com/?ListComprehension)s - the "select" method is just an ordinary method on the Array class.
-In Python, I could have written something like this using lambdas, but I wouldn't, because seeing the word "lambda" all over my code is irritating. That's why I'm happy that Python has list comprehensions - but I'd be even happier if it just had Ruby/Smalltalk-style blocks instead.
-I'm not sure which version is cleaner. I'm sure the gentle reader can make up his or her own mind. But what I was trying to say is that Ruby gets by just fine without [ListComprehension](http://wiki.c2.com/?ListComprehension)s, simply because its anonymous functions ([BlocksInRuby](http://wiki.c2.com/?BlocksInRuby)) are very, very slightly nicer to use than Python's anonymous functions ([BlocksInPython](http://wiki.c2.com/?BlocksInPython)).
--- [AdamSpitz](http://wiki.c2.com/?AdamSpitz)
-I think what python is missing is first-class suites - a block that can share locals() with whichever environment it gets called in. I doubt it will happen soon, though, because the good use cases may not be enough to justify the extra complication. -- jJ
-you could use Enumerable#partition() (we all love blocks don't we?)
- def qsort(list)
-	return [] if list.empty?
-	x, *xs = *list
-	less, more = xs.partition{|y| y < x}
-	qsort(less) + [x] + qsort(more)
- end
-cleaner,faster, longer. Golf is for [PerlGolf](http://wiki.c2.com/?PerlGolf) ain't it?
-You're right, that's better than mine. And shorter, too. I like it. -- as
-Of course it's not quite as simple as that, because of backwards compatibility and all that. I just wish that they'd done it the Smalltalk/Ruby way in the first place. Thanks for listening to me vent. And if some Python person out there can console me by telling me why it's not so bad after all, I'd really appreciate it. :)
-No. It is so bad. Without scope you are not even a "structural" language.
-''What does "without scope" MEAN? Nothing, I think. What's "unstructural" (unstructured?) about:
- def makeAdder(augend):
-	def add(addend): return augend+addend
-	return add
-for example?''
-Can we get a Smalltalk/Ruby person to offer up a specific algorithm that's more cumbersome to do in Python? -- [SteveHowell](http://wiki.c2.com/?SteveHowell)
-I doubt it. I'm sure that the new iterator/generator thing is easily powerful enough to do whatever I want it to do. I'm just irritated that they introduced such a complex mechanism to solve a problem that was already almost solved. As it is, we're left with our crippled lambdas, and we're stuck having to explain to newbies what a generator is and why it looks like a function definition but behaves completely differently.
-''Probably things involving callcc and continuations? How do you implement amb() in python? (one of the ruby impls is here: http://www.snowplow.org/martin/ambenv.txt) I believe [StacklessPython](http://wiki.c2.com/?StacklessPython) has them?''
-What's "complex" about iterators? That you call next to get the next item, or that next raises StopIteration when it has no more items? Puh-LEEze. Simple generators are one handy way to create and return iterators, of course, but they're far from being the only one. I'd still like to see SOME example of what would be solved allegedly "better" with unnamed blocks than with Python's mechanisms.
-I still like Python very much, of course. But this page asked me whether Python fit my idea of the ideal language or not, and this is one way in which I think it screwed up.
-If you take a look at http://www.python.org/peps/ you'll see that an annoying number of the proposals seem hell-bent on adding unnecessary syntax (i.e ternary operators or the various spawn of generators). The really annoying part is that if lambdas could somehow be extended to support statements and behave like blocks in their interaction with the local scope then we could throw away large amounts of the existing syntactic sugar. [ListComprehension](http://wiki.c2.com/?ListComprehension)s, generators, generator comprehensions, dictionary comprehensions could all be subsumed.
-err ... a lamda with statements is just a regular function definition. You can define a new function inside another function. There is some overhead to a function call, but you pay that anyhow with a lambda. If something is long enough to need a statement, then keeping it anonymous doesn't buy you anything except confusingly different syntax. -- jJ
-Both list and dictionary comprehensions will probably be subsumed by generator expressions/comprehensions (PEP 289) in 2.4, although the syntactic sugar for [ListComprehension](http://wiki.c2.com/?ListComprehension)s will remain for backwards compatibility.
-Everything's a Boolean Personally I think it's misguided to allow code like this:
-    if some_list:
-        ...
-Why not replace that with
-    if len(some_list) > 0:
-        ...
-The difference in writeability is really neglible compared to the difference in readability. Why have a boolean type at all if you're not going to make people use it? Silly. Most objects have no real implicit correspondence to either True or False... why even give them a default one?
-''The Python philosophy is that former example is the more readable of the two. The latter is cluttered and easy to get wrong. (e.g. use '<' instead of '>') whereas the former is concise and hard to mistype or misread. Don't think of the predicate as a boolean expression - after all it isn't one! Instead, think of the 'if' as accepting any type, and each type has its own rules for determining whether a particular value should be considered true or not.
-3. Minor or unsubstantiated problems, fanciful suggestions, personal preferences
-Function composition is missing.
-I assume that you mean partial composition. Function composition is used everywhere:
- x = range
- y = 1
- z = 4
- print x(y, z)
-Nor is partial composition exactly missing - it's just not in the standard library, nor is it used widely. This may change - see <http://www.python.org/peps/pep-0309.html>
-:The above example doesn't exemplify function composition. Function composition would be something like this:
- c = compose(len,range)
- print c(1,4) # Equivalent to print len(range(1,4))
+> * I decided to do it as a method on the built-in Array class, rather than a free-floating function. Seems cleaner that way, but you can make up your own mind.
+> * I didn't need a special language feature like [ListComprehension](http://wiki.c2.com/?ListComprehension)s - the "select" method is just an ordinary method on the Array class.
+> * In Python, I could have written something like this using lambdas, but I wouldn't, because seeing the word "lambda" all over my code is irritating. That's why I'm happy that Python has list comprehensions - but I'd be even happier if it just had Ruby/Smalltalk-style blocks instead.
 
+I'm not sure which version is cleaner. I'm sure the gentle reader can make up his or her own mind. But what I was trying to say is that Ruby gets by just fine without [ListComprehension](http://wiki.c2.com/?ListComprehension)s, simply because its anonymous functions ([BlocksInRuby](http://wiki.c2.com/?BlocksInRuby)) are very, very slightly nicer to use than Python's anonymous functions ([BlocksInPython](http://wiki.c2.com/?BlocksInPython)).
+
+-- [AdamSpitz](http://wiki.c2.com/?AdamSpitz)
+
+I think what python is missing is first-class suites - a block that can share locals() with whichever environment it gets called in. I doubt it will happen soon, though, because the good use cases may not be enough to justify the extra complication. -- jJ
+
+*you could use Enumerable#partition() (we all love blocks don't we?)*
+```python
+   def qsort(list)
+      return [] if list.empty?
+      x, *xs = *list
+      less, more = xs.partition{|y| y < x}
+      qsort(less) + [x] + qsort(more)
+   end
+```
+cleaner,faster, longer. Golf is for [PerlGolf](http://wiki.c2.com/?PerlGolf) ain't it?
+
+You're right, that's better than mine. And shorter, too. I like it. -- as
+
+Of course it's not quite as simple as that, because of backwards compatibility and all that. I just wish that they'd done it the Smalltalk/Ruby way in the first place. Thanks for listening to me vent. And if some Python person out there can console me by telling me why it's not so bad after all, I'd really appreciate it. :)
+
+*No. It is so bad. Without scope you are not even a "structural" language.*
+
+"What does "without scope" MEAN? Nothing, I think. What's "unstructural" (unstructured?) about:
+```python
+   def makeAdder(augend):
+      def add(addend): return augend+addend
+      return add
+```
+for example?''
+
+Can we get a Smalltalk/Ruby person to offer up a specific algorithm that's more cumbersome to do in Python? -- [SteveHowell](http://wiki.c2.com/?SteveHowell)
+
+I doubt it. I'm sure that the new iterator/generator thing is easily powerful enough to do whatever I want it to do. I'm just irritated that they introduced such a complex mechanism to solve a problem that was already almost solved. As it is, we're left with our crippled lambdas, and we're stuck having to explain to newbies what a generator is and why it looks like a function definition but behaves completely differently.
+
+"Probably things involving callcc and continuations? How do you implement amb() in python? (one of the ruby impls is here: http://www.snowplow.org/martin/ambenv.txt) I believe [StacklessPython](http://wiki.c2.com/?StacklessPython) has them?"
+
+What's "complex" about iterators? That you call next to get the next item, or that next raises StopIteration when it has no more items? Puh-LEEze. Simple generators are one handy way to create and return iterators, of course, but they're far from being the only one. I'd still like to see SOME example of what would be solved allegedly "better" with unnamed blocks than with Python's mechanisms.
+
+I still like Python very much, of course. But this page asked me whether Python fit my idea of the ideal language or not, and this is one way in which I think it screwed up.
+
+If you take a look at http://www.python.org/peps/ you'll see that an annoying number of the proposals seem hell-bent on adding unnecessary syntax (i.e ternary operators or the various spawn of generators). The really annoying part is that if lambdas could somehow be extended to support statements and behave like blocks in their interaction with the local scope then we could throw away large amounts of the existing syntactic sugar. [ListComprehension](http://wiki.c2.com/?ListComprehension)s, generators, generator comprehensions, dictionary comprehensions could all be subsumed.
+
+err ... a lamda with statements is just a regular function definition. You can define a new function inside another function. There is some overhead to a function call, but you pay that anyhow with a lambda. If something is long enough to need a statement, then keeping it anonymous doesn't buy you anything except confusingly different syntax. -- jJ
+
+Both list and dictionary comprehensions will probably be subsumed by generator expressions/comprehensions (PEP 289) in 2.4, although the syntactic sugar for [ListComprehension](http://wiki.c2.com/?ListComprehension)s will remain for backwards compatibility.
+
+**Everything's a Boolean** Personally I think it's misguided to allow code like this:
+```python
+   if some_list:
+      ...
+```
+Why not replace that with
+```python
+   if len(some_list) > 0:
+      ...
+```
+The difference in writeability is really neglible compared to the difference in readability. Why have a boolean type at all if you're not going to make people use it? Silly. Most objects have no real implicit correspondence to either True or False... why even give them a default one?
+
+"The Python philosophy is that former example is the more readable of the two. The latter is cluttered and easy to get wrong. (e.g. use '<' instead of '>') whereas the former is concise and hard to mistype or misread. Don't think of the predicate as a boolean expression - after all it isn't one! Instead, think of the 'if' as accepting any type, and each type has its own rules for determining whether a particular value should be considered true or not.
+
+## 3. Minor or unsubstantiated problems, fanciful suggestions, personal preferences
+
+### Function composition is missing.
+
+*I assume that you mean partial composition. Function composition is used everywhere:*
+```python
+   x = range
+   y = 1
+   z = 4
+   print x(y, z)
+```
+Nor is partial composition exactly missing - it's just not in the standard library, nor is it used widely. This may change - see <http://www.python.org/peps/pep-0309.html>
+
+:The above example doesn't exemplify function composition. Function composition would be something like this:
+```python
+   c = compose(len,range)
+   print c(1,4) # Equivalent to print len(range(1,4))
+```
+```
 Output: 3
+```
 The above compose could be defined as a function in Python. Some people would like composition to be a syntactic operator, like it is in Haskell and mathematics.
+
 This is not the same thing as partial function application (currying), where you could call range(1) and get another function that will complete the call to range when you pass it one argument, which will be treated as the second argument.
-Confusing generators
+
+### Confusing generators
+
 Who knows what this does?:
- rangedimension = lambda x, bound : range(max(x-1, 1), 1+min(x+1, bound))
- [x for x in rangedimension(4, 9)]
-Yeah - it's hardly pretty. Given a number x, it'll return [x-1, x, x+1], limited to range(1, bound). It would be cleaner if self-documented using a named function and some named intermediate variables:
- def rangedimension(x, bound):
-	lower = max(x-1, 1)
-	upper = 1+min(x+1, bound)
-	return range(lower, upper)
- print rangedimension(4,9)
-Basically, if you're using a lambda for anything other than simple callbacks or for [ObfuscatedPython](http://wiki.c2.com/?ObfuscatedPython) fun, don't.
+```python
+   rangedimension = lambda x, bound : range(max(x-1, 1), 1+min(x+1, bound))
+   [x for x in rangedimension(4, 9)]
+```
+Yeah - *it's hardly pretty. Given a number x, it'll return [x-1, x, x+1], limited to range(1, bound). It would be cleaner if self-documented using a named function and some named intermediate variables:*
+```python
+   def rangedimension(x, bound):
+      lower = max(x-1, 1)
+      upper = 1+min(x+1, bound)
+      return range(lower, upper)
+   print rangedimension(4,9)
+```
+*Basically, if you're using a lambda for anything other than simple callbacks or for [ObfuscatedPython](http://wiki.c2.com/?ObfuscatedPython) fun, don't.*
+
 Is it bad to write little functions like 'rangedimension = lambda x,bound : range(max(x-1,1),1+min(x+1,bound))' using lambda expressions?
-It's bad because it's unreadably congested. The function version is cleaner, more readable, and better documented [CodeIsDocumentation]. If you were provided with the function version, the question about what it meant would probably not have arisen.
-Dynamic Typing
+
+*It's bad because it's unreadably congested. The function version is cleaner, more readable, and better documented [CodeIsDocumentation]. If you were provided with the function version, the question about what it meant would probably not have arisen.*
+
+### Dynamic Typing
+
 Python's type system is strong but dynamic. This means that values have types, names don't. In practical terms this means that:
-  x = 4
-  x = 'a'
+```python
+   x = 4
+   x = 'a'
+```
 ... does not generate an error. However, if you try to do this:
- >>> 'x' + 4
- Traceback (most recent call last):
-	File "<stdin>", line 1, in ?
- TypeError: cannot add type "int" to string'''
+```python
+   >>> 'x' + 4
+   Traceback (most recent call last):
+       File "<stdin>", line 1, in ?
+   TypeError: cannot add type "int" to string'''
+```
 ... it will return an error, like it should because you don't want to be adding ints to strings anyway.
 (but you can do
+
 ```python
    >>> x * 4
    'aaaa'
