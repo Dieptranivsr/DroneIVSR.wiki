@@ -31,6 +31,7 @@
 >    1. [Static Chain](https://github.com/Dieptranivsr/DroneIVSR/wiki/Static-Chain)
 > 1. [Design Patterns](#design-patterns)
 >    1. [Singleton Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Singleton-Pattern)
+>       1. [Cpp Singleton](#cpp-singleton)
 >       1. [Singleton Global Problems](https://github.com/Dieptranivsr/DroneIVSR/wiki/Singleton-Global-Problems)
 > 1. [Compile Time](https://github.com/Dieptranivsr/DroneIVSR/wiki/Compile-Time)
 > 1. [Generic Programming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming)
