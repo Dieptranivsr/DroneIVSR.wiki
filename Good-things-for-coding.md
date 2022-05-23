@@ -12,3 +12,4 @@
 >    1. [Optimize Later](https://github.com/Dieptranivsr/DroneIVSR/wiki/Optimize-Later)
 > 1. [Object Oriented](#object-oriented)
 >    1. [Object Oriented Programming](#0)
+>    1. [Constructor Object](https://github.com/Dieptranivsr/DroneIVSR/wiki/Constructor-Object)
