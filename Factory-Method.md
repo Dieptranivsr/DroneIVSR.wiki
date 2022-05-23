@@ -101,6 +101,7 @@ Sounds like you are referring to the Abstract Factory pattern, [WayneMack](http:
 Although it might not seem so interesting to create instances of the same class by defining a separate method (Factory Method) for it, there lies a good set of motivations for it. Take for instance the Flyweight pattern, where you need to circulate your objects of a certain class. There is no way (at least one conforming to good design principles) to do this in the constructor. You need the separate method for object creation. That's where the Factory Method kicks in. -- mindcode
 
 The defined methods create1, create2 and create3 are not Factory Methods. Factory Method is directly related to the polymorphism, it’s provides facility to redefine the method (Creating Factory of method) in further hierarchy of classes. Abstract Factory and Factory Method many times work together. One is concentrated on creating the Factory of Classes another on factory of particular method. Here I modify your example; maybe it is helpful to you.
+
 ```c++
    //Abstract Factory: Define the Abstract Class to make factory of related Classes
    Class EmailAddress
@@ -148,6 +149,7 @@ The defined methods create1, create2 and create3 are not Factory Methods. Factor
 
    }
 ```
+
 Joshua Bloch uses the term "static factory method" in item 1 of his Effective Java book. Common names are valueOf() for type conversions and getInstance() in general (particularly for singletons). However, this is different from the [FactoryMethodPattern](http://wiki.c2.com/?FactoryMethodPattern), and different from the examples at the top of this page. I would say that the term "factory method" is more general than the [FactoryMethodPattern](http://wiki.c2.com/?FactoryMethodPattern).
 
 The word "factory" should be avoided outside of the [GangOfFour](http://wiki.c2.com/?GangOfFour) [FactoryMethodPattern](http://wiki.c2.com/?FactoryMethodPattern). Many developers throw around the word "factory" because it sounds "Patternish"... even if they're just referring to a static method wrapping the constructor (which could just be called a static create method). "Factory" implies a constructor that can return different types - in the case of a parameterized constructor that returns type based on parameter, a [FactoryMethodPattern](http://wiki.c2.com/?FactoryMethodPattern), or in the case of constructor polymorphism, an [AbstractFactoryPattern](http://wiki.c2.com/?AbstractFactoryPattern).
