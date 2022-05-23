@@ -5,7 +5,7 @@ Python is an [ObjectOriented](http://wiki.c2.com/?ObjectOriented) language that 
 > * [PythonSample](http://wiki.c2.com/?PythonSample)s
 > * [PythonIdioms](http://wiki.c2.com/?PythonIdioms)
 > * [PythonDiscussion](http://wiki.c2.com/?PythonDiscussion)
-> * [PythonProblems](http://wiki.c2.com/?PythonProblems) - negative comments go here
+> * [PythonProblems](https://github.com/Dieptranivsr/DroneIVSR/wiki/Python-Problems) - negative comments go here
 > * [BoaConstructor](http://wiki.c2.com/?BoaConstructor) - RAD (gui builder) ide and Zope front end
 > * [PythonIde](http://wiki.c2.com/?PythonIde) - They are springing out all over
 > * [PythonPeople](http://wiki.c2.com/?PythonPeople)
