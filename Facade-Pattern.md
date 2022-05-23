@@ -29,6 +29,8 @@ If someone has good abstraction and provide a good facade at every object, then 
 
 Kalyan, I'm writing a piece of software called Nemo that bridges acts as a [FacadePattern](https://wiki.c2.com/?FacadePattern) for a client program around a database-like API. Working with different databases is often complicated, so it provides an alternative API that can be used. However, Nemo also acts as an [AdapterPattern](https://wiki.c2.com/?AdapterPattern), since it adapts the database's API to one that the client expects (the easy-to-use API). -- [JimmyCerra](https://wiki.c2.com/?JimmyCerra)
 
+---
+
 Java interfaces provide a useful abstraction capability. One can have a class Foo implement some interfaces, say A, B, and C. Some client code may get a reference of type A, others one of type B, etc. each actually the same Foo object but the interface exposing only a narrow subset of the functionality. Of course, evil client code can try to cast the A reference to Foo, then access the other functionality, but then encapsulation only works well when the programmers cooperate anyway, right? This gives fine-grained access control of a sort, showing different interfaces or aspects of the Foo to different code. Foo basically has three faces.
 
 Well, instead of giving client code a reference to a Foo instance dressed as an A, you could give them a proxy; an object which implements A and delegates all method calls to your Foo instance. This would avoid typecast hacks.
