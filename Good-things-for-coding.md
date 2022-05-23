@@ -18,3 +18,4 @@
 >       1. [Factory Method](https://github.com/Dieptranivsr/DroneIVSR/wiki/Factory-Method)
 >       1. [Factory Function](https://github.com/Dieptranivsr/DroneIVSR/wiki/Factory-Function)
 >       1. [Interface Factories](https://github.com/Dieptranivsr/DroneIVSR/wiki/Interface-Factories)
+> 1. [Data Structures](https://github.com/Dieptranivsr/DroneIVSR/wiki/Data-Structures)
