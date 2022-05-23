@@ -52,31 +52,34 @@ k-ary tree
 >   * SparseMatrices
 and many more.
 [DataStructures](http://wiki.c2.com/?DataStructures) are often combined and used with algorithms. For more information and definitions: http://www.nist.gov/dads/
+
+---
+
 [DataStructures](http://wiki.c2.com/?DataStructures) can utilize the following mechanisms:
-Array
-[BeeTree](http://wiki.c2.com/?BeeTree)
-[CategoryDataStructure](http://wiki.c2.com/?CategoryDataStructure)
-[DataFormatVersioning](http://wiki.c2.com/?DataFormatVersioning)
-[DataStructures](http://wiki.c2.com/?DataStructures)
-DelimitedTextualLists
-[DictionaryDataStructure](http://wiki.c2.com/?DictionaryDataStructure)
-[DirectedAcyclicGraph](http://wiki.c2.com/?DirectedAcyclicGraph)
-[DirectedGraph](http://wiki.c2.com/?DirectedGraph)
-[DoubleEndedQueue](http://wiki.c2.com/?DoubleEndedQueue)
-[DoubleLinkedList](http://wiki.c2.com/?DoubleLinkedList)
-[GraphAlgorithmsWithTables](http://wiki.c2.com/?GraphAlgorithmsWithTables)
-[HashTable](http://wiki.c2.com/?HashTable)
-[LatticeStructure](http://wiki.c2.com/?LatticeStructure)
-[LinkedList](http://wiki.c2.com/?LinkedList)
-[MultiSet](http://wiki.c2.com/?MultiSet)
-[OrderedBag](http://wiki.c2.com/?OrderedBag)
-[PriorityQueue](http://wiki.c2.com/?PriorityQueue)
-[RedBlackTree](http://wiki.c2.com/?RedBlackTree)
-[SingleLinkedList](http://wiki.c2.com/?SingleLinkedList)
-[SkipList](http://wiki.c2.com/?SkipList)
-[StringTrie](http://wiki.c2.com/?StringTrie)
-[TernarySearchTree](http://wiki.c2.com/?TernarySearchTree)
-[UndirectedGraph](http://wiki.c2.com/?UndirectedGraph)
-[WeightedDirectedAcyclicGraph](http://wiki.c2.com/?WeightedDirectedAcyclicGraph)
-[WeightedDirectedGraph](http://wiki.c2.com/?WeightedDirectedGraph)
-[WeightedUndirectedGraph](http://wiki.c2.com/?WeightedUndirectedGraph)
+> * Array
+> * [BeeTree](http://wiki.c2.com/?BeeTree)
+> * [CategoryDataStructure](http://wiki.c2.com/?CategoryDataStructure)
+> * [DataFormatVersioning](http://wiki.c2.com/?DataFormatVersioning)
+> * [DataStructures](http://wiki.c2.com/?DataStructures)
+> * DelimitedTextualLists
+> * [DictionaryDataStructure](http://wiki.c2.com/?DictionaryDataStructure)
+> * [DirectedAcyclicGraph](http://wiki.c2.com/?DirectedAcyclicGraph)
+> * [DirectedGraph](http://wiki.c2.com/?DirectedGraph)
+> * [DoubleEndedQueue](http://wiki.c2.com/?DoubleEndedQueue)
+> * [DoubleLinkedList](http://wiki.c2.com/?DoubleLinkedList)
+> * [GraphAlgorithmsWithTables](http://wiki.c2.com/?GraphAlgorithmsWithTables)
+> * [HashTable](http://wiki.c2.com/?HashTable)
+> * [LatticeStructure](http://wiki.c2.com/?LatticeStructure)
+> * [LinkedList](http://wiki.c2.com/?LinkedList)
+> * [MultiSet](http://wiki.c2.com/?MultiSet)
+> * [OrderedBag](http://wiki.c2.com/?OrderedBag)
+> * [PriorityQueue](http://wiki.c2.com/?PriorityQueue)
+> * [RedBlackTree](http://wiki.c2.com/?RedBlackTree)
+> * [SingleLinkedList](http://wiki.c2.com/?SingleLinkedList)
+> * [SkipList](http://wiki.c2.com/?SkipList)
+> * [StringTrie](http://wiki.c2.com/?StringTrie)
+> * [TernarySearchTree](http://wiki.c2.com/?TernarySearchTree)
+> * [UndirectedGraph](http://wiki.c2.com/?UndirectedGraph)
+> * [WeightedDirectedAcyclicGraph](http://wiki.c2.com/?WeightedDirectedAcyclicGraph)
+> * [WeightedDirectedGraph](http://wiki.c2.com/?WeightedDirectedGraph)
+> * [WeightedUndirectedGraph](http://wiki.c2.com/?WeightedUndirectedGraph)
