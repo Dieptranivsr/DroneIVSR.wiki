@@ -67,7 +67,7 @@ The first property is nearly always overspecification. It might be useful in cas
 What if you add a second camera?
 
 "Luckily, you thought about that ahead of time and implemented a CameraPool singleton, that manages all of the available cameras.
-> > *Luckily, you thought about that ahead of time and implemented a CameraPool singleton, that manages all of the available cameras.*
+> *Luckily, you thought about that ahead of time and implemented a CameraPool singleton, that manages all of the available cameras.*
 
 And what if you never end up adding additional cameras? In that case your code has been overly complex for no reason and you are suffering from a case of [SpeculativeGenerality](http://wiki.c2.com/?SpeculativeGenerality).
 
@@ -100,28 +100,52 @@ You could use a global object, but if you wanted to have more than one of the ob
 A [ContextObject](http://wiki.c2.com/?ContextObject) is an attractive way to package Singletons. A Context is mostly something that lets you find the appropriate other things: "Semi-formal? Now I know to wear a tie." "This Graphics object? Now I know to draw there." "That's the current directory? Now I know where to start looking for files."
 
 So you could also put the Singleton instance in some well-known but relatively local object that the caller knows how to find. E.g.:
- parent.getContext().getLogInstance().log("I will not waste chalk.");
+```java
+   parent.getContext().getLogInstance().log("I will not waste chalk.");
+```
 This has the advantage that it insulates the ultimate caller from the decision to make only a single instance of the Singleton class, thus making the caller more reusable. Specifically, the caller needs no changes when you change the system to use multiple instances of the (now grossly misnamed) Singleton class.
+
 Perhaps Singleton should be viewed as a wrapper around the class that actually does the work. It's just an accident that we have to put the single-instance-enforcement code in the very same class that does the work (in order to make the constructor private). Then you can simply "unwrap" the working class if you decide to have multiple (or a fixed number of) instances.
+
 In the example above, your context looks like a [ServiceLocator](http://wiki.c2.com/?ServiceLocator) to me. Could you explain the difference? -- LarsStitz
 Not using singletons causes other sorts of smells. Without them you must centralize the creation of objects in one place and wire them all up correctly. This centralizes everything and makes it difficult to bring in new components without having to modify the [GodCode](http://wiki.c2.com/?GodCode).
+
 If you have three singletons you want to convert to regular objects, you do not have to create them all in the same place. If you have only one singleton that you want to replace, it does get created someplace, but so does everything. -- [MichaelFeathers](http://wiki.c2.com/?MichaelFeathers)
 Does the [SingletonPattern](http://wiki.c2.com/?SingletonPattern) violate [YouArentGonnaNeedIt](http://wiki.c2.com/?YouArentGonnaNeedIt)? If I need more logs/database managers/properties or other global things, I can always add them later - at some cost, but it may save me cost as well just sticking to Java static methods at the moment. Any opinions? -- [ArieVanDeursen](http://wiki.c2.com/?ArieVanDeursen)
-Funny; I tend to think that eliminating singletons violates [YouArentGonnaNeedIt](http://wiki.c2.com/?YouArentGonnaNeedIt): I tend to think of singletons and static methods as objects that haven't developed enough to be split out into an independent class. Eventually the static methods and variables of a (C++) class get so messy that I say "darn, this really needs to be its own class" - so I split it off.
-If I start something as a Singleton pattern, it helps me upgrade it to a "real class" (with multiple instances) later, because I can gradually change "global references" with parameters that pass the instance around. In fact, I happen to be doing this with several global singleton objects on my current project (early 2001): I say "gosh, I really dislike the fact that this low level function references the global singleton; I think I'll make it a parameter. --> There, that looks better." Eventually, we'll probably support multiple workspaces being open at one time; we're thinking about it. -- [JeffGrigg](http://wiki.c2.com/?JeffGrigg)
-Since then, we have been very conscious of making sure that singletons are constructed and destructed.
-System startup and destruction are larger problems than singletons, especially when you have highly threaded systems that have variable startups times and have dependencies among each other. If you solve this problem properly the singleton construction order is not a problem.
-Singletons should be used to control creation, not access. A Singleton should not be used as a global object just because "you can". Using a Singleton as a global access point violates the [LawOfDemeter](http://wiki.c2.com/?LawOfDemeter).
-Ask yourself: "Would it be fundamentally wrong to have a second instance of this class in the system?". Sometimes it would, but sometimes you'll find that you were just trying to get a global variable with a rubber nose.
-And maybe the Singleton getInstance() method should only be invoked once in the whole codebase. This way you can only get the Singleton once, and then you pass it around as you would with any other object. This has the effect of enforcing the architecture of the system in the code.
-Passing around a singleton reference forces the programmer to ScopeContextProperly, and is often found in frameworks to control coupling dependencies. Examples of AllowClientToSetContext can be found throughout the standard Java packages whenever there exists a setter for the singleton instance of a factory class. These ideas work together to help prevent GlobalVariableCoupling.
-Most client code of the singleton doesn't care where the singleton comes from - it just wants to use it. But just because it is single instance doesn't mean you need to get it from a single place.
-Sounds like a [ContextObject](http://wiki.c2.com/?ContextObject). Personally, I think my context object is the global program name space. There's no need to duplicate another. Creating a context object unnecessarily binds service access points together. Any new service causes a change in this object that will not be needed by a large percentage of the other objects.
-If we use a [ContextObject](http://wiki.c2.com/?ContextObject) that is passed around everywhere, isn't that a [CodeSmell](http://wiki.c2.com/?CodeSmell)? This [ContextObject](http://wiki.c2.com/?ContextObject) totally binds the program together linking parts that have nothing to do with each other. If you need a new part of context you have to add it to the context object which makes every other part of the code see it and require it when they don't need it. Very smelly. With a singleton you can easily compose a program of independent components because they only ever use what they need.
-Much fuss has been made over how singletons can enforce their singleness, which is much fuss for little gain.
-Here's a very simple implementation of a singleton [FooBar](http://wiki.c2.com/?FooBar) object:
-  [FooBar](http://wiki.c2.com/?FooBar) globalFooBar;  // Don't create any other instances!!!
 
+Funny; I tend to think that eliminating singletons violates [YouArentGonnaNeedIt](http://wiki.c2.com/?YouArentGonnaNeedIt): I tend to think of singletons and static methods as objects that haven't developed enough to be split out into an independent class. Eventually the static methods and variables of a (C++) class get so messy that I say "darn, this really needs to be its own class" - so I split it off.
+
+If I start something as a Singleton pattern, it helps me upgrade it to a "real class" (with multiple instances) later, because I can gradually change "global references" with parameters that pass the instance around. *In fact, I happen to be doing this with several global singleton objects on my current project (early 2001): I say "gosh, I really dislike the fact that this low level function references the global singleton; I think I'll make it a parameter. --> There, that looks better." Eventually, we'll probably support multiple workspaces being open at one time; we're thinking about it.* -- [JeffGrigg](http://wiki.c2.com/?JeffGrigg)
+
+---
+
+Since then, we have been very conscious of making sure that singletons are constructed and destructed.
+
+System startup and destruction are larger problems than singletons, especially when you have highly threaded systems that have variable startups times and have dependencies among each other. If you solve this problem properly the singleton construction order is not a problem.
+
+---
+
+Singletons should be used to control creation, not access. A Singleton should not be used as a global object just because "you can". Using a Singleton as a global access point violates the [LawOfDemeter](http://wiki.c2.com/?LawOfDemeter).
+
+Ask yourself: "Would it be fundamentally wrong to have a second instance of this class in the system?". Sometimes it would, but sometimes you'll find that you were just trying to get a global variable with a rubber nose.
+
+And maybe the Singleton getInstance() method should only be invoked once in the whole codebase. This way you can only get the Singleton once, and then you pass it around as you would with any other object. This has the effect of enforcing the architecture of the system in the code.
+
+Passing around a singleton reference forces the programmer to ScopeContextProperly, and is often found in frameworks to control coupling dependencies. Examples of AllowClientToSetContext can be found throughout the standard Java packages whenever there exists a setter for the singleton instance of a factory class. These ideas work together to help prevent GlobalVariableCoupling.
+
+Most client code of the singleton doesn't care where the singleton comes from - it just wants to use it. But just because it is single instance doesn't mean you need to get it from a single place.
+
+Sounds like a [ContextObject](http://wiki.c2.com/?ContextObject). Personally, I think my context object is the global program name space. There's no need to duplicate another. Creating a context object unnecessarily binds service access points together. Any new service causes a change in this object that will not be needed by a large percentage of the other objects.
+
+*If we use a [ContextObject](http://wiki.c2.com/?ContextObject) that is passed around everywhere, isn't that a [CodeSmell](http://wiki.c2.com/?CodeSmell)? This [ContextObject](http://wiki.c2.com/?ContextObject) totally binds the program together linking parts that have nothing to do with each other. If you need a new part of context you have to add it to the context object which makes every other part of the code see it and require it when they don't need it. Very smelly. With a singleton you can easily compose a program of independent components because they only ever use what they need.
+Much fuss has been made over how singletons can enforce their singleness, which is much fuss for little gain.*
+
+---
+
+Here's a very simple implementation of a singleton [FooBar](http://wiki.c2.com/?FooBar) object:
+```c++
+   [FooBar](http://wiki.c2.com/?FooBar) globalFooBar;  // Don't create any other instances!!!
+```
 (The "singletonness" of this object is enforced by humans: If you create your own instances, the system won't work right, and your project's technical lead will slap you upside the head. ;-)
 Singletons have one main advantage over this approach. You only create a singleton object if your program execution uses it. Besides, singletons are the logical way to simulate global variables in Java.
 Moved from [SingletonsAreEvil](http://wiki.c2.com/?SingletonsAreEvil)
