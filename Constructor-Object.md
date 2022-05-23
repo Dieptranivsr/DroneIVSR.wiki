@@ -91,33 +91,39 @@ Define an inner 'constructor' abstract class in the main polymorphic interface, 
 ### Resulting Context
 
 > * The factory is created by several leaps of faith (there is a class with this name, that class has a no-args constructor, that class implements the right interface, that class does the right thing)
-New instances are created by a polymorphic but non-reflective call
-Construction is type-safe
-Construction is quite fast (if Constructor was an abstract base class and not an interface, it might even be a dozen cycles faster)
-There may be many instances of the factory
+> * New instances are created by a polymorphic but non-reflective call
+> * Construction is type-safe
+> * Construction is quite fast (if Constructor was an abstract base class and not an interface, it might even be a dozen cycles faster)
+> * There may be many instances of the factory
+
 Tool.Constructor could have some convenience methods as follow:
- public static Tool createConstructor( String clName )
- {
- 	String cclName = clName + '$' + Tool.Constructor.NAME ;
- 	Class ccl = Class.forName( cclName ) ;
- 	Tool.Constructor ctor = (Tool.Constructor)ccl.newInstance() ;
- 	return ctor ;
- }
+```c++
+   public static Tool createConstructor( String clName )
+   {
+      String cclName = clName + '$' + Tool.Constructor.NAME ;
+      Class ccl = Class.forName( cclName ) ;
+      Tool.Constructor ctor = (Tool.Constructor)ccl.newInstance() ;
+      return ctor ;
+   }
 
- public static Tool createTool( String clName, Drawing d )
- {
- 	Tool.Constructor ctor = createConstructor( clName ) ;
- 	Tool t = ctor.create( d ) ;
- 	return t ;
- }
+   public static Tool createTool( String clName, Drawing d )
+   {
+      Tool.Constructor ctor = createConstructor( clName ) ;
+      Tool t = ctor.create( d ) ;
+      return t ;
+   }
+```
+### Rationale
 
-Rationale
 The [AbstractFactoryPattern](http://wiki.c2.com/?AbstractFactoryPattern) is the most elegant way to handle object creation in this situation; this idiom is just a simple way of getting hold of a factory.
+
 What i mean is, "it just seems obviously right to me", which is either a very good or a very bad reason. Hmm.
-Known Uses
-I ([TomAnderson](http://wiki.c2.com/?TomAnderson)) am only aware of one use of this pattern, and that's in a drawing tool that i am writing. I know, [RuleOfThree](http://wiki.c2.com/?RuleOfThree), but if this idiom isn't any good, we can erase it.
-Related patterns
-This is obviously very similar to the [AbstractFactoryPattern](http://wiki.c2.com/?AbstractFactoryPattern)
-Some alternatives.
-Define an init method in the main interface which takes the parameters which would go in Constructor.create, and then have a convention that implementing classes provide a no-args constructor; instances can then be created with newInstance and initialised with init. The problem with this is that it allows uninitialised instances to exist; this can be addressed using the EssencePattern.
-Define the standard constructor in each implementing class and just call it reflectively. The problem with this is that it has less type safety, and reflection may be slow.
+
+### Known Uses
+> * I ([TomAnderson](http://wiki.c2.com/?TomAnderson)) am only aware of one use of this pattern, and that's in a drawing tool that i am writing. I know, [RuleOfThree](http://wiki.c2.com/?RuleOfThree), but if this idiom isn't any good, we can erase it.
+
+### Related patterns
+> * This is obviously very similar to the [AbstractFactoryPattern](http://wiki.c2.com/?AbstractFactoryPattern)
+> * Some alternatives.
+>   * Define an init method in the main interface which takes the parameters which would go in Constructor.create, and then have a convention that implementing classes provide a no-args constructor; instances can then be created with newInstance and initialised with init. The problem with this is that it allows uninitialised instances to exist; this can be addressed using the EssencePattern.
+>   * Define the standard constructor in each implementing class and just call it reflectively. The problem with this is that it has less type safety, and reflection may be slow.
