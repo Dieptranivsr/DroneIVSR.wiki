@@ -104,6 +104,7 @@ This localizes where the decision is made on which database to use. I don't risk
 That's how the [FactoryMethod](https://wiki.c2.com/?FactoryMethod) pattern works.
 Here's a different, unrelated problem: In the previous case, there was only a single class being used by the AbstractCreator. But what if there were twenty classes being created? Say those twenty classes were highly coupled and depended on each other. A programmer who extends AbstractCreator would have to write twenty factory methods to keep up, and that [CodeSmell](https://wiki.c2.com/?CodeSmell)s.
 Even with only a few (highly-coupled) classes, an inexperienced programmer could write methods that use two incompatible implementations. Here's an example of this problem: Instead of a single RdfDatabase, you also needed an RdfWriter that used a particular engine:
+```txt
 	RdfDatabase
 	  ^	^
 	  |	|
@@ -122,28 +123,30 @@ Even with only a few (highly-coupled) classes, an inexperienced programmer could
 		|
 		|
 		+-- SesameWriter --uses---------------> Sesame
+```
 A concrete client that implements an abstract class which uses the factory method doesn't protect mistakes like:
-	public abstract class BadTemplate2Client {
-	  public Map writeDatabase() {
-		RdfDatabase db = databaseFactory();
+```txt
+   public abstract class BadTemplate2Client {
+      public Map writeDatabase() {
+         RdfDatabase db = databaseFactory();
 
-		RdfWriter ww = writerFactory();
+         RdfWriter ww = writerFactory();
 
-		return ww.doSomethingWith(db);
-	  }
-	  public RdfDatabase databaseFactory();
-	  public RdfWriter writerFactory();
-	}
+         return ww.doSomethingWith(db);
+      }
+      public RdfDatabase databaseFactory();
+      public RdfWriter writerFactory();
+   }
 
-
-	public class BadJena2Client extends BadTemplate2Client {
-	  public RdfDatabase databaseFactory() {
-		return new JenaDatabase();
-	  }
-	  public RdfWriter writerFactory() {
-		return new SesameWriter();
-	  }
-	}
+   public class BadJena2Client extends BadTemplate2Client {
+      public RdfDatabase databaseFactory() {
+         return new JenaDatabase();
+      }
+      public RdfWriter writerFactory() {
+         return new SesameWriter();
+      }
+   }
+```
 Whoops! That could cause lots of runtime problems if SesameWriter can't be used with JenaDatabase. However, this will compile without an error message.
 Here's how the [AbstractFactoryPattern](https://wiki.c2.com/?AbstractFactoryPattern) solves this. It is a single class that just makes the highly-coupled classes:
 	public abstract class RdfFactory {
@@ -151,62 +154,78 @@ Here's how the [AbstractFactoryPattern](https://wiki.c2.com/?AbstractFactoryPatt
 	  public RdfWriter writerFactory();
 	}
 Now that looks a lot like the bad code. However, there is a subtle improvement. You see, the programmer who writes implementations of the highly-coupled classes (JenaDatabase and JenaWriter, for instance) usually isn't writing the client which uses them. The highly-coupled classes form a framework which other client-programmers use. Well, the framework-programmer (don't confuse with the client-programmer) will write the factory class that contains the [FactoryMethod](https://wiki.c2.com/?FactoryMethod)s for each of class in the framework. Here's a revised client:
-	public abstract class Template2Client {
-	  public Map writeDatabase() {
-		RdfFactory factory = createRdfFactory();
+```java
+   public abstract class Template2Client {
+      public Map writeDatabase() {
+         RdfFactory factory = createRdfFactory();
+         RdfDatabase db = factory.databaseFactory();
+         RdfWriter ww = factory.writerFactory();
 
-		RdfDatabase db = factory.databaseFactory();
+         return ww.doSomethingWith(db);
+      }
+      public RdfFactory createRdfFactory();
+   }
 
-		RdfWriter ww = factory.writerFactory();
-
-		return ww.doSomethingWith(db);
-	  }
-	  public RdfFactory createRdfFactory();
-
-	}
-
-	public class Jena2Client extends Template2Client {
-	  public RdfFactory createRdfFactory() {
-		return new JenaFactory();
-	  }
-	}
+   public class Jena2Client extends Template2Client {
+      public RdfFactory createRdfFactory() {
+         return new JenaFactory();
+      }
+   }
+```
 Notice: I used a factory-method to choose the factory-class to use (I named it createRdfFactory to avoid confusion with the alternative, RdfFactoryFactory). The following uses just the [AbstractFactoryPattern](https://wiki.c2.com/?AbstractFactoryPattern), but is a less-flexible design:
-	public class Jena3Client {
-	  public Map writeDatabase() {
-		RdfFactory factory = new JenaFactory();
+```java
+   public class Jena3Client {
+      public Map writeDatabase() {
+         RdfFactory factory = new JenaFactory();
+         RdfDatabase db = factory.databaseFactory();
+         RdfWriter ww = factory.writerFactory();
 
-		RdfDatabase db = factory.databaseFactory();
-
-		RdfWriter ww = factory.writerFactory();
-
-		return ww.doSomethingWith(db);
-	  }
-	}
+         return ww.doSomethingWith(db);
+      }
+   }
+```
 Also note that the factory-class uses factory-methods to create each individual object. The functions databaseFactory() and writerFactory() are factory-methods. Factory-classes could use different ways to create each object (like using a [PrototypePattern](https://wiki.c2.com/?PrototypePattern)), but factory-methods are most common.
+
 Hope that helps! -- [JimmyCerra](https://wiki.c2.com/?JimmyCerra)
+
 What if Jena2Client is implemented as:
-	public class Jena2Client extends Template2Client {
-	  public RdfFactory createRdfFactory() {
-		return new SesameFactory();
-	  }
-	}
+```java
+   public class Jena2Client extends Template2Client {
+      public RdfFactory createRdfFactory() {
+         return new SesameFactory();
+      }
+   }
+```
 Wont we have the same problem which you have tried to avoid by using [AbstractFactory](https://wiki.c2.com/?AbstractFactory)?
+
 No, the problem in my example was that incompatible classes are created. Neither my implementation nor your implementation makes that mistake. Design-wise, there is no problem with your implementation!
+
 The problem in your 'Jena2Client' class is that is really a Sesame Client, just poorly named. I could have named my implementation:
-	public class MyClient extends Template2Client {
-	  public RdfFactory createRdfFactory() {
-	    return new JenaFactory();
-	  }
-	}
+```java
+   public class MyClient extends Template2Client {
+      public RdfFactory createRdfFactory() {
+         return new JenaFactory();
+      }
+   }
+```
 Your client could be written with:
-	public class YourClient extends Template2Client {
-	  public RdfFactory createRdfFactory() {
-	    return new SesemeFactory();
-	  }
-	}
+```java
+   public class YourClient extends Template2Client {
+      public RdfFactory createRdfFactory() {
+         return new SesemeFactory();
+      }
+   }
+```
+
 As you can see, the factory method makes it is easy to switch abstract RdfFactory implementations. (Note that there are other ways of accessing Factories as well - many use [StaticFactory](https://wiki.c2.com/?StaticFactory) idioms in the abstract class, but I don't like that method.)-- [JimmyCerra](https://wiki.c2.com/?JimmyCerra)
+
+---
+
 That's a nice example. We can say that an [AbstractFactory](https://wiki.c2.com/?AbstractFactory) provides an interface for a collection of Factory methods and also provides a mechanism for the creation of concrete factories. -- Shakir
+
 Thanks. The intent of an [AbstractFactory](https://wiki.c2.com/?AbstractFactory) is simply to provide an interface for a creating a set of related, possibly interdependent objects. Although an [AbstractFactory](https://wiki.c2.com/?AbstractFactory) often uses [FactoryMethod](https://wiki.c2.com/?FactoryMethod)s - as the above example does - they are not limited to them. Alternatives include (but are not limited to) Abstract Factories that use:
-[BuilderPattern](https://wiki.c2.com/?BuilderPattern) (builds objects in a series of steps)
-[PrototypePattern](https://wiki.c2.com/?PrototypePattern) (builds objects by copying and customizing a prototype of the object)
+
+> * [BuilderPattern](https://wiki.c2.com/?BuilderPattern) (builds objects in a series of steps)
+> * [PrototypePattern](https://wiki.c2.com/?PrototypePattern) (builds objects by copying and customizing a prototype of the object)
+
 In real life, patterns aren't really segregated by clear lines. Often, a class uses one or several patterns, or several patterns look the same (but have different intents driving the refactorization). So it is possible for an [AbstractFactory](https://wiki.c2.com/?AbstractFactory) to use FactoryMethods with a [PrototypePattern](https://wiki.c2.com/?PrototypePattern) or [FactoryMethod](https://wiki.c2.com/?FactoryMethod). -- [JimmyCerra](https://wiki.c2.com/?JimmyCerra)
