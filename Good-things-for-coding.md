@@ -6,3 +6,4 @@
 >    1. [Ideal Programming Language](https://github.com/Dieptranivsr/DroneIVSR/wiki/Ideal-Programming-Language)
 > 1. [Python Language](#python)
 >    1. [Python Problems](https://github.com/Dieptranivsr/DroneIVSR/wiki/Python-Problems)
+>    1. [Optimize Later](https://github.com/Dieptranivsr/DroneIVSR/wiki/Optimize-Later)
