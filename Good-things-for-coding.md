@@ -55,4 +55,6 @@
 >       1. [Interface Factories](https://github.com/Dieptranivsr/DroneIVSR/wiki/Interface-Factories)
 >    1. [Object Orientation](#object-orientation)
 >       1. [Is Object Orientation More Complex](https://github.com/Dieptranivsr/DroneIVSR/wiki/Is-Object-Orientation-More-Complex)
+>       1. [Object Orientation Is Dead](#fed)
+>       1. [Object Oriented Design Is Difficult](#ed)
 > 1. [Data Structures](https://github.com/Dieptranivsr/DroneIVSR/wiki/Data-Structures)
