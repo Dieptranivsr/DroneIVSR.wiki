@@ -1,7 +1,7 @@
 > 1. [Global Variables](#global-variables)
 >    1. [Global Variables Are Bad](https://github.com/Dieptranivsr/DroneIVSR/wiki/Global-Variables-Are-Bad)
 >    1. [Global Variables Considered Harmful](https://github.com/Dieptranivsr/DroneIVSR/wiki/Global-Variables-Considered-Harmful)
->    1. [Static Chain](#static-chain)
+>    1. [Static Chain](https://github.com/Dieptranivsr/DroneIVSR/wiki/Static-Chain)
 > 1. [Compile Time](https://github.com/Dieptranivsr/DroneIVSR/wiki/Compile-Time)
 > 1. [Generic Programming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming)
 >    1. [Generic Programming Is Better](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming-Is-Better)
