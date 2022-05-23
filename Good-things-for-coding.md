@@ -37,6 +37,8 @@
 >       1. [Abstract Factory Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Abstract-Factory-Pattern)
 >       1. [Factory Method Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Factory-Method-Pattern)
 >       1. [Abstract Factory Vs Factory Method](https://github.com/Dieptranivsr/DroneIVSR/wiki/Abstract-Factory-Vs-Factory-Method)
+>    1. [Adapter Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Adapter-Pattern)
+>    1. [Facade Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Facade-Pattern)
 > 1. [Compile Time](https://github.com/Dieptranivsr/DroneIVSR/wiki/Compile-Time)
 > 1. [Generic Programming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming)
 >    1. [Generic Programming Is Better](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming-Is-Better)
