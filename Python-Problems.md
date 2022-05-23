@@ -47,78 +47,129 @@ I don't understand how autocomplete can ever be 100% accurate in a dynamic langu
 Answer: They aren't, but much to everyon'e surprise it turns out that it doesn't matter. 95% of the way there is good enough to churn out code very happily. If you have dynamic aspects to your design, they are an exception rather than the rule, and you are aware that the autocomplete's not going to spot it.
 
 More information on Python IDEs is at [PythonIde](http://wiki.c2.com/?PythonIde).
-The significant whitespace issue
+
+### The significant whitespace issue
 Many programmers have an aversion to Python because they dislike the way indenting is used to denote control blocks, rather than delimiters such as braces or 'begin/end'.
+
 However, it can be argued that this approach has significant advantages. See the [PythonWhiteSpaceDiscussion](http://wiki.c2.com/?PythonWhiteSpaceDiscussion).
+
 Regardless of whether this is a real problem or simply a perception of one, it does unfortunately seem to be a significant hinderance to Python adoption.
 -- Good, I wouldn't want to use any Python library created by people who can't even handle how to use whitespace.
 - GvR keeps telling me that the more I use Python the more I'll come to appreciate semantic whitespace, but I still don't like it.
-2. Problems with localised impact
+
+## 2. Problems with localised impact
 As a person who hacked the interpreter for a bit, here's my personal list of gripes:
-As of Python 2.3 (last time I drowned in the source) Python used high-collision hashtables for all member lookups. Only local namespace variables were inlined into array lookups like a normal language. That means foo.bar was a not-too-efficient dictionary hit for "bar". It was high-collision to optimize for easy sorting - which is absurd, since qsort doesn't care how well-sorted the array is beforehand, and sorting dicts was less common than lookups.
-Of course, this hashtable-centric design allows namespace lookup to be an operation that can be overridden like any other, which allows you to do some Very Cool Stuff with metaprogramming.
-I believe you can use the new (as of 2.2/2.3) __slots__ construct to avoid this.
-The language grammar itself is freakishly complex, and is rapidly becoming more and more hacky as Guido is finally admitting the usefulness of blocks and other higher-level structures. The language is the ultimate exercise in [GreenSpunning](http://wiki.c2.com/?GreenSpunning)... (Aren't many languages, like Java, worse in this regard?) of course, the reason for that is that every syntactic construct is designed to maximize legibility (as opposed to thoroughly opaque S-expressions or Perl line-noise). The end result is that Python code is very legible... until you see something confusing, in which case it's worse than C++. (Hey. I think in general people find Python easier to read than C++. Do you have illustrative example of when this might not be the case? Thanks. --[JonathanHartley](http://wiki.c2.com/?JonathanHartley))
-Still no sandboxing, making it inappropriate for running client-provided code. And relying on external, OS-specific solutions is no solution. Sandboxing is unimplementable without seriously challenging interpreter hacks, and is hard to ensure since Python has fully-modifiable and very complete reflection.
-C-based implementation means that writing C extensions is, while well-documented, rather ugly. Think about manual reference counting when different objects start with different default reference counts (1 or 0).
-Standard modules aren't very OOP. Lots of things are done just with strings that should be done with objects, at least as a convenience.
+> * As of Python 2.3 (last time I drowned in the source) Python used high-collision hashtables for all member lookups. Only local namespace variables were inlined into array lookups like a normal language. That means foo.bar was a not-too-efficient dictionary hit for "bar". It was high-collision to optimize for easy sorting - which is absurd, since qsort doesn't care how well-sorted the array is beforehand, and sorting dicts was less common than lookups.
+>   * Of course, this hashtable-centric design allows namespace lookup to be an operation that can be overridden like any other, which allows you to do some Very Cool Stuff with metaprogramming.
+>   * I believe you can use the new (as of 2.2/2.3) __slots__ construct to avoid this.
+> * The language grammar itself is freakishly complex, and is rapidly becoming more and more hacky as Guido is finally admitting the usefulness of blocks and other higher-level structures. The language is the ultimate exercise in [GreenSpunning](http://wiki.c2.com/?GreenSpunning)... (Aren't many languages, like Java, worse in this regard?) of course, the reason for that is that every syntactic construct is designed to maximize legibility (as opposed to thoroughly opaque S-expressions or Perl line-noise). The end result is that Python code is very legible... until you see something confusing, in which case it's worse than C++. (Hey. I think in general people find Python easier to read than C++. Do you have illustrative example of when this might not be the case? Thanks. --[JonathanHartley](http://wiki.c2.com/?JonathanHartley))
+
+> * Still no sandboxing, making it inappropriate for running client-provided code. And relying on external, OS-specific solutions is no solution. Sandboxing is unimplementable without seriously challenging interpreter hacks, and is hard to ensure since Python has fully-modifiable and very complete reflection.
+> * C-based implementation means that writing C extensions is, while well-documented, rather ugly. Think about manual reference counting when different objects start with different default reference counts (1 or 0).
+> * Standard modules aren't very OOP. Lots of things are done just with strings that should be done with objects, at least as a convenience.
 -- [MartinZarate](http://wiki.c2.com/?MartinZarate)
-Commenting issues
+
+### Commenting issues
 Python has no way to easily comment out multiple lines of code, other than by using the hack of designating such code an extended string with the triple single quote operator, of course, the hack fails when the lines being "commented out" have extended strings in them. -- [AndyPierce](http://wiki.c2.com/?AndyPierce)
+
 Often it is sufficiently non-ugly to indent the sequence of lines in question and insert a single "if 0:" above it. -- [PeterHansen](http://wiki.c2.com/?PeterHansen)
+
 I seem to have standardized on triple-quoted strings with single-quote (apostrophe) for regular usage, which means I have the triple-quoted strings with actual quotation marks (") available for commenting out huge blocks of code, even the entire file. Seems to work quite well. -- [PeterHansen](http://wiki.c2.com/?PeterHansen)
+
 You can also use the standard line comment # in front of every line. My text editor does this with a macro. The only caveat is to make sure you aren't cutting a triple quote in the middle. Syntax colorizers usually do a good job checking for this. -- [SeanOleary](http://wiki.c2.com/?SeanOleary)
+
 Plus, Python comes with its own IDE, "IDLE", which handles Python's indentation...
-Private members only enforced using name-mangling
+
+### Private members only enforced using name-mangling
 By convention, class attributes and methods and methods are public, unless they starting with a single underscore, in which case they are intended to be private, but this is not enforced in any way. Those starting with double-underscore are hidden from easy access by name-mangling, but a determined developer can still work around this to access the 'private' members.
+
 Using no underscores (which is common) or single underscores doesn't take advantage of valuable checking that encapsulation is not being violated. (is mangleList meant for internal use or external?). You could always use a comment, but such comments always fall out of sync with the code unless the compiler can be enlisted to enforce them.
-The philosophy of Python on this issue is that it is usually better if the language does not enforce privacy. If you want to be a good user of a library and not abuse any of its internal members, then you can easily do that - simply don't use its underscore members. If, on the other hand, there is a bug or limitation of an existing library which you'd like to work around, having access to its privates in a pinch can be very handy. This of course means your code may not work with future versions of the library - the responsibility for that lies upon you. The idea is that the language should not prevent you from doing things, it should empower you to make the right choice under all possible circumstances. Not enforcing 'private' allows you to make an educated decision about whether to violate it or not. In practice, I have not seen this cause substantial, systemic or common problems, but I have seen it save the day on a few occasions. --[JonathanHartley](http://wiki.c2.com/?JonathanHartley)
+
+*The philosophy of Python on this issue is that it is usually better if the language does not enforce privacy. If you want to be a good user of a library and not abuse any of its internal members, then you can easily do that - simply don't use its underscore members. If, on the other hand, there is a bug or limitation of an existing library which you'd like to work around, having access to its privates in a pinch can be very handy. This of course means your code may not work with future versions of the library - the responsibility for that lies upon you. The idea is that the language should not prevent you from doing things, it should empower you to make the right choice under all possible circumstances. Not enforcing 'private' allows you to make an educated decision about whether to violate it or not. In practice, I have not seen this cause substantial, systemic or common problems, but I have seen it save the day on a few occasions. --[JonathanHartley](http://wiki.c2.com/?JonathanHartley)*
+
 Think about it in [SmallTalk](http://wiki.c2.com/?SmallTalk) way. Most OOP Pythoners don't use double underbar often. Instead of it, they use single underbar. The interpreter wouldn't check it but when you are typing it you know that it's private. (some JAVA programmers prepend "my" in front of private members, like myAge, myHeight, etc. anyway.) It's very obvious that those are private members from their name. And if you really want to make it private or die, make setter/getter that will protect from outside, which is quite easy in Python. (I don't see how setter/getters help. How can they prevent external access to private members any more than double-underscores can?) (Presumably a getter without a setter could be used to allow read-only access to internal data)
+
 This are also problems because of name collisions. If you want to derive from some existing class, you need to know what its such semi-privates are so that you won't accidentally create your own semi-private member with the same name in the subclass and screw up everything. The name mangling when using __ prevents such accidental collisions. Since test driven development is highly encouraged in RAD languages like Python, this kind of bugs will get reported quickly, but they can still be sneaky to realize.
-While single underscores prefixing a member are "enforced" by the importer as more or less a "de facto" convention that can be overridden (I don't think the last sentence is meaningful or true. Can we delete it?) Double underscores are enforced by undergoing a mysterious mangling process, prepending the the current class (determined lexically) to the name at each reference. This sort of sleight-of-hand in a language with a high degree of introspection tends to violate the [PrincipleOfLeastAstonishment](http://wiki.c2.com/?PrincipleOfLeastAstonishment).
-[SelfDotSyndrome](http://wiki.c2.com/?SelfDotSyndrome)
+
+*While single underscores prefixing a member are "enforced" by the importer as more or less a "de facto" convention that can be overridden (I don't think the last sentence is meaningful or true. Can we delete it?) Double underscores are enforced by undergoing a mysterious mangling process, prepending the the current class (determined lexically) to the name at each reference. This sort of sleight-of-hand in a language with a high degree of introspection tends to violate the [PrincipleOfLeastAstonishment](http://wiki.c2.com/?PrincipleOfLeastAstonishment).*
+
+### [SelfDotSyndrome](http://wiki.c2.com/?SelfDotSyndrome)
 "self" (the Python equivalent of C++ and Java's "this") is never implicit in Python: You always have to name it:
-  self.func1(self.var1, self.var2, self.var3)
+```python
+   self.func1(self.var1, self.var2, self.var3)
+```
 While this greatly simplifies the life of the compiler, and may make it easier for a naive reader to read the code, it adds a lot of syntactic noise to lines such as the one above.
-By the way, the example given is a bit unusual - normally you don't need to pass arguments with 'self' in front of them to methods, because the method already has access to these instance variables. Although there are circumstances where passing them like this might be required, it is fairly unusual. Generally you'd simply call the method without these parameters:
-    self.func1()
+
+*By the way, the example given is a bit unusual - normally you don't need to pass arguments with 'self' in front of them to methods, because the method already has access to these instance variables. Although there are circumstances where passing them like this might be required, it is fairly unusual. Generally you'd simply call the method without these parameters:*
+```python
+   self.func1()
+```
 Oh yeah? Well what about this?
-  self.myData[self.x][self.y]
-That's true - this does happen more frequently, and it is a little verbose. If "self." is too much, you could go with "s.". Of course, that has nothing to do with the aesthetic value, only the pragmatic one. I do happen to like "s." being explicit, because even if you seldom get local variables and instance variables messed up.
+```python
+   self.myData[self.x][self.y]
+```
+That's true - *this does happen more frequently, and it is a little verbose. If "self." is too much, you could go with "s.". Of course, that has nothing to do with the aesthetic value, only the pragmatic one. I do happen to like "s." being explicit, because even if you seldom get local variables and instance variables messed up.*
+
 Yes - I'm pretty sure explicit self was done deliberately for the benefit of the reader, not the compiler, to always make it obvious where variables and functions are coming from.
-It is very nice to directly see if a call is to a global function or a method. (Yessirree, I do use global functions, and I don't think they are evil. A class is a kind of global function, anyway - Python does not even have special syntax for it.)
+
+*It is very nice to directly see if a call is to a global function or a method. (Yessirree, I do use global functions, and I don't think they are evil. A class is a kind of global function, anyway - Python does not even have special syntax for it.)*
+
 "me." is another short possibility. Even "_." works, and it looks just like the "_" prefix I like to put on instance variables when doing Java, but "_." is probably not the most idiomatic choice, so I only use it for "private" code. -- fb
-More often than not I find "self" very helpful, whether you say I'm a naive reader or not. Not only when reading: when I'm writing, too, I can be sure if I'm talking about object members or local variables. Some java programmers use a coding convention that will differentiate the two anyway, such as aNumber, theNumber, myNumber, etc.
+
+*More often than not I find "self" very helpful, whether you say I'm a naive reader or not. Not only when reading: when I'm writing, too, I can be sure if I'm talking about object members or local variables. Some java programmers use a coding convention that will differentiate the two anyway, such as aNumber, theNumber, myNumber, etc.*
+
 I mostly agree, but I don't like the assymetry between defining a method "def f(self, arg1): ..." and calling it "self.f(arg1)" Normal functions keep the call the same as the definition. -- jJ
-It's a good idea to use "self" rather than "s" or "_" or "this" or "me" - it makes it easier for others to read your code if you comply with the convention, and although Python doesn't care what name you use, using something other than 'self' will confuse tools like [PyChecker](http://wiki.c2.com/?PyChecker), which expect that convention.
+
+*It's a good idea to use "self" rather than "s" or "_" or "this" or "me" - it makes it easier for others to read your code if you comply with the convention, and although Python doesn't care what name you use, using something other than 'self' will confuse tools like [PyChecker](http://wiki.c2.com/?PyChecker), which expect that convention.*
+
 There is also one good reason for explicit self - it gives you the option, in situations where you know what you are doing, to call a class method on an object which isn't an instance of that class:
-  class A(object): pass
-    def f(self):
-      pass
-    def g(self, other):
-      A.f(other)
+```python
+   class A(object): pass
+      def f(self):
+         pass
+      def g(self, other):
+         A.f(other)
+```
 Here we are calling method 'f', passing in 'other' as the value to use for 'self'. 'other' might not be an instance of A, in which case it would not be possible to simply call 'other.f()'. This will make static typing devotees uncomfortable, but this sort of trickery - used in moderation - is what makes dynamic languages so darn handy, and it wouldn't be possible without explicit self.
-Does any other language let you bind "self" to a method reference?
+
+*Does any other language let you bind "self" to a method reference?*
+
 Yes, most functional languages ([FunctionalProgramming](http://wiki.c2.com/?FunctionalProgramming)). If you can decide how to represent objects.
- ref = self.method
- ref() # calls self.method()
+```python
+   ref = self.method
+   ref() # calls self.method()
+```
 This is cool because in UI callbacks you can piggy back your 'self' in and use it in the called-back method.
 [SuneidoLanguage](http://wiki.c2.com/?SuneidoLanguage) lets you do this in two ways:
- ref = .Method('method') // 'self' is optional
+```python
+   ref = .Method('method') // 'self' is optional
+```
 or with a block:
- ref = { |arg| .method(arg) } // assuming one argument
+```python
+   ref = { |arg| .method(arg) } // assuming one argument
+```
 -- [AndrewMcKinlay](http://wiki.c2.com/?AndrewMcKinlay)
 So does [RubyLanguage](http://wiki.c2.com/?RubyLanguage):
- ref = method('method') # 'self' is optional
- ref.call(arg)	# calls self.method(arg)
+```python
+   ref = method('method') # 'self' is optional
+   ref.call(arg)	# calls self.method(arg)
+```
 Ruby also supports a block form roughly identical to the [SuneidoLanguage](http://wiki.c2.com/?SuneidoLanguage) example above. -- [AvdiGrimm](http://wiki.c2.com/?AvdiGrimm)
+
 The requirement of explicit 'self' references also destroys the concept of objects as static closure, and draws an artificial and unnecessary distinction between functions and methods, giving them different arity based merely on their scope. This distinction will always exist in some manner, however, since while python does capture bindings from enclosing scopes, it remains unable to modify any of those bindings (i.e. closures are effectively read-only.) This behavior is distinct from perl and ruby, which have fully enabled closures, though real-world usage of both these languages tend to exclusively use the built-in object system for objects, and not function-based static closures.
-I believe the Python 3 keyword 'nonlocal' allows one to rebind names from enclosing scopes. Is that what you're after?
-I wish lambdas supported statements as well as expressions
+
+*I believe the Python 3 keyword 'nonlocal' allows one to rebind names from enclosing scopes. Is that what you're after?*
+
+### I wish lambdas supported statements as well as expressions
+
 Python is so close to being able to implement Smalltalk/Ruby style collections. It's got [NestedScopes](http://wiki.c2.com/?NestedScopes) now, but they're crippled by being unable to rebind variables in enclosing scopes. It's got lambdas, but they're limited to a single expression (and nobody wants to keep typing the keyword "lambda" all the time anyway :).
-I believe the Python 3 keyword 'nonlocal' allows one to rebind names from enclosing scopes. Is that what you're after?
+
+*I believe the Python 3 keyword 'nonlocal' allows one to rebind names from enclosing scopes. Is that what you're after?*
+
 You can rebind; you just can't don't it without warning.
- x[5]=y.attr1=new_val 
+```python
+   x[5]=y.attr1=new_val 
+```
 works. -- jJ
 If Python's [NestedScopes](http://wiki.c2.com/?NestedScopes) are "crippled" because of one specific rebinding restriction, then what are functional languages such as ML, Haskell or Erlang, where you never can rebind anything whatsoever...? In Python, when you want to wrap up some mutable state and some behavior, you typically write and instantiate a class - a pretty typical approach to OO, after all. Some important sets of cases are best handled by simpler means, such as closures and generators. When you want to pass some behavior (possibly wrapping state) as an argument, you pass a callable - a function, closure, bound-method, callable-instance, whatever. Pretty simple, really.
 And what's so crucial about keeping your functions _anonymous_ , anyway? That's all that lambda buys you (and it _is_ next to nothing, and Python would be better without it - pity that backwards compatibility means it will stay). Use def, give your functions a durned _name_, and off you go.
