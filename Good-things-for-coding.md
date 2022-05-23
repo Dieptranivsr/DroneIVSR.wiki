@@ -45,6 +45,7 @@
 >    1. [Generic Programming Is Better](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming-Is-Better)
 >    1. [How To Professionalize Programming](https://github.com/Dieptranivsr/DroneIVSR/wiki/How-To-Professionalize-Programming)
 >    1. [Ideal Programming Language](https://github.com/Dieptranivsr/DroneIVSR/wiki/Ideal-Programming-Language)
+>    1. [Programming Is Hard](https://github.com/Dieptranivsr/DroneIVSR/wiki/Programming-Is-Hard)
 > 1. [Python Language](#python)
 >    1. [Python Problems](https://github.com/Dieptranivsr/DroneIVSR/wiki/Python-Problems)
 >    1. [Optimize Later](https://github.com/Dieptranivsr/DroneIVSR/wiki/Optimize-Later)
