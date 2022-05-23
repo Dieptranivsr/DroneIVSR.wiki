@@ -56,7 +56,7 @@ Class-like variables can be used in C by declaring them static within a .C file.
       FuncPtr h;
       h = f();	/* prints 0, then 1 */
       (*h)();	/* indirect call to g(), prints 1 */
-}
+   }
 ```
 
 This indicates the difficulty. When f() is called via the FuncPtr h in main(), g() still has valid access to the stack variable i in f(), which means that the C compiler is not allowed to throw away the stack frame(s) created by f() when f() returns. Also, if f() is recursive, the i that g() references must be the one in the most recent stack frame created by f().
