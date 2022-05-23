@@ -5,10 +5,10 @@ However, the interesting thing about this paper is that it claims to skewer one 
 In fact, the arguments in the paper are really targeted at [NestedScopes](http://wiki.c2.com/?NestedScopes); they apply equally (or more forcefully) to [DynamicScoping](http://wiki.c2.com/?DynamicScoping) combined with [NestedScopes](http://wiki.c2.com/?NestedScopes).
 
 In any case, the paper gives four main arguments:
-> 1.Side effects. Just like with globals; functions modifying variables other than their own locals can cause surprises of all sorts; if pass-by-reference is used then aliasing can occur when it isn't expected.
-> 1.Indiscriminate access. The programmer cannot prevent sub-procedures from modifying the values of a local variable's procedures.
-> 1.Vulnerability. New declarations may be interposed between when a variable is declared in an outer scope and when it is used in an inner scope.
-> 1.No overlapping definitions. It is difficult to control shared access to variables.
+> 1. Side effects. Just like with globals; functions modifying variables other than their own locals can cause surprises of all sorts; if pass-by-reference is used then aliasing can occur when it isn't expected.
+> 1. Indiscriminate access. The programmer cannot prevent sub-procedures from modifying the values of a local variable's procedures.
+> 1. Vulnerability. New declarations may be interposed between when a variable is declared in an outer scope and when it is used in an inner scope.
+> 1. No overlapping definitions. It is difficult to control shared access to variables.
 
 This paper is outdated; nested lexical scoping is considered a very desirable feature these days. Here are counterarguments to each of the points above:
 
