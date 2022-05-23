@@ -2,25 +2,47 @@
 [FactoryMethodPattern](https://wiki.c2.com/?FactoryMethodPattern)
 
 I'm finding myself getting a bit muddled by these two patterns while reading [DesignPatternsBook](https://wiki.c2.com/?DesignPatternsBook).
+
 Both classes have abstract classes (Abstract Factory, Abstract Product in Abstract Factory & Abstract Creator and Abstract Product in Factory Method). Both have subclasses that customize the classes for specific use - (Concrete Factory, Concrete Product, Concrete Creator, Concrete Product).
+
 So what's the difference between Factory and Creator? Both
-have specific subclasses for specific applications/versions of products
-have specific product classes created by the subclasses
+> * have specific subclasses for specific applications/versions of products
+> * have specific product classes created by the subclasses
+
 In the Create Maze Examples -
+
 The Factory knows WHAT to create and gets its instructions on WHEN from another object (Instruction through ObjectComposition)
+
 The Creator knows WHAT to create and has a shared method that tells it WHEN to create another object. (Instruction through Inheritance)
+
 But the book also says Abstract Factory is often implemented with factory methods. So perhaps WHEN is not important.. and I'm missing something obvious here.
+
 So:
+
 Is [FactoryMethodPattern](https://wiki.c2.com/?FactoryMethodPattern) simply: Each subclass knows what other classes to use/objects to create.
+
 [AbstractFactoryPattern](https://wiki.c2.com/?AbstractFactoryPattern) is: Swapping [FactoryMethod](https://wiki.c2.com/?FactoryMethod) Classes with Object Composition
+
 With [FactoryMethodPattern](https://wiki.c2.com/?FactoryMethodPattern), the method is in the object that uses it. With [AbstractFactoryPattern](https://wiki.c2.com/?AbstractFactoryPattern), it's moved to a separate factory object. It's the difference between "Foo foo = this.createFoo();" and "Foo foo = factory.createFoo();" -- [JasonArhart](https://wiki.c2.com/?JasonArhart)
+
+---
+
 In my understanding, the difference between [FactoryMethod](https://wiki.c2.com/?FactoryMethod) and [AbstractFactory](https://wiki.c2.com/?AbstractFactory) is similar to the one between [TemplateMethod](https://wiki.c2.com/?TemplateMethod) and the [StrategyPattern](https://wiki.c2.com/?StrategyPattern) - the former uses inheritance to get the concrete implementation, the latter composition. -- Anonomyous Genius
+
+---
+
 [FactoryMethod](https://wiki.c2.com/?FactoryMethod) is a basic pattern. It is always used when you work with the [AbstractFactory](https://wiki.c2.com/?AbstractFactory) pattern. The [AbstractFactory](https://wiki.c2.com/?AbstractFactory) adds two ideas to the idea of the [FactoryMethod](https://wiki.c2.com/?FactoryMethod):
-Assign the responsibility for creating objects that belong together to one class.
-Define a basic abstract type, so you can decide on the fly, which special set of objects you like to produce. For instance in Java you might define an abstract factory for the window components you use. You may later work with AWT or Swing. For these two, you define concrete factories with their [FactoryMethod](https://wiki.c2.com/?FactoryMethod)'s.
+> * Assign the responsibility for creating objects that belong together to one class.
+> * Define a basic abstract type, so you can decide on the fly, which special set of objects you like to produce. For instance in Java you might define an abstract factory for the window components you use. You may later work with AWT or Swing. For these two, you define concrete factories with their [FactoryMethod](https://wiki.c2.com/?FactoryMethod)'s.
+
 -- [HanspeterHeeb](https://wiki.c2.com/?HanspeterHeeb)
+
+---
+
 I've read [GangOfFour](https://wiki.c2.com/?GangOfFour)'s [DesignPatternsBook](https://wiki.c2.com/?DesignPatternsBook) among others, but their explanations are often kinda vague. The [HeadFirstDesignPatterns](https://wiki.c2.com/?HeadFirstDesignPatterns) Book has an excellent section devoted to this very topic. I suggest you refer to it. Here's how I understand the difference between [AbstractFactory](https://wiki.c2.com/?AbstractFactory)s and [FactoryMethod](https://wiki.c2.com/?FactoryMethod)s (using the [JavaLanguage](https://wiki.c2.com/?JavaLanguage)):
+
 For the examples: I'm writing a program that could use several different implementations of a [ResourceDescriptionFramework](https://wiki.c2.com/?ResourceDescriptionFramework) Database. I don't want to tie the program to any particular implementation. Two different implementations are JenaDatabase and SesameDatabase classes. Each implementation is an adapter (see [AdapterPattern](https://wiki.c2.com/?AdapterPattern) and [StrategyPattern](https://wiki.c2.com/?StrategyPattern)) around the third-party databases (Jena and Sesame respectively). Each class also implements the RdfDatabase interface. Here's a diagram:
+```txt
 	RdfDatabase
 		^
 		|
@@ -29,44 +51,56 @@ For the examples: I'm writing a program that could use several different impleme
 		|
 		|
 		+-- SesameDatabase --uses-------------> Sesame
+```
 Here's some code explaining their relationship:
-	public interface RdfDatabase {}
-	public class Jena''Database implements RdfDatabase {}
-	public class SesameDatabase implements RdfDatabase {}
+```java
+   public interface RdfDatabase {}
+   public class Jena''Database implements RdfDatabase {}
+   public class SesameDatabase implements RdfDatabase {}
+```
 Here's the problem: I've also got a client of RdfDatabase that needs a concrete implementation to work with (i.e., to search for something in the database). I shouldn't do this, since every time I switch implementations of RdfDatabase I need to edit the source of a big file and recompile it:
-	public class BadClient {
-	  public Map queryDatabase(String queryString) {
-		private RdfDatabase db = new JenaDatabase();
+```java
+   public class BadClient {
+      public Map queryDatabase(String queryString) {
+         private RdfDatabase db = new JenaDatabase();
 
-		checkQueryIsValid(queryString);
+         checkQueryIsValid(queryString);
 
-		return db.find(queryString);
-	  }
-	}
+         return db.find(queryString);
+      }
+   }
+```
 Here's how a [FactoryMethodPattern](https://wiki.c2.com/?FactoryMethodPattern) solves the problem: Basically, a Factory Method is like a Template (see [TemplatePattern](https://wiki.c2.com/?TemplatePattern)) with the implementation of the method that creates the object left to subclasses. Say
-	public abstract class TemplateClient {
-	  public Map queryDatabase(String queryString) {
-		RdfDatabase db = databaseFactory();
+```java
+   public abstract class TemplateClient {
+      public Map queryDatabase(String queryString) {
+         RdfDatabase db = databaseFactory();
 
-		checkQueryIsValid(queryString);
+         checkQueryIsValid(queryString);
 
-		return db.find(queryString);
-	  }
-	  public abstract RdfDatabase databaseFactory();
-	}
+         return db.find(queryString);
+      }
+      public abstract RdfDatabase databaseFactory();
+   }
+```
 Note: Normally I'd call the factory method "createDatabase" or something like that. I simply labelled it databaseFactory to indicate that the factory method is that particular method.
+
 Now, in order to use the TemplateClient, I need to subclass it and provide the implementation of the appropriate database. If I needed Jena, I could use:
-	public class JenaClient extends TemplateClient {
-	  public RdfDatabase databaseFactory() {
-		return new JenaDatabase();
-	  }
-	}
+```java
+   public class JenaClient extends TemplateClient {
+      public RdfDatabase databaseFactory() {
+         return new JenaDatabase();
+      }
+   }
+```
 This localizes where the decision is made on which database to use. I don't risk making a mistake or introducing bugs into code unrelated to creating databases since it is in a different class (i.e., TemplateClient). Here's a diagram of how everything fits using the original names:
-	AbstractCreator --uses--------------> AbstractProduct
-		^					^
-		|					|
-		|					|
-	ConcreteCreator --creates-----------> ConcreteProduct
+```txt
+   AbstractCreator --uses--------------> AbstractProduct
+           ^					^
+           |					|
+           |					|
+   ConcreteCreator --creates-----------> ConcreteProduct
+```
 That's how the [FactoryMethod](https://wiki.c2.com/?FactoryMethod) pattern works.
 Here's a different, unrelated problem: In the previous case, there was only a single class being used by the AbstractCreator. But what if there were twenty classes being created? Say those twenty classes were highly coupled and depended on each other. A programmer who extends AbstractCreator would have to write twenty factory methods to keep up, and that [CodeSmell](https://wiki.c2.com/?CodeSmell)s.
 Even with only a few (highly-coupled) classes, an inexperienced programmer could write methods that use two incompatible implementations. Here's an example of this problem: Instead of a single RdfDatabase, you also needed an RdfWriter that used a particular engine:
