@@ -1,4 +1,4 @@
-> 1. [Global Variables]
+> 1. [Global Variables](#global-variables)
 >    1. [Global Variables Are Bad](https://github.com/Dieptranivsr/DroneIVSR/wiki/Global-Variables-Are-Bad)
 >    1. [Global Variables Considered Harmful](https://github.com/Dieptranivsr/DroneIVSR/wiki/Global-Variables-Considered-Harmful)
 > 1. [Compile Time](https://github.com/Dieptranivsr/DroneIVSR/wiki/Compile-Time)
