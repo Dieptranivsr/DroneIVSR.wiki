@@ -2,7 +2,7 @@ This is something I have a hard time putting in words. I've been bitten by globa
 
 As with all `HeuristicRules`, this is not a rule that applies 100% of the time. Code is generally clearer and easier to maintain when it does not use globals, but there are exceptions. It is similar in spirit to `GotoConsideredHarmful`, although use of global variables is less likely to get you branded as an inveterate hacker.
 
-## Why Global Variables Should Be Avoided When Unnecessary
+### Why Global Variables Should Be Avoided When Unnecessary
 
 * **Non-locality** -- Source code is easiest to understand when the scope of its individual elements are limited. Global variables can be read or modified by any part of the program, making it difficult to remember or reason about every possible use.
 
@@ -18,7 +18,7 @@ As with all `HeuristicRules`, this is not a rule that applies 100% of the time. 
 
 * **Testing and Confinement** - source that utilizes globals is somewhat more difficult to test because one cannot readily set up a 'clean' environment between runs. More generally, source that utilizes global services of any sort (e.g. reading and writing files or databases) that aren't explicitly provided to that source is difficult to test for the same reason. For communicating systems, the ability to test system invariants may require running more than one 'copy' of a system simultaneously, which is greatly hindered by any use of shared services - including global memory - that are not provided for sharing as part of the test.
 
-## Why the Convenience of Global Variables Sometimes Outweighs the Potential Problems
+### Why the Convenience of Global Variables Sometimes Outweighs the Potential Problems
 
 * In a very small or one-off programs, especially of the 'plugin' sort where you're essentially writing a single object or short script for a larger system, using globals can be the simplest thing that works.
 
@@ -31,14 +31,14 @@ Some programming languages provide no support or minimal support for non-global 
 
 Even in the above cases, it's wise to consider using one of the Alternatives to Global Variables to control access to this facility. While this does help future-proof the code -- e.g. when your 'small' program grows into a very large one - it can also simplify more immediate problems such as testing the code or making it work correctly in a concurrent environment.
 
-## Really Bad Reasons to Use Global Variables
+### Really Bad Reasons to Use Global Variables
 * "What's a 'local variable'?"
 * "What's a 'data member'?"
 * "I'm a slow typist. Globals save me keystrokes."
 * "I don't want to pass it around all the time."
 * "I'm not sure in what class this data belongs, so I'll make it global."
 
-## Alternatives to Global Variables
+### Alternatives to Global Variables
 * **ContextObject** -- allows you to package up and abstract global dependencies then move them around in a program, effectively operating
 like global variables but far easier to override and manipulate locally. Unfortunately, most languages provide no support for ContextObjects, which requires one "pass it around all the time". Threading of a ContextObject through the code is aided significantly by
 DynamicScoping/SpecialVariables, or by syntactic sugar of the sort used for Haskell monads, or (to far a lesser degree) by use of
@@ -241,7 +241,7 @@ code may become this.
 
 Of course, listFactory is global, so **you ought to start the de-globalizing process all over the same again**, because you hace created new globals somewhere to deal with the new extensions. I have found that at any random point of the program, I always need/have some global variable or other. I just try reducing them to the minim. For this example, probably listFactory can be left as global. I would only convert it to local if I foresaw some need for n different List_Factory methods in the future. -- Enric Naval October 2005 
 
-## Basic OO Concept - Cohesive Methods
+### Basic OO Concept - Cohesive Methods
 
 One of the major arguments against global variables is that they defy the basic OO concept of cohesive methods. With a global variable all of the accesses and operations on the variable are scattered around the code. By pulling all of the methods into a single class or module, they can be evaluated and maintained as a unit.
 
@@ -253,12 +253,12 @@ You're [RefactoringLegacyCode](http://wiki.c2.com/?RefactoringLegacyCode), you s
 
 The following steps work for me.
 
-1. Create a basic read method, either as a class or a global function. Replace all reads with the access method, but leave the variable defined as a global.
-1. Review each of the writes to the method and extract action functions one at a time. Unless two operations are coded identically in the original code, extract each write access separately.
-1. Change the variable scope from global to local.
-1. Analyze similar action functions to determine if any can be merged, i.e., there are no functional differences in the results of the function, just differences in the implementation details.
-1. Review the calls to the read method and see if a more complex functionality should be applied. Follow the approach for writes and unless implementations are identical, create separate access functions.
-1. Analyze the access functions for duplication.
+> 1. Create a basic read method, either as a class or a global function. Replace all reads with the access method, but leave the variable defined as a global.
+> 1. Review each of the writes to the method and extract action functions one at a time. Unless two operations are coded identically in the original code, extract each write access separately.
+> 1. Change the variable scope from global to local.
+> 1. Analyze similar action functions to determine if any can be merged, i.e., there are no functional differences in the results of the function, just differences in the implementation details.
+> 1. Review the calls to the read method and see if a more complex functionality should be applied. Follow the approach for writes and unless implementations are identical, create separate access functions.
+> 1. Analyze the access functions for duplication.
 
 *Ah, it's step #2 which I was missing.*
 
@@ -272,7 +272,7 @@ See the article "Global Variables Considered Harmful" by W.A. Wulf, M. Shaw. [Gl
 
 Or not: [GlobalVariablesConsideredHarmful](http://wiki.c2.com/?GlobalVariablesConsideredHarmful) discusses a paper that objects to global variables on the grounds that "[LexicalScoping](http://wiki.c2.com/?LexicalScoping) is bad" -- which is a highly dubious argument, best separated from the arguments made on this page. In the [ObjectCapabilityModel](http://wiki.c2.com/?ObjectCapabilityModel), [LexicalScoping](http://wiki.c2.com/?LexicalScoping) is considered good, but global variables are to be avoided at all costs.
 
-Forced Categorization?
+### Forced Categorization?
 
 A good example of a global variable is LoginId (or NetworkId) whereby the app is making a lot of security or role-based calls and must pass this all over the place nearly everywhere. Also constants and enums make for a lot of good global variables. Things like colors and their hex values, provided they are used almost everywhere.
 
