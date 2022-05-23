@@ -35,6 +35,8 @@
 >       1. [Singleton Global Problems](https://github.com/Dieptranivsr/DroneIVSR/wiki/Singleton-Global-Problems)
 >    1. [Factory Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Factory-Pattern)
 >       1. [Abstract Factory Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Abstract-Factory-Pattern)
+>       1. [Factory Method](#e)
+>       1. [Abstract Factory Vs Factory Method](https://github.com/Dieptranivsr/DroneIVSR/wiki/Abstract-Factory-Vs-Factory-Method)
 > 1. [Compile Time](https://github.com/Dieptranivsr/DroneIVSR/wiki/Compile-Time)
 > 1. [Generic Programming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming)
 >    1. [Generic Programming Is Better](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming-Is-Better)
