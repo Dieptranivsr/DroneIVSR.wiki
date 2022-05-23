@@ -40,24 +40,24 @@ Define an inner 'constructor' abstract class in the main polymorphic interface, 
       public String getName() ;
       public void apply( int x, int y ) ;
       public static abstract class Constructor
- 	{
- 		public static final String NAME = "Constructor" ;
- 		public Tool create( Drawing d ) ;
- 	}
- }
+      {
+         public static final String NAME = "Constructor" ;
+         public Tool create( Drawing d ) ;
+      }
+   }
 
- public class SpraycanTool implements Tool
- {
- 	private Drawing d ;
- 	public SpraycanTool( Drawing d )
- 	{
- 		this.d = d ;
- 	}
- 	public String getName()
- 	{
- 		return "Spraycan" ;
- 	}
- 	public void apply( int x, int y )
+   public class SpraycanTool implements Tool
+   {
+      private Drawing d ;
+      public SpraycanTool( Drawing d )
+      {
+         this.d = d ;
+      }
+      public String getName()
+      {
+         return "Spraycan" ;
+      }
+      public void apply( int x, int y )
       {
          // do spraying here
       }
