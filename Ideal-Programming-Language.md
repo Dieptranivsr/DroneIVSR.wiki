@@ -69,102 +69,156 @@ It sounds to me like you've thought this through, and that you know what you lik
 > * Certain language features help prevent bugs. Every language feature adds complexity, and complexity causes bugs. How much complexity am I willing to introduce in the name of bug prevention?
 
 I'm asking these questions because I think that the two things I value most in a language are simplicity and, um, humanness (for lack of a better word). Some language features just add so much complexity that they hurt more than they help ([StaticTyping](http://wiki.c2.com/?StaticTyping) is the big one, though I know that half the world disagrees with me). And some language features have really cool mathematical properties, but don't fit my brain very well (I think [MultiMethods](http://wiki.c2.com/?MultiMethods) might be like this), or else compromise some of the psychological properties that I want the language to have (I'm pretty sure [LispMacro](http://wiki.c2.com/?LispMacro)s are like this).
-I've written a little bit about the humanness thing on the [RealObject](http://wiki.c2.com/?RealObject) page, though I don't think I did a very good job of explaining myself.
--- [AdamSpitz](http://wiki.c2.com/?AdamSpitz)
+
+*I've written a little bit about the humanness thing on the [RealObject](http://wiki.c2.com/?RealObject) page, though I don't think I did a very good job of explaining myself.* -- [AdamSpitz](http://wiki.c2.com/?AdamSpitz)
+
 P.S. If you're worried about performance, take a look at some of the papers on the [SelfLanguage](http://wiki.c2.com/?SelfLanguage) website. These guys invented a whole bunch of really cool VM techniques.
-I suspect that most people who dislike strict typing put an emphasis on the ease of writing code. Although that's important, I prefer to balance it against maintainability. Strict typing can find problems early, which is important for large systems that undergo change. The additional complexity (provided you don't get too baroque with type definitions) is worthwhile, IMO. I'll happily turn to a language like Perl for a quick program - but I shudder at the idea of writing an entire accounting application in it. Perhaps a truly general-purpose language should offer both strict and weak forms of typing?
-Making programming languages "human" goes only so far. Programming is not a natural human activity, like gardening or jogging. Every technical area of expertise develops its own language that must be mastered by practitioners, for good reasons: The need for unambiguous precision and the ability to express concepts that have no clear analogue to everyday experience. This necessarily introduces some complexity. It's all a balancing act.
+
+*I suspect that most people who dislike strict typing put an emphasis on the ease of writing code. Although that's important, I prefer to balance it against maintainability. Strict typing can find problems early, which is important for large systems that undergo change. The additional complexity (provided you don't get too baroque with type definitions) is worthwhile, IMO. I'll happily turn to a language like Perl for a quick program - but I shudder at the idea of writing an entire accounting application in it. Perhaps a truly general-purpose language should offer both strict and weak forms of typing?*
+
+*Making programming languages "human" goes only so far. Programming is not a natural human activity, like gardening or jogging. Every technical area of expertise develops its own language that must be mastered by practitioners, for good reasons: The need for unambiguous precision and the ability to express concepts that have no clear analogue to everyday experience. This necessarily introduces some complexity. It's all a balancing act.*
+
 I'm not ignoring ease-of-maintenance in favour of ease-of-writing; I think [DynamicTyping](http://wiki.c2.com/?DynamicTyping) is a win for both. We can debate the actual merits of [StaticTyping](http://wiki.c2.com/?StaticTyping) elsewhere (there are plenty of pages for that on this wiki), but I promise that this isn't just a case where we dynamic-typers are ignoring the big picture; we've seen the big picture, from both sides, and we like it better from the dynamic side.
+
 (Of course, I wouldn't write a large system in Perl, either. ;)
+
 Given that we're both interested in large systems and both concerned with maintenance, why do you think our [IdealProgrammingLanguage](http://wiki.c2.com/?IdealProgrammingLanguage)s are so different? (That's an honest question. I really don't know the answer.)
-About the human thing: I don't know what to tell you. All I can really say is that I believe it's more important than you seem to believe it is. At the very least, I think that this psychological stuff is worth understanding, even if you decide to compromise it in the pursuit of some other desirable quality.
--- [AdamSpitz](http://wiki.c2.com/?AdamSpitz)
+About the human thing: I don't know what to tell you. All I can really say is that I believe it's more important than you seem to believe it is. At the very least, I think that this psychological stuff is worth understanding, even if you decide to compromise it in the pursuit of some other desirable quality. -- [AdamSpitz](http://wiki.c2.com/?AdamSpitz) 
+
 Regarding our ideal languages being different: Most likely due more to our experiences rather than our reasoning abilities. :-) In my twenty years of programming, I've mostly used procedural, imperative, strongly-typed languages with compile-time type checking. Defining and using types is an abstraction process that I'm thoroughly comfortable with, and I find that when the compiler gives me a type error, I more often than not have in fact not written what I intended to. I see debugging such errors at run-time as being more time-consuming than diagnosing a compile-time error. (Although I'll admit that compile times are typically longer for compile-time checked languages, so I do pay a price for this.) Since I've worked mostly on 'shrink-wrapped' products, and diagnosing errors that occur in the field is difficult to impossible, I'm constantly paranoid about finding errors as early as possible. Although I value and use unit testing, I don't believe that it can give me adequate coverage to find all type errors without inordinate effort.
+
 To some extent, the difference between strong and weak typing may be a chimera. At some level, all languages have to check types. It's more a matter of when the type checks occur, what conversions may be done implicitly for you, and how much information the compiler wants the human to provide. I've just started looking at ML a little, and it looks interesting - strictly typed, allowing the definition of new types, but the compiler infers the types of variables for you. (I'm downloading OCaml as I write this.) This sounds like a good allocation of tasks between human and computer!
+
 Regarding 'the human thing': I agree to the extent that computers should do the tedious bookkeeping, and humans should be allowed to deal in abstractions that are relevant to the problem domain. I don't think that necessarily means coming up with abstractions that are metaphors for the 'real world'; sometimes those are useful, sometimes they're not appropriate. Modern physics advances in part because people come up with new mathematical tools (or rediscover old ones) that allow physicists to work with powerful abstractions that often have little do with the real world. Without that topic-specific expressiveness, they'd be severely hobbled. Providing powerful abstractions is the most useful thing that a language designer can do. The object metaphor has been taken to an extreme that is becoming harmful; it's time to refine and separate some of the useful abstractions that tend to get bundled tightly inside it. -- [DanMuller](http://wiki.c2.com/?DanMuller)
+
 "At some level, all languages have to check types. It's more a matter of when the type checks occur..."
+
 Yes! I definitely do value strong typing (as opposed to [StaticTyping](http://wiki.c2.com/?StaticTyping)) - I think it's important that if I try to call a method that doesn't exist, the system gives me an error, rather than silently producing garbage.
-Or if I try to divide a string by an integer, or ...
-We agree on strong typing then. I could definitely see making static typing optional. Perhaps our preferences not so far removed from one another.
+
+> Or if I try to divide a string by an integer, or ...
+> We agree on strong typing then. I could definitely see making static typing optional. Perhaps our preferences not so far removed from one another.
+
 But I'm not willing to pay the price of reduced flexibility and greater complexity just so that I can catch those errors at [CompileTime](http://wiki.c2.com/?CompileTime) rather than TestTime. [CompileTime](http://wiki.c2.com/?CompileTime) is only a few seconds or minutes before TestTime, anyway.
+
 I think that flexibility is a matter of what kinds of implicit type conversions a language allows, and the complexity allowed in user-defined types. (E.g. multiple inheritance introduces a form of flexibility. Actually, someday I need to delve into the similarities between convertibility and inheritance relationships.) Some conversions are always safe - for instance, a number can always be converted to some string representation. But the inverse of this example is data-dependent. Perhaps here is where we might differ - I have no problem with implicit safe conversions, but I prefer a language to require my explicit say-so in order to apply an unsafe conversion. I want to explicitly identify possible failure points in a program.
+
 Runtime is a really great time to check for type correctness, because we have perfect information. The system doesn't have to do any reasoning at all to determine what types an object could be; it just looks at the object and sees what type it is.
+
 See comments above re safe vs. unsafe conversions. The system may have to do some reasoning, with a run-time cost. Another reason to explicitly identify such places in your program, in my mind. Also, there are times when it's possible for a compiler to determine from the code when a type error is definitely being made. Surely you wouldn't object to the compiler alerting you to such cases when it can determine them?
-The main scary thing is that my testing might not actually cover all of my code. But that thought is just as scary whether I have static type-checking or not, because most of the mistakes I make are things that a type-checker can't possibly catch. If someone shows me a piece of code and says, "This code isn't covered by any of your tests, but all the types are right," I don't feel particularly confident about it at all.
--- [AdamSpitz](http://wiki.c2.com/?AdamSpitz)
+
+The main scary thing is that my testing might not actually cover all of my code. But that thought is just as scary whether I have static type-checking or not, because most of the mistakes I make are things that a type-checker can't possibly catch. If someone shows me a piece of code and says, "This code isn't covered by any of your tests, but all the types are right," I don't feel particularly confident about it at all. -- [AdamSpitz](http://wiki.c2.com/?AdamSpitz)
+
 But you would feel slightly more confident than if it didn't check at all! When you're writing software to send outside your company, every bug that makes it to the field is terribly costly. It involves Support time, Development time to reproduce the problem in their own environment instead of the user's (often very, very hard, and involving getting a copy of parts of their environment), and a some intangible measure of goodwill lost on the customer's part. Quite aside from the fact that I would much rather be writing new software than fixing bugs that come in from the field.
+
 I understand that bugs from the field are expensive, and I used to be a [StaticTyping](http://wiki.c2.com/?StaticTyping) advocate for exactly that reason. Then I started programming in Smalltalk, and my bug rates went way down, not up. And the reason they went down is: [StaticTyping](http://wiki.c2.com/?StaticTyping) causes more errors than it catches.
+
 I didn't realize this before I tried Smalltalk, because the errors that [StaticTyping](http://wiki.c2.com/?StaticTyping) causes are a particularly insidious kind: they're just ordinary errors, and you make them because you're human and your brain can't do everything perfectly all the time. And so when you discover one of these errors, you don't think, "This static type system made my life more complex, which caused me to create this bug." You just smack your forehead and laugh at how stupid you are.
-Our industry is churning out some really lousy programs, and I don't think it's because we don't have enough static safety guarantees. I think it's because we're trying to build some really complex things, and our brains aren't up to it. And so when I hear people say, "This big complex system lets me end up with fewer bugs," I get suspicious. I'm pretty sure that static typing causes a lot more bugs than it catches - but we don't notice, because we don't realize that we wouldn't have created the bugs if the system were a lot simpler.
--- [AdamSpitz](http://wiki.c2.com/?AdamSpitz)
+
+Our industry is churning out some really lousy programs, and I don't think it's because we don't have enough static safety guarantees. I think it's because we're trying to build some really complex things, and our brains aren't up to it. And so when I hear people say, "This big complex system lets me end up with fewer bugs," I get suspicious. I'm pretty sure that static typing causes a lot more bugs than it catches - but we don't notice, because we don't realize that we wouldn't have created the bugs if the system were a lot simpler. -- [AdamSpitz](http://wiki.c2.com/?AdamSpitz)
+
 Perhaps Perl's 'strict' option is on the right track. Let me have implicit unsafe conversions while I'm messing around. Before I commit my code, make me identify the places where I'm relying on these.
+
 Are you saying that static typing distracts a programmer, causing him/her to make more mistakes? If so, I agree it's possible, but I'm skeptical that it's a big factor. I've programmed some medium-sized stuff in Perl (which has a neither a truly static nor dynamic type system) and didn't notice a lower bug rate. Would be interesting to see if anyone's studied this objectively. Or are you saying that there are bugs specific to static typing that you can't make in a dynamically typed language? If so, could you describe them? -- [DanMuller](http://wiki.c2.com/?DanMuller)
+
 No. It's not just that it's distracting; it's that it makes everything more complicated.
+
 A static type system is a very non-orthogonal language feature. If you add a static type system to a language, you have to go through virtually all of your other language features and make up rules for how they interact with the type system. You have to add auxiliary features to the language (like a namespace system, or your [TableOrientedProgramming](http://wiki.c2.com/?TableOrientedProgramming) stuff) because your core language features aren't expressive enough to represent those things anymore. Some of the features you'll need to invent (like [ContraVsCoVariance](http://wiki.c2.com/?ContraVsCoVariance), or generics, or Java's interfaces) will exist solely for the purpose of making the type system more livable. And some features have so much trouble fitting into the type system that they'll just get left out of the language altogether. (Why isn't a Java class or a C++ class a first-class value, for example?)
+
 This complexity doesn't just manifest itself in the language rules. Code written in the language becomes more complex, too. You have to write extra declarations and extra interfaces to get the compiler to bless your program. You have to write extra code to work around the times when the concepts in your head don't fit into the type system. You have to write extra code to work around the lack of the features that were left out of the language because the type system made them too complex.
+
 And the main reason for all this complexity, the fundamental underlying purpose of it all, is to catch some bugs at compile time.
+
 I don't buy it. I don't think it's a net win. I think it's too much complexity, and I think that type errors just aren't important enough. Type errors aren't a particularly common kind of error, or a particularly hard kind of error to debug; they just happen to be a kind that we know how to invent static checking systems for. But the cost of the complexity of these systems is just too high.
+
 Some of my objections don't apply to languages with clever [TypeInference](http://wiki.c2.com/?TypeInference) systems. I like those a lot better. If I'm going to work in a language with a static type system, I want it to stay out of my way, be flexible enough to let me express my ideas directly, let me change my mind about things without penalty, and not force me to spew type declarations all over my code. The more flexible and simple it is, the happier I am.
 But I'm still not convinced that any static type system is worth the trouble, even a very well-behaved one like that, because, frankly, my Smalltalk programs aren't riddled with type errors. They're just not. All of these type errors that everybody's worried about - they're just not much of a problem. The cure is worse than the disease.
 [StaticTypingRepelsElephants](http://wiki.c2.com/?StaticTypingRepelsElephants). :)
 -- [AdamSpitz](http://wiki.c2.com/?AdamSpitz)
+
 I think you've got it backwards. A static type system typically isn't added to a language. When you set out to build your language you make an early decision: either give it a static type system or give it dynamic typing. I'm not a language designer but my guess is it's easier to add a static type system than to add support for efficient dynamic typing. There are many, many facets to the perceived advantages of a dynamically typed system and I think by far the biggest one is that dynamically typed languages attract good programmers (this said by a C++ programmer.) -- [AndrewQueisser](http://wiki.c2.com/?AndrewQueisser)
+
 I'm sure you're right. I wasn't really talking about retrofitting a static type system onto an already-implemented language; all I mean is that if you look at the list of features for a statically-typed language (even an unimplemented one like the one [DanMuller](http://wiki.c2.com/?DanMuller) described at the top of this page), it's scary to realize how many of the features wouldn't need to be there if you gave up the static type system. -- [AdamSpitz](http://wiki.c2.com/?AdamSpitz)
 The ideal programming language is probably one that fits the way I think and work, but probably would be distasteful to many others. I have been in enough language debates to know that many things are probably subjective preferences.
+
 Many things are subjective, but not all. Details of syntax certainly are, and engender endless, and relatively uninformative, discussion. These issues interest me little, and weren't the point behind my creation of this page. Some semantic issues are also subject to preferences, such as the choice between strict and weak typing - which primarily affects the semantics of changes to variables. (Even weakly-typed languages check types at some point!)
+
 I have kicked around a draft language with virtually *no* typing ([ThereAreNoTypes](http://wiki.c2.com/?ThereAreNoTypes)). If you give an operation that means "compare as number", then the variables are parsed to see if they can be interpreted as a number. Thus, it is more like "validation" than "type checking". The concept of validation and type checking are sort of linked in my observation, especially if you go the ultra-dynamic route.
+
 You might want to take a look at [TheThirdManifesto](http://wiki.c2.com/?TheThirdManifesto)'s type system. They define type inheritance in terms of via "specialization by constraint", which has similarities to the validation you're talking about. The difference between the two approaches seems to be, still, mostly a matter of when you check type (== adherence to validation criteria), not whether you do or not. My issues with weak typing have to do with maintainability of large systems. Although I'm a unit test advocate, I'm not convinced that unit tests are an efficient or effective way to test for type errors in large systems.
+
 I'm more interested in getting at the bigger issues of code and data organization, addressed by things like the packaging mechanisms implied by OOP, and integration of things like relational database models. (Are there any good models of UI design? I'm less experienced with UI programming.)
+
 One solution maybe to make the syntactical representative customizable. The actual internal representation would be something more machine-friendly (CRL - .NET style?) or parse-friendly, or perhaps a data structure of some sort ([DataStructureCentricViewDiscussion](http://wiki.c2.com/?DataStructureCentricViewDiscussion)) that is converted to code using a favored format when one goes to edit it.
-Certainly an interesting topic. Using a non-textual format as your primary means of storing source code has the disadvantage of invalidating a whole universe of text-based tools, however. It's been tried, but never caught on.
+
+*Certainly an interesting topic. Using a non-textual format as your primary means of storing source code has the disadvantage of invalidating a whole universe of text-based tools, however. It's been tried, but never caught on.*
+
 Editing it as text does not necessarily preclude editing it some other way also. (I am assuming 2-way translation.) Further, do you have any links to prior attempts and possible reasons for their failures, BTW?
-Agreed. I'm just pointing out that if your primary storage means is not text, then the use of text-based tools to manipulate source code becomes more complex. (Although I worded this more strongly than warranted above.) Regarding previous attempts, no, I have only vague memories of various projects that tried this in the past. I was also interested in this possibility at one time, so I was attentive to such things when they came to my attention. But it's been a long time.
+
+*Agreed. I'm just pointing out that if your primary storage means is not text, then the use of text-based tools to manipulate source code becomes more complex. (Although I worded this more strongly than warranted above.) Regarding previous attempts, no, I have only vague memories of various projects that tried this in the past. I was also interested in this possibility at one time, so I was attentive to such things when they came to my attention. But it's been a long time.*
+
 There are actually probably quite a few proprietary systems that store source code in binary form today. One that I'm vaguely familiar with is Crystal Reports. There is no convenient way to move this to and from a textual representation, unfortunately, and this fact really complicates refactoring tasks.
+
 I would like to see an [OpenSource](http://wiki.c2.com/?OpenSource) Crystal-like tool.
+
 Why don't you check out DataVision on [SourceForge](http://wiki.c2.com/?SourceForge) at http://datavision.sourceforge.net/?
+
 I did, thank you! Looks very interesting. I'll bring it to the attention of my co-workers that are involved with the report generating portion of our product. -- [DanMuller](http://wiki.c2.com/?DanMuller)
+
 My ideal language would have:
-The speed of C;
-The easiness of TCL/TK;
-The possibility to be run on all OSes, like Java;
-The power of Perl on the internet.
+> * The speed of C;
+> * The easiness of TCL/TK;
+> * The possibility to be run on all OSes, like Java;
+> * The power of Perl on the internet.
+
 TCL/TK is easy because it is arguably broken; it was never meant to scale, but it has. C is fast because you have to do low-level junk, which makes it a PITA. Perl is "powerful on the internet" because:
-It has good text-munging facilities.
-You can write code fast in it (need website up by tomorrow! okay, perl "%incomprehensible($_ ~ /390(#&*()@/": okay, website's up!)
-It was there first.
+> 1. It has good text-munging facilities.
+> 1. You can write code fast in it (need website up by tomorrow! okay, perl "%incomprehensible($_ ~ /390(#&*()@/": okay, website's up!)
+> 1. It was there first.
+
 So what you're basically asking for, when you boil it all down, is a language that's dynamically typed, has familiar Algolish syntax, good texty facilities and can be byte-compiled and run on a VM. That's three of your four goals; interestingly maintainability wasn't among them. Also left out was object orientation or sophisticated support for [FunctionalProgramming](http://wiki.c2.com/?FunctionalProgramming); I assume you did this deliberately.
+
 [SchemeFortyEight](http://wiki.c2.com/?SchemeFortyEight) and many brands of [SmallTalk](http://wiki.c2.com/?SmallTalk) would fulfill your goals, but violate your unstated anti-goals. The ParrotVirtualMachine, which is the backend of the forthcoming Perl6, would fulfill all of them. It's also supposed to target Python and Ruby. So far (Perl6 isn't out) it's been made to work with [SchemeLanguage](http://wiki.c2.com/?SchemeLanguage), IntegerBasic, and a subset of Python. Keep an eye out for it as it develops. -- [AnonymousDonor](http://wiki.c2.com/?AnonymousDonor)
+
 Contrast having lots of specialized [LittleLanguage](http://wiki.c2.com/?LittleLanguage) s though I would like to see general languages become more standardized. Most languages agree a = b (or a := b) is an assignment, a > b comparison, a*b^c+d is an expression (except ones like Lisp, Scheme) and even function definitions are fairly similar but how to express classes, inheritance etc then things diverge. Perhaps mathematical syntax should be a guide as it was for expressions but then what really are classes, closures etc? See [TheoryOfObjects](http://wiki.c2.com/?TheoryOfObjects), [CategoryTheory](http://wiki.c2.com/?CategoryTheory). We should be able to write things like Set x = {"a","b","c"} or Vector v =(1,2,3) in the [IdealProgrammingLanguage](http://wiki.c2.com/?IdealProgrammingLanguage) but right now most languages use "{}" meaning ordered arrays. Mathematicians have given a lot of thought to their symbol systems so I think they should be followed where possible within the constraints of a QWERTY keyboard. Perhaps that too should evolve (and be accepted).
-You're right that there are some basic mathematical notations that we can build on, but only to a point: there is no agreement about the right way to express exponentiation, and even standard mathematical precedence rules break down when you have too many different operators. The designers of APL had so many operators that they decided on a straight right-to-left precedence rule for everything, with brackets for overriding. Now once you get beyond maths, as you said, every language goes its own way - I can never remember whether it's 'while', 'for' or 'do', 'leave' or 'break'. Given that humans have difficulty learning different syntaxes, I'd like to see multiple small languages, but with a fairly standard syntax, and it has to support Unicode - we can no longer force everyone to speak English! Is that unrealistic?! -- [PaulMorrison](http://wiki.c2.com/?PaulMorrison)
+
+*You're right that there are some basic mathematical notations that we can build on, but only to a point: there is no agreement about the right way to express exponentiation, and even standard mathematical precedence rules break down when you have too many different operators. The designers of APL had so many operators that they decided on a straight right-to-left precedence rule for everything, with brackets for overriding. Now once you get beyond maths, as you said, every language goes its own way - I can never remember whether it's 'while', 'for' or 'do', 'leave' or 'break'. Given that humans have difficulty learning different syntaxes, I'd like to see multiple small languages, but with a fairly standard syntax, and it has to support Unicode - we can no longer force everyone to speak English! Is that unrealistic?!* -- [PaulMorrison](http://wiki.c2.com/?PaulMorrison)
+
 I don't wish for much. I just want a good, standard Scheme implementation that works well with Unix and C and has a full featured set of libraries and where it isn't too hard to port apps to Windows and that has an O'Reilly book about how to do useful things in it. There's a couple of contenders ([GuileScheme](http://wiki.c2.com/?GuileScheme), [SchemeFortyEight](http://wiki.c2.com/?SchemeFortyEight)) but they each have problems and none of them is really "standardized" yet. The trouble is that Scheme is so "easy" to implement that lots of people do, and that many of the major Scheme implementations are meant as [LanguageForTeaching](http://wiki.c2.com/?LanguageForTeaching)s ([MzScheme](http://wiki.c2.com/?MzScheme), [MitScheme](http://wiki.c2.com/?MitScheme)) so the authors have no interest in standardization or lots of libraries. (Feel free to [RefactorByMerging](http://wiki.c2.com/?RefactorByMerging) with some other page)
-Here is my idea for a good Programming Language:
-It combines from all programming language, including [CeeLanguage](http://wiki.c2.com/?CeeLanguage),[BasicLanguage](http://wiki.c2.com/?BasicLanguage),[InterCal](http://wiki.c2.com/?InterCal),[BrainfuckLanguage](http://wiki.c2.com/?BrainfuckLanguage),[JavaScript](http://wiki.c2.com/?JavaScript),Lisp,[PhpLanguage](http://wiki.c2.com/?PhpLanguage),[PerlLanguage](http://wiki.c2.com/?PerlLanguage),SQL,etc. (including ABSTAIN,REINSTATE,FORGET in [InterCal](http://wiki.c2.com/?InterCal))
-It has force variable data types, but you don't have to use those; it also works without them.
-Both structure and un-structure commands
-Macros that you can do replacement with, for example: Macro(nlist a_ b_ = List.Ad1,a_,b_ qlist replace List in nlist)
-Values also have properties that don't do anything, but strings will be arrays of characters, so a property(type=string) will be one of them
-New types of numbers and everything can be made up using combinators and lambdas
-All kind of data types, arrays, strings(arrays), lists(arrays), numbers, bit, bitseq(arrays), functions, objects, functions-of-objects, sets, structured types, puding, references, pointers, etc.
-Short syntax for everything, like @(counts>256?{#pr.3(counts);call}) for a if command
-Communicate outside the program will be a separate object that will be call from outside to inside the program
+
+## Here is my idea for a good Programming Language:
+> * It combines from all programming language, including [CeeLanguage](http://wiki.c2.com/?CeeLanguage),[BasicLanguage](http://wiki.c2.com/?BasicLanguage),[InterCal](http://wiki.c2.com/?InterCal),[BrainfuckLanguage](http://wiki.c2.com/?BrainfuckLanguage),[JavaScript](http://wiki.c2.com/?JavaScript),Lisp,[PhpLanguage](http://wiki.c2.com/?PhpLanguage),[PerlLanguage](http://wiki.c2.com/?PerlLanguage),SQL,etc. (including ABSTAIN,REINSTATE,FORGET in [InterCal](http://wiki.c2.com/?InterCal))
+> * It has force variable data types, but you don't have to use those; it also works without them.
+> * Both structure and un-structure commands
+> * Macros that you can do replacement with, for example: Macro(nlist a_ b_ = List.Ad1,a_,b_ qlist replace List in nlist)
+> * Values also have properties that don't do anything, but strings will be arrays of characters, so a property(type=string) will be one of them
+> * New types of numbers and everything can be made up using combinators and lambdas
+> * All kind of data types, arrays, strings(arrays), lists(arrays), numbers, bit, bitseq(arrays), functions, objects, functions-of-objects, sets, structured types, puding, references, pointers, etc.
+> * Short syntax for everything, like @(counts>256?{#pr.3(counts);call}) for a if command
+> * Communicate outside the program will be a separate object that will be call from outside to inside the program
+
 --- [AaronBlack](http://wiki.c2.com/?AaronBlack)
+
 ROTFL - but I'm intrigued about puding types?
-Good idea. Now we just need a big fat committee to make it completely unusable.
-Transvestype
+
+*Good idea. Now we just need a big fat committee to make it completely unusable.*
+## Transvestype
+
 Why not just take a Java/C# style language and make it morphable into a [JavaScript](http://wiki.c2.com/?JavaScript)-like language? Perhaps have an optional strong-typing setting that forces things to be declared as a specific type (other than Object or Variant) if set. VB was able to be both scriptish and type declared and was accepted by corporate for the most part (although I did not like the right-side auto-nil feature). I don't know if that is enough meta features (like closures) for some, but it allows a single language to potentially satisfy both strong-typing fans and scriptish fans and is still familiar. Perhaps only arrays could be of type object/variant if the typing-forced setting is set since the need to store collections of different types always comes up. Note that if the forced typing is not selected, one can still define types, it is just not a requirement. Also, please have a string concatenation character besides the plus sign. Let's call such a language JavaMaybeScript, eh?
+
 Is there a page for IdealProgrammingEnvironment? Because I see this as a ease-of-development issue on par with the actual language. For instance, Eclipse has partially changed the way I approach Java programming, much as the Turbo Pascal IDE did when I switched from BASIC. I now make certain programming decisions that I wouldn't have previously, because Eclipse makes it feasible to do certain kinds of code transformations. And I can go faster, because I don't have to stress about the names of variables and so forth - I know that Eclipse can easily change them across my entire code base later.
 I would like to see an environment more like a spreadsheet app, one more geared toward experimentation and immediately seeing the results of your changes (or your unit tests). I would also like to see an environment that is not text-file-centric, but supports tables, images, charts, equations, flow-diagrams, GUI forms, and other domain-specific representations. Kind of like [LiterateProgramming](http://wiki.c2.com/?LiterateProgramming), but more like a playground than a tome. Now I admit I haven't really tried [SelfLanguage](http://wiki.c2.com/?SelfLanguage) or [SmalltalkLanguage](http://wiki.c2.com/?SmalltalkLanguage), but I still see the text-centric approach in these languages. Maybe a closer analog is a more general-purpose [MathematicaPackage](http://wiki.c2.com/?MathematicaPackage).
+
 I don't have it all thought out yet, but here are some features I'd like to see:
-Allow different kinds of types
-strong types -- if I declare the type of a variable before using it, then static, strong type-checking will be enforced. I think it would have to be at least partially dynamic checking, because I could assign a weakly-typed variable to a strongly-typed one, if the weakly typed one was currently of the correct type.
-weak types -- if I use a variable without declaring it first, then it can accept any type (like [RubyLanguage](http://wiki.c2.com/?RubyLanguage))
-Non-ambiguous syntax -- I like Lisp / Scheme here, because there are very simple rules to tell what operation will be done with what operands. Now, if only there were some way to do this without having to type all those parens...
-Macros like Lisp / Scheme.
-Easy to do Object Oriented, but not forced to use that style (like [RubyLanguage](http://wiki.c2.com/?RubyLanguage))
-Easy to do text parsing, like [PerlLanguage](http://wiki.c2.com/?PerlLanguage)
-Fast way to do [UnitTesting](http://wiki.c2.com/?UnitTesting), like interpreters, but also very fast execution of programs -- maybe just-in-time compiling.
-I don't have to manage memory.
-Portable between Windows and UNIX/Linux etc
+> * Allow different kinds of types
+>   * strong types -- if I declare the type of a variable before using it, then static, strong type-checking will be enforced. I think it would have to be at least partially dynamic checking, because I could assign a weakly-typed variable to a strongly-typed one, if the weakly typed one was currently of the correct type.
+>   * weak types -- if I use a variable without declaring it first, then it can accept any type (like [RubyLanguage](http://wiki.c2.com/?RubyLanguage))
+> * Non-ambiguous syntax -- I like Lisp / Scheme here, because there are very simple rules to tell what operation will be done with what operands. Now, if only there were some way to do this without having to type all those parens...
+> * Macros like Lisp / Scheme.
+> * Easy to do Object Oriented, but not forced to use that style (like [RubyLanguage](http://wiki.c2.com/?RubyLanguage))
+> * Easy to do text parsing, like [PerlLanguage](http://wiki.c2.com/?PerlLanguage)
+> * Fast way to do [UnitTesting](http://wiki.c2.com/?UnitTesting), like interpreters, but also very fast execution of programs -- maybe just-in-time compiling.
+> * I don't have to manage memory.
+> * Portable between Windows and UNIX/Linux etc
 -- [DougKing](http://wiki.c2.com/?DougKing)
 (From a discussion in [WhyIsTheFirstArgSpecial](http://wiki.c2.com/?WhyIsTheFirstArgSpecial)): The sort of intertwingled impure functional approach to accomplishing this is what creates much confusion and violates a number of assumptions for useful optimizations. Lisp and OCaml are good examples of how one shouldn't go about achieving both OO and functional in one language.
 That's a strong statement, considering that CLOS is considered by some to be the best object system around. Which functional languages do achieve the right blend of OO, in your opinion?
