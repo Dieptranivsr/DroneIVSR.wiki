@@ -302,99 +302,152 @@ Python's type system is strong but dynamic. This means that values have types, n
  TypeError: cannot add type "int" to string'''
 ... it will return an error, like it should because you don't want to be adding ints to strings anyway.
 (but you can do
- >>> x * 4
- 'aaaa'
+```python
+   >>> x * 4
+   'aaaa'
+```
 very memory consuming if x is supposed to be an integer but it is really a very long string)
+
 [BruceEckel](http://wiki.c2.com/?BruceEckel) posted an interesting article about typing at http://mindview.net/WebLog/log-0052.
+
 In response to Python being "untyped" there is an underlying reason this is so. Python names are not the same as variables in a language like C. Python names do not actually contain values, they merely refer to objects that contain values (like a C pointer). Therefore the following is legal in Python (and troubling to C programmers):
- >>> a = 10
- >>> somefunc(a)
- >>> a = "Some String"
- >>> somefunc(a)
+```python
+   >>> a = 10
+   >>> somefunc(a)
+   >>> a = "Some String"
+   >>> somefunc(a)
+```
 This makes perfect sense if you think of "a" as a pointer to an object. The second assignment merely points "a" toward another object. In this case, the two objects are different types.
+
 Objects themselves do have types though. You can determine the type of object a name refers to using the "type()" function.
+
 -- Caseman
+
 This issue simply seems to be part of the ongoing [HolyWar](http://wiki.c2.com/?HolyWar) between dynamic (or weak) typing and strong typing. It is not specific to Python. Those who don't get along with dynamic languages are not going to be happy with Python or any other dynamic language.
-Dynamic Typing in itself is not a problem. It has strengths as well as weaknesses. It would make more sense to split out the specific weaknesses of dynamic typing (eg. runtime speed, lack of compile time checks for type consistency), and list those as problems, to the extent that each one is manifest in Python. Because of this, I'm going to create stubs for those problems on this page, and move this dynamic typing entry, which is interesting & valuable, into 'minor and unsubstantiated' -- [JonathanHartley](http://wiki.c2.com/?JonathanHartley)
+
+*Dynamic Typing in itself is not a problem. It has strengths as well as weaknesses. It would make more sense to split out the specific weaknesses of dynamic typing (eg. runtime speed, lack of compile time checks for type consistency), and list those as problems, to the extent that each one is manifest in Python. Because of this, I'm going to create stubs for those problems on this page, and move this dynamic typing entry, which is interesting & valuable, into 'minor and unsubstantiated'* -- [JonathanHartley](http://wiki.c2.com/?JonathanHartley)
+
 For an alternative dynamic typing model, consider a "tag-free" model. See [ColdFusionLanguageTypeSystem](http://wiki.c2.com/?ColdFusionLanguageTypeSystem).
-Surprising Namespace rules
+
+### Surprising Namespace rules
+
 People coming to Python from Algol-derived (C or Java-like) languages tend to be surprised by the namespace rules. The following code:
- x = 2
- def foo():
-     x = 1
- foo()
- print x
+```python
+   x = 2
+   def foo():
+      x = 1
+   foo()
+   print x
+```
+
 ... prints '2', not, as some people would expect, 1. If you assign a new value to a name, it's assumed to be local unless you declared it as global. As you see in the example below, Python assumes that a name is a local variable if it's assigned to. It's natural that you can hide a global name with a local, and it's also a good thing to be able to get at global data, so there needs to be some mechanism to keep these things apart even though declarations aren't normally used.
 (There is a mechanism - declare it global. Each variable gets bound in the scope the assignment appears in, be it modules, classes, or functions. That is regular and predictable. Override this behaviour when you need to by declaring variables as global.
-Memory Management The reference implementation uses reference counting, the worst-performing memory management scheme there is (compared to explicit malloc, conservative or precise garbage collection). google on python-list(comp.lang.python) and python-dev for "bohm", "mark", "sweep", "reference"... RC is considered a reasonable tradeoff for the portability, and the speed hit may not be as significant as you think owing to python's object usage.
+
+**Memory Management** The reference implementation uses reference counting, the worst-performing memory management scheme there is (compared to explicit malloc, conservative or precise garbage collection). google on python-list(comp.lang.python) and python-dev for "bohm", "mark", "sweep", "reference"... RC is considered a reasonable tradeoff for the portability, and the speed hit may not be as significant as you think owing to python's object usage.
+
 RC is considered a reasonable tradeoff for the portability, I don't buy this. There's no reason you can't implement a garbage collector in a portable manner.
-Python is slow - with or without garbage collection. If the speed hit of GC concerns you, you're using the wrong language to begin with. What you're proposing is to put airfins on a Ford Model T.
-'''If the problem is 'performance', that is covered elsewhere on this page, so for the moment I'm moving this 'memory management' issue into 'minor or unsubstantiated'. --[JonathanHartley](http://wiki.c2.com/?JonathanHartley)
-Tuples
+
+*Python is slow - with or without garbage collection. If the speed hit of GC concerns you, you're using the wrong language to begin with. What you're proposing is to put airfins on a Ford Model T.*
+
+'"If the problem is 'performance', that is covered elsewhere on this page, so for the moment I'm moving this 'memory management' issue into 'minor or unsubstantiated'. --[JonathanHartley](http://wiki.c2.com/?JonathanHartley)
+
+### Tuples
+
 Python's oddly-named fixed-length/constant-reference arrays are a frequent source of confusion for new Python coders. The problem is that, to a new user, they look like arrays, and so are used as such... but within most Python code, they're used to model heterogeneous data (where lists model homogeneous data)... which, in retrospect, makes the actual meaning of tuples obvious: they're C#-style structs. They're constant as a means to enforce value-like semantics. Which raises the obvious question: why are they indexed with a number instead of access with named members? Therein comes the problem - [PythonLanguage](http://wiki.c2.com/?PythonLanguage) is dynamically typed and uses hashtables for member access. MyTuple(1) is an array lookup, whereas MyObject.Bar is a hashtable lookup. So, tuples are really an efficiency thing - a workaround for the fact that people need fast performance when they pass throw-away value objects around. This becomes more obvious when you look at the Python interpreter - arguments that are set using the (arg1,arg2,arg3) syntax (as opposed to optional argkey=arg1, argkey2=arg2, etc. format) are constructed using a tuple. Every Python function takes two parameters - a Tuple and a Dictionary. You don't notice, because within that python function the tuple's values are mapped into local variables... which, not coincidentally, are the only Python named objects that aren't accessed through its slow hashtables. Unfortunately, this mechanism cannot be exposed to other functionality because Python doesn't do any type inferencing. So, if we want fast access, we have to use indexed lookup instead of named lookup - hence the need for the damned tuples.
-This is just plain wrong. Never, ever are you forced to use tuples. The built-in dictionaries are very fast, actually. There are also lists, which are much more frequently used than tuples and also are internally implemented as arrays. Lists are mutable, whereas tuples aren't. Tuples are more memory-efficient than lists. They also are hashable, i.e. you can use them as a key in a dictionary, which can be very handy indeed. Also, it's MyTuple[1], not MyTuple(1) - I suspect the writer of the above has spent about 15 min on Python.
+
+*This is just plain wrong. Never, ever are you forced to use tuples. The built-in dictionaries are very fast, actually. There are also lists, which are much more frequently used than tuples and also are internally implemented as arrays. Lists are mutable, whereas tuples aren't. Tuples are more memory-efficient than lists. They also are hashable, i.e. you can use them as a key in a dictionary, which can be very handy indeed. Also, it's MyTuple[1], not MyTuple(1) - I suspect the writer of the above has spent about 15 min on Python.*
+
 I'm hazy on specifically what the problem is here. Many of the sentences are interesting and/or true, but none of them describe a problem, as far as I can see (apart from the reference to 'slow hashtables', which unfortunately is one of the few false statements, so doesn't count.) Can we clarify what this problem is, or break it down? For the time being, I have demoted this problem to 'minor or unsubstantiated' --[JonathanHartley](http://wiki.c2.com/?JonathanHartley)
-Underscores for privates members are ugly
+
+### Underscores for privates members are ugly
+
 Python's mechanism for designating members as being private - prepending the name with __ - results in ugly code (I don't like the underscores):
-  self.__func1(self.__var1, self.__var2, self.__var3) # ugly
-
+```python
+   self.__func1(self.__var1, self.__var2, self.__var3) # ugly
+```
 The example is a bit contrived. Methods already have access to member variables, so in most circumstances this actually looks like:
-  self.__func1()
+```python
+   self.__func1()
+```
+### double-underscore magic methods
 
-double-underscore magic methods
 I don't like that Python uses __xx__ to make magic happen. I don't like having to implement __getitem__ to override the [] syntax. It makes the language look patchy. There is too much magic in it. I think it is a sign that Python, the language itself, is not designed to be as extensible as Ruby or Lisp. Every new functionality that needs uncommon syntax will require another magic __xxx__. While in Ruby or Lisp I'll use Block or Macro. -- [AnonymousDonor](http://wiki.c2.com/?AnonymousDonor)
-Don't worry, everyone hates the __underscores__ at first. They don't mean "magic", they mean "method without a name" -- operators, constructors, string-representation, etc. It's a useful convention. -- [MatthewBennett](http://wiki.c2.com/?MatthewBennett)
-It is true though, that Python is not as extensible as Lisp, but then again, what is? :-) --[JonathanHartley](http://wiki.c2.com/?JonathanHartley)
-lack of a do-while loop
-Some people wish that Python had a do-while loop, ie. that checks the condition at the end of the loop, rather than at the beginning:
- # not valid Python
- while:
-     someStuff()
-     until condition
-But instead, they have to use something like:
- while True:
-     doSomething()
-     if condition: break
-or
- doSomething()
- while condition:
-     doSomething()
-The final alternative is criticised for violating [OnceAndOnlyOnce](http://wiki.c2.com/?OnceAndOnlyOnce), but if your project was failing due to lack of this feature, then you might find the workaround above that to be just about workable.
-I wish colons and indenting could be used to create lambdas
-Myself, I'd just like to see the colon become a general syntax item. Want a lambda?
- mylambda = (foo, bar):
-	foo.baz(bar)
-	return bar.debaz()
-Maybe even for lists, tuples, etc:
- aList = (:
-	"hello"
-	"world"
-(Hey. I don't understand what the colon is doing here. Can anyone clarify this example?)
-On second thought, in order to make those useful at all, one needs to have the ability to continue the first line after the block, kinda like:
- (foo, bar):
-	foo.baz(bar)
-	return bar.debaz()
-		(bing, bong) 
-or
- (foo, bar):
-		foo.baz(bar)
-		return bar.debaz()
-	(bing, bong) 
-being equivalent to the lispy:
- ((lambda (foo bar)
-	(baz foo bar)
-	(debaz bar)
- ) bing bong)
-Of course, you would use spaces instead of tabs, so that the indentation doesn't get so huge. The lisp style of function invocation might even be good in general for this (keeping the ':'):
- lambda (foo, bar): 
-	baz foo, bar
-	return (debaz bar)
-leading to
- (lambda (foo, bar): 
-	baz foo, bar
-	return (debaz bar)
- bing, bong)
 
+*Don't worry, everyone hates the __underscores__ at first. They don't mean "magic", they mean "method without a name" -- operators, constructors, string-representation, etc. It's a useful convention.* -- [MatthewBennett](http://wiki.c2.com/?MatthewBennett)
+
+It is true though, that Python is not as extensible as Lisp, but then again, what is? :-) --[JonathanHartley](http://wiki.c2.com/?JonathanHartley)
+
+### lack of a do-while loop
+
+Some people wish that Python had a do-while loop, ie. that checks the condition at the end of the loop, rather than at the beginning:
+```python
+   # not valid Python
+   while:
+      someStuff()
+      until condition
+```
+But instead, they have to use something like:
+```python
+   while True:
+      doSomething()
+      if condition: break
+```
+or
+```python
+   doSomething()
+   while condition:
+      doSomething()
+```
+
+The final alternative is criticised for violating [OnceAndOnlyOnce](http://wiki.c2.com/?OnceAndOnlyOnce), but if your project was failing due to lack of this feature, then you might find the workaround above that to be just about workable.
+
+### I wish colons and indenting could be used to create lambdas
+
+Myself, I'd just like to see the colon become a general syntax item. Want a lambda?
+```python
+   mylambda = (foo, bar): foo.baz(bar)
+      return bar.debaz()
+```
+Maybe even for lists, tuples, etc:
+```python
+   aList = (: "hello" "world"
+```
+*(Hey. I don't understand what the colon is doing here. Can anyone clarify this example?)*
+
+On second thought, in order to make those useful at all, one needs to have the ability to continue the first line after the block, kinda like:
+```python
+   (foo, bar):
+       foo.baz(bar)
+       return bar.debaz()
+           (bing, bong)
+```
+or
+```python
+   (foo, bar):
+       foo.baz(bar)
+       return bar.debaz()
+   (bing, bong) 
+```
+being equivalent to the lispy:
+```python
+   ((lambda (foo bar)
+      (baz foo bar)
+      (debaz bar)
+   ) bing bong)
+```
+Of course, you would use spaces instead of tabs, so that the indentation doesn't get so huge. The lisp style of function invocation might even be good in general for this (keeping the ':'):
+```python
+   lambda (foo, bar): 
+      baz foo, bar
+   return (debaz bar)
+```
+leading to
+```python
+   (lambda (foo, bar): 
+      baz foo, bar
+      return (debaz bar)
+   bing, bong)
+```
 for inline application. I realize that at this point I'm basically a different language which happens to have a scent of call-with-cc-berry-py, but hey, that's what I do :p
 -- [WilliamUnderwood](http://wiki.c2.com/?WilliamUnderwood)
 ### A general-purpose proxy class should be simpler
