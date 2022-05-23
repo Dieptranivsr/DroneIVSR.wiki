@@ -15,3 +15,4 @@
 >    1. [Constructor Object](https://github.com/Dieptranivsr/DroneIVSR/wiki/Constructor-Object)
 >    1. [Class Factory](https://github.com/Dieptranivsr/DroneIVSR/wiki/Class-Factory)
 >       1. [Abstract Factory](https://github.com/Dieptranivsr/DroneIVSR/wiki/Abstract-Factory)
+>       1. [Factory Method](https://github.com/Dieptranivsr/DroneIVSR/wiki/Factory-Method)
