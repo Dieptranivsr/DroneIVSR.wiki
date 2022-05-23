@@ -27,27 +27,53 @@ Next, "How is this different than OO?". This is tough to answer, because collect
 -- [StanSilver](https://wiki.c2.com/?StanSilver)
 
 *Stan - I want to see your notebook* - Alistair
+
 My pet viewpoint is "little rules".
+
 So my interpretation of what Alistair is saying is that there are more little rules to learn to "become competent at" OO than "to become competent at" a procedural language, so OO (can be?) (often is?) (is?) harder.
+
 And my interpretation of what Costin is saying is that OO is not a cure-all; it is not the automatic choice; rather it is one tool amongst many, and using it is a trade-off. OO has plusses and minusses, and its extra difficulty, among other minusses, does not always justify its benefits. A procedural programmer can use OO-like little rules to give many of the benefits of OO, while keeping the benefits of procedural code.
+
 Addressing Alistair's point:
+
 As an addicted, unrepentant collector of little rules, I even collect little rules about collecting little rules. One of my meta little rules :) is to occasionally shrink the number of rules you have collected to 10 (See [CollectingSeashells](https://wiki.c2.com/?CollectingSeashells)). So in order to make progress, you are forced to improve the quality of your rules, not the quantity.
+
 In other words, one way to make OO easier is to reduce the number of little rules needed to master it, by improving the quality of the rules used. As one attempt at this, I have started trying to get by with only three refactoring rules: [OnceAndOnlyOnce](https://wiki.c2.com/?OnceAndOnlyOnce), [SeparateTheWhatFromTheHow](https://wiki.c2.com/?SeparateTheWhatFromTheHow), and DoYourOwnWork (roughly equivalent to [LawOfDemeter](https://wiki.c2.com/?LawOfDemeter)). It seems to work OK so far.
+
 I don't really know if [LittleRulesAndPatterns](https://wiki.c2.com/?LittleRulesAndPatterns) are alike or different or both. But the rules I end up with seem to be quite concrete - about the same level of concreteness as pattern names. -- [StanSilver](https://wiki.c2.com/?StanSilver)
+
+---
+
 I find OO forces one to think further ahead. For good or ill. It also makes people think in terms of structure, which isn't a bad thing until it becomes excessive. The downside is that OO tends to confuse a lot of concerns.
-One of the alleged benefits of relational-centric programming is you don't have to think ahead about "structure" as much. The ad-hoc power of relational queries grants this ability. [PutClassificationsIntoMetaData](https://wiki.c2.com/?PutClassificationsIntoMetaData). You issue the query to get the view you want, and then process the view. If the schema changes, then you just alter the query code instead of overhauling the application code shape. (The code shape does not reflect a [NounModel](https://wiki.c2.com/?NounModel) for the most part.) The query acts as a liaison between the data and the task. The counter-argument is that you may have to modify more queries as the trade-off for not having to change the shape of your code. IOW, shot-gun changes instead of rifle changes. Whether this is true or not results in [HolyWar](https://wiki.c2.com/?HolyWar)s.
+
+*One of the alleged benefits of relational-centric programming is you don't have to think ahead about "structure" as much. The ad-hoc power of relational queries grants this ability. [PutClassificationsIntoMetaData](https://wiki.c2.com/?PutClassificationsIntoMetaData). You issue the query to get the view you want, and then process the view. If the schema changes, then you just alter the query code instead of overhauling the application code shape. (The code shape does not reflect a [NounModel](https://wiki.c2.com/?NounModel) for the most part.) The query acts as a liaison between the data and the task. The counter-argument is that you may have to modify more queries as the trade-off for not having to change the shape of your code. IOW, shot-gun changes instead of rifle changes. Whether this is true or not results in [HolyWar](https://wiki.c2.com/?HolyWar)s.*
+
 On the one hand it is a convenient form of templating and code organizing. That seems to be the C++ bias (at least originally).
+
 Then it also has type runtime behaviour implications, very much emphasized in Java.
+
 Then it has object behavioural implications as emphasized in the message passing objects idiom emphasized by [SmallTalk](https://wiki.c2.com/?SmallTalk).
+
 All the OO languages are borrowing from each other causing a coupling of concerns that makes things harder rather than easier due to issues of combinatorial complexity. It also forces decisions about code partitioning to be made earlier and earlier which is good at first, but makes maintenance/refactoring harder.
+
+---
+
 I'm not sure what the solution is, but I suspect that OO structuring needs to be de-emphasized somewhat from being a presumption, to the consequence of a particular design/problem. -- [RichardHenderson](https://wiki.c2.com/?RichardHenderson).
-In my career (25 years) I've seen a LOT of procedural code, and some OO code (and of course I'm speaking of other than my own, which is always perfect... {grin}). A depressing percentage of BOTH kinds where bad, but the OO code tends to be chopped up more, so it isn't monolithic slabs of bad code like the procedure stuff is. Almost as if there's a lag in lessons; supposedly we've known to break code into manageable modules for many years, but OO is forcing people to do it now.
+
+*In my career (25 years) I've seen a LOT of procedural code, and some OO code (and of course I'm speaking of other than my own, which is always perfect... {grin}). A depressing percentage of BOTH kinds where bad, but the OO code tends to be chopped up more, so it isn't monolithic slabs of bad code like the procedure stuff is. Almost as if there's a lag in lessons; supposedly we've known to break code into manageable modules for many years, but OO is forcing people to do it now.*
+
 I tend to divide my procedural code up into "tasks", and with "utility" or "library" routines, of course. These are generally module-sized. It works pretty well. Events in event-driven programming tend to be just such "tasks". I tend to use a database to manage state, so there are not many issues about managing or wrapping state in the application code. (Whether SQL should be wrapped is another long topic.) If you have too large chunks of procedural code, then it probably needs some rework.
+
 [You seem to imply that OO "forces" one to better divide stuff up. What exactly is the penalty with OOP languages for not doing such, and why is a penalty allegedly lacking in non-OO?]
+
 On the other hand, I often see TOO MUCH chopping; OO novices go "class crazy", making lots of classes with overlapping/competing responsibilities, which have complex relationships and lots of collaboration, and are therefore closely coupled. I'd estimate that only one-in-five OO programmers knows how to choose an elegant, minimum set of classes that capture the problem well but keep the overall design as simple as possible, but flexible. As the page says, [ObjectOrientedDesignIsDifficult](https://wiki.c2.com/?ObjectOrientedDesignIsDifficult) - but I think maybe it is just that [DesignIsDifficult](https://wiki.c2.com/?DesignIsDifficult). Each paradigm brings strengths and weaknesses to the problem; novices and hackers will make hash out of any paradigm...
+
+---
+
 Moved from [ObjectOrientedDesignIsDifficult](https://wiki.c2.com/?ObjectOrientedDesignIsDifficult)
+
 OO design has more dials on it, more levers and balances to master: when to use inheritance, when to use polymorphism, how much data to put into this object, how much to put over into another one, where to put breaks in a framework. In simple procedural programming, there were only structs and functions. Therefore, it is harder to learn and harder to get right.
-[Yes, but you can't do big systems with "simple procedural programming". You need to start inventing "modules" and "libraries" and "ADTs". And pretty soon you've got a conceptual complexity comparable to OO. [NickKeighley](https://wiki.c2.com/?NickKeighley)]
+>    * [Yes, but you can't do big systems with "simple procedural programming". You need to start inventing "modules" and "libraries" and "ADTs". And pretty soon you've got a conceptual complexity comparable to OO. [NickKeighley](https://wiki.c2.com/?NickKeighley)]
 True, and even if you've got modules, libraries, and abstract data types, before long you're starting to say "this code looks like that code but for these changes" and you're inventing polymorphism and inheritance. Then you try to control changes to state by inventing interfaces and encapsulation.
 [DeltaIsolation](https://wiki.c2.com/?DeltaIsolation) and inheritance tends to be tree-shaped, and trees are not powerful enough in this context of "scaling". [SetTheory](https://wiki.c2.com/?SetTheory) or something similar is much more useful for non-trivial variations-on-a-theme management in my opinion, but perhaps a tree-oriented-mind may see it different. When variations-on-a-theme scale, they tend to drift away from tree-ness but still have a fare degree of tree-ness. Sets tend to hide this 70% or so that is still a tree and that is a practical down-side of sets because trees are easier for most humans to grok and visually navigate than sets. Perhaps if tree fans find a way to handle the non-tree portions satisfactorily, then this mostly-tree-thing-without-a-name may be competitive with sets and scale sell. ([MultipleInheritance](https://wiki.c2.com/?MultipleInheritance), as usually found, is a bear.) --top
 In good OO, trees are relatively rare and only used where a computational hierarchy is natural, like Object -> Widget -> Panel -> Listbox -> Combobox in which each item to the right provides further specificity of the category to the left. Dealing with "non-trivial variations-on-a-theme" is handled through composition ("has-a") rather than inheritance ("is-a").
