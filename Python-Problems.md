@@ -435,51 +435,75 @@ defaultdict is best, but if you can't use it for some reason, another option is 
 Built-in 'range' should use generators
  range(1,3) # returns a list. It should return a generator.
 As of Python 3, 'range' now does use generators. Specifically, 'range' returns an object which is a lot like an iterator, except that it can be reused. To get the same behaviour in older versions of Python, use 'xrange' instead.
-It would be nice to have a filter mechanism for generators.
-Generators can easily filter their own output with arbitrary conditional clauses - see http://www.python.org/peps/pep-0289.html
-Alternatively, to filter an exiting or third-party generator, use existing filters such as takewhile, ifilter, etc., from the itertools module. Or you can easily write your own. e.g. takewhile is a generator implemented by filtering the count generator, only returning values less than end:
- # This function duplicates xrange() - for demo purposes only.
- from itertools import takewhile, count
- def rangei(start, end):
-	pred = lambda x: x < end
-	return takewhile(pred,count(start))
 
-I was confused about the order of nested for..in clauses in [ListComprehension](http://wiki.c2.com/?ListComprehension)s
- l = []
- for y in x:
-     for z in gen(y):
+### It would be nice to have a filter mechanism for generators.
+
+Generators can easily filter their own output with arbitrary conditional clauses - see http://www.python.org/peps/pep-0289.html
+
+*Alternatively, to filter an exiting or third-party generator, use existing filters such as takewhile, ifilter, etc., from the itertools module. Or you can easily write your own. e.g. takewhile is a generator implemented by filtering the count generator, only returning values less than end:*
+```python
+   # This function duplicates xrange() - for demo purposes only.
+   from itertools import takewhile, count
+   def rangei(start, end):
+      pred = lambda x: x < end
+      return takewhile(pred,count(start))
+```
+**I was confused about the order of nested for..in clauses in [ListComprehension](http://wiki.c2.com/?ListComprehension)s**
+```python
+   l = []
+   for y in x:
+      for z in gen(y):
          if pred(z):
-             l.append( f(z) )
+            l.append( f(z) )
+```
 is equivalent to:
- l = [f(z) for y in x for z in gen(y) if pred(z)]
+```python
+   l = [f(z) for y in x for z in gen(y) if pred(z)]
+```
 whereas it seems more consistent to me to reverse the precedence of the for..in clauses since you are putting the inner loop body at the front:
- l = [f(z) if pred(z) for z in gen(y) for y in x]
+```python
+   l = [f(z) if pred(z) for z in gen(y) for y in x]
+```
 This led to a lot of head-scratching the first time I tried to use complex comprehensions. -- [IanOsgood](http://wiki.c2.com/?IanOsgood)
-This isn't really a problem with the language. At worst, it is an arbitrarily chosen convention. Just rememeber which way round they go. There are only two possible answers, and a nice mnemonic to help remember the way it works is that the code, stripped of newlines and indents (eg read out loud), reads *exactly* the same in the list comprehension it does in the explicit loops. Try it with the example above.
-I like py2exe
+
+*This isn't really a problem with the language. At worst, it is an arbitrarily chosen convention. Just rememeber which way round they go. There are only two possible answers, and a nice mnemonic to help remember the way it works is that the code, stripped of newlines and indents (eg read out loud), reads *exactly* the same in the list comprehension it does in the explicit loops. Try it with the example above.*
+### I like py2exe
+
 There's also a stand-alone package creator written in python which basically wraps up the application and any detectable dependencies into a single self-contained folder; exe containing the main script, zip file containing the python dependencies (the compiled pyd's), and any dll's required. This includes the python dll, and as such, no python installation is necessary or used. With compression (recompressing the zip file with 7z, packing the dll's and exe with upx) the whole package can get quite small, into the 1-5MB range. Taking into account that a java app needs to package the jvm (15MB), and still doesn't gain the ability to be independent from other installations if necessary, that's not all that bad. In my case that includes wxpython, win32all, and a few other odds and ends, all packaged up automatically with no changes necessary to my source (with the exception of 'import psyco; psyco.profile()'.
+
 Take this with a grain of salt, as there are always bugs and corner cases, etc, but I'm happy when I do some simple thing the straightforward and obvious way, and everything works as expected. I'm ecstatic when I do something complicated and tricky, and everything JustWorks.
 -- [WilliamUnderwood](http://wiki.c2.com/?WilliamUnderwood)
-Order of Declaration
-Maybe they fixed this since, but Python used to be picky about the order of function declarations. In textual writing, you put general first and details below. Python has this backward. Is it done for efficiency? I usually want human readability over efficiency.
-There is no such thing as 'declaring' functions in Python (you only define them.) Python has never had any ordering requirements for functions. There's nothing to stop you defining functions in any order, even if they call each other:
-  # works fine
-  def a():
-    b()
+### Order of Declaration
 
-  def b():
-    pass
+*Maybe they fixed this since, but Python used to be picky about the order of function declarations. In textual writing, you put general first and details below. Python has this backward. Is it done for efficiency? I usually want human readability over efficiency.*
+
+There is no such thing as 'declaring' functions in Python (you only define them.) Python has never had any ordering requirements for functions. There's nothing to stop you defining functions in any order, even if they call each other:
+```python
+   # works fine
+   def a():
+      b()
+
+   def b():
+      pass
+```
 
 You cannot call a function before you have defined it:
-  # doesn't work
-  myfunc()
-  def myfunc():
+```python
+   # doesn't work
+   myfunc()
+   def myfunc():
       pass
-
+```
 But there's no need to ever do that. Just define all your functions first, then call them, either at the bottom, or (better) from within a 'main' function. There is no ordering requirement.
-Too Tool Dependent
+
+### Too Tool Dependent
+
 When working on Python code in multiple environments, it's far too easy to introduce errors (both of syntax and logic) in your code if they aren't set up exactly the same. The first time I had to spend extracting spaces from files because I dared to work on them in some other editor was enough to turn me off the language, no matter how pretty and elegantly designed it is.
-I don't understand this. Python itself isn't tool dependent at all. Use any editor you like. Don't mix tabs and spaces. If you use tabs, then configure all your tools to display tabs the same size. That's about it. Doesn't seem hard nor unusual.
-Break Need for Switch/Case Statements
+
+*I don't understand this. Python itself isn't tool dependent at all. Use any editor you like. Don't mix tabs and spaces. If you use tabs, then configure all your tools to display tabs the same size. That's about it. Doesn't seem hard nor unusual.*
+
+### Break Need for Switch/Case Statements
+
 Modernized switch/case lists don't need a "break" statement. Why the hell did Python keep it? See [IsBreakStatementArchaic](http://wiki.c2.com/?IsBreakStatementArchaic).
+
 It didn't. There is no switch/case statement in Python.
