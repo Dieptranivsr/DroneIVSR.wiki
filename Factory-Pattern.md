@@ -1,0 +1,1 @@
+Typically refers to [AbstractFactoryPattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Abstract-Factory-Pattern) or [FactoryMethod](https://wiki.c2.com/?FactoryMethod), both described in the [GangOfFour](https://wiki.c2.com/?GangOfFour) book, [DesignPatterns](https://wiki.c2.com/?DesignPatterns).
