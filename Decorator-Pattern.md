@@ -92,108 +92,112 @@ An example with an Object Oriented C style pseudocode:
    {
       // ...
    }  // class
-
+```
 #### (2) Several objects that support the extension by "decoration". Usually, those objects share a common interface, traits, or superclass, and sometimes, additional, intermediate superclasses .
-  /* abstract */ public class WindowDecoratorClass
-  {
-    // ...
-  } // class
+```c++
+   /* abstract */ public class WindowDecoratorClass
+   {
+      // ...
+   }  // class
 
-  /* concrete*/ public class WindowTitleBarClass:
-     extends WindowDecoratorClass
-  {
-    // ...
-  } // class
+   /* concrete*/ public class WindowTitleBarClass:
+      extends WindowDecoratorClass
+   {
+      // ...
+   }  // class
 
-  /* concrete*/ public class WindowStatusBarClass:
-     extends WindowDecoratorClass
-  {
-    // ...
-  } // class
+   /* concrete*/ public class WindowStatusBarClass:
+      extends WindowDecoratorClass
+   {
+      // ...
+   }  // class
 
-  /* abstract */  public class WindowScrollbarClass:
-     extends WindowDecoratorClass
-  {
-    // ...
-  } // class
+   /* abstract */  public class WindowScrollbarClass:
+      extends WindowDecoratorClass
+   {
+      // ...
+   }  // class
 
-  /* concrete*/ public class WindowHorizontalScrollbarClass:
-     extends WindowScrollbarClass
-  {
-    // ...
-  } // class
+   /* concrete*/ public class WindowHorizontalScrollbarClass:
+      extends WindowScrollbarClass
+   {
+      // ...
+   }  // class
 
-  /* concrete*/ public class WindowVerticalScrollbarClass:
-     extends WindowScrollbarClass
-  {
-    // ...
-  } // class
+   /* concrete*/ public class WindowVerticalScrollbarClass:
+      extends WindowScrollbarClass
+   {
+      // ...
+   }  // class
+```
+#### (3) The decorated object (class or prototype instantation), and the decorator objects have one or several common features. In order to enssure that functuonality, the decorated object & the decorators have a common interface, traits, or class inheritance.
 
-(3) The decorated object (class or prototype instantation), and the decorator objects have one or several common features. In order to enssure that functuonality, the decorated object & the decorators have a common interface, traits, or class inheritance.
 In the next example, the "Draw();" method & the "GetDescription();" method are the features that are the requirement, and are defined by the "DrawingControlInterface",
-  public interface WindowDecoratorInterface
-  {
-    // ...
+```c++
+   public interface WindowDecoratorInterface
+   {
+      // ...
 
-    public String GetDescription() { ... }
+      public String GetDescription() { ... }
 
-    public void Draw() { ... }
+      public void Draw() { ... }
 
-    // ...
-  } // interface
+      // ...
+   }  // interface
 
-  public class WindowClass:
-    implements WindowDecoratorInterface
-  {
-    public String GetDescription() { ... }
+   public class WindowClass:
+      implements WindowDecoratorInterface
+   {
+      public String GetDescription() { ... }
 
-    public void Draw() { ... }
-  } // class
+      public void Draw() { ... }
+   }  // class
 
-  /* abstract */ public class WindowDecoratorClass:
-    implements WindowDecoratorInterface
-  {
-    public String GetDescription() { ... }
+   /* abstract */ public class WindowDecoratorClass:
+      implements WindowDecoratorInterface
+   {
+      public String GetDescription() { ... }
 
-    public void Draw() { ... }
-  } // class
+      public void Draw() { ... }
+   }  // class
 
-  /* concrete*/ public class WindowTitleBarClass:
-     extends WindowDecoratorClass
-  {
-    public String GetDescription() { ... }
+   /* concrete*/ public class WindowTitleBarClass:
+      extends WindowDecoratorClass
+   {
+      public String GetDescription() { ... }
 
-    public void Draw() { ... }
-  } // class
+      public void Draw() { ... }
+   }  // class
 
-  /* concrete*/ public class WindowStatusBarClass:
-     extends WindowDecoratorClass
-  {
-    public String GetDescription() { ... }
+   /* concrete*/ public class WindowStatusBarClass:
+      extends WindowDecoratorClass
+   {
+      public String GetDescription() { ... }
 
-    public void Draw() { ... }
-  } // class
+      public void Draw() { ... }
+   }  // class
 
-  /* abstract */  public class WindowScrollbarClass:
-     extends WindowDecoratorClass
-  {
-    public String GetDescription() { ... }
+   /* abstract */  public class WindowScrollbarClass:
+      extends WindowDecoratorClass
+   {
+      public String GetDescription() { ... }
 
-    public void Draw() { ... }
-  } // class
+      public void Draw() { ... }
+   }  // class
 
-  /* concrete*/ public class WindowHorizontalScrollbarClass:
-     extends WindowScrollbarClass
-  {
-    public String GetDescription() { ... }
+   /* concrete*/ public class WindowHorizontalScrollbarClass:
+      extends WindowScrollbarClass
+   {
+      public String GetDescription() { ... }
 
-    public void Draw() { ... }
-  } // class
+      public void Draw() { ... }
+   }  // class
 
-  /* concrete*/ public class WindowVerticalScrollbarClass:
-     extends WindowScrollbarClass
-  {
-    public String GetDescription() { ... }
+   /* concrete*/ public class WindowVerticalScrollbarClass:
+      extends WindowScrollbarClass
+   {
+      public String GetDescription() { ... }
 
-    public void Draw() { ... }
-  } // class
+      public void Draw() { ... }
+   }  // class
+```
