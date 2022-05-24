@@ -44,32 +44,56 @@ Reality check?
 ---
 
 The description above implies that decorating an object changes its behaviour but not its interface. Is that necessarily true? For example, say you have a spell-check dictionary object. You want to get statistics on the most commonly misspelled words, so you wrap your spell-check dictionary in an envelope that tracks statistics. It exposes new methods for reading the stats.
+
 Now it's true that the original client of the spell-check dictionary is in no way aware of the expanded interface. So from its perspective, your modification has not changed the interface. Isn't this an example of the [DecoratorPattern](https://wiki.c2.com/?DecoratorPattern)?
+
+---
+
 In python, the 'random' module has a shuffle function which shuffles a list: random.shuffle(lyst) but what you mean is lyst.shuffle(); so importing the random module should add the shuffling behaviour to lists. Is this the [DecoratorPattern](https://wiki.c2.com/?DecoratorPattern)?
+
+---
+
 An example of this pattern is how java.io's Readers and Writers work.
+
+---
+
 The difference that I see between a [DecoratorPattern](https://wiki.c2.com/?DecoratorPattern) and subclassing is that you can decorate any class that implements an interface with a single class. Say I wanted to give myself a java.util.Map that printed a message whenever I added or removed a key. If I only ever actually used java.util.[HashMap](https://wiki.c2.com/?HashMap) I could just create PrintingMap as a subclass of [HashMap](https://wiki.c2.com/?HashMap) and override put & remove. But if I want to create a printing version of [TreeMap](https://wiki.c2.com/?TreeMap) then I either create PrintingTreeMap (which has almost identical code to PrintingMap (which should itself become PrintingHashMap)), or I create a Map decorator.
+
 In short, you are trading "have to write pass-throughs for every method, not just the ones you're changing & do 2 step object creation", for "have to write a subclass for each concrete class you want to change". This goes from helpful to imperative if you are writing a library for others to use.
+
+---
+
 In java jdk 1.3 added dynamic proxy
+
 that is a great way to "decorate" any object
+
 author has added pre-method / post-method processing, which is decorating the instance
+
 http://www.ibm.com/developerworks/java/library/j-jtp08305.html
+
+---
+
 The term "wrapper" its used for several software design patterns, so an alternative, more specific identifier, should be used.
 The Decorator Design Pattern has several requirements.
-(1) An object that requires the extension.
-Example:
-A window control that requires additional optional features like:
-horizontal scrollbar
-vertical scrollbar
-titlebar
-footerbar or statusbar
-other
-An example with an Object Oriented C style pseudocode:
-  public class WindowClass
-  {
-    // ...
-  } // class
+#### (1) An object that requires the extension.
 
-(2) Several objects that support the extension by "decoration". Usually, those objects share a common interface, traits, or superclass, and sometimes, additional, intermediate superclasses .
+Example:
+
+A window control that requires additional optional features like:
+> * horizontal scrollbar
+> * vertical scrollbar
+> * titlebar
+> * footerbar or statusbar
+> * other
+
+An example with an Object Oriented C style pseudocode:
+```c++
+   public class WindowClass
+   {
+      // ...
+   }  // class
+
+#### (2) Several objects that support the extension by "decoration". Usually, those objects share a common interface, traits, or superclass, and sometimes, additional, intermediate superclasses .
   /* abstract */ public class WindowDecoratorClass
   {
     // ...
