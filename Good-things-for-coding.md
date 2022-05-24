@@ -56,6 +56,7 @@
 >       1. [Bridge Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Bridge-Pattern)
 >    1. [Pattern Library](#pattern-library)
 >       1. [Iterator Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Iterator-Pattern)
+>       1. [Visitor Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Visitor-Pattern)
 > 1. [Compile Time](https://github.com/Dieptranivsr/DroneIVSR/wiki/Compile-Time)
 > 1. [Generic Programming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming)
 >    1. [Generic Programming Is Better](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming-Is-Better)
