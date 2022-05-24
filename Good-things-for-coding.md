@@ -53,6 +53,7 @@
 >       1. [Decorator Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Decorator-Pattern)
 >       1. [Builder Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Builder-Pattern)
 >       1. [Mediator Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Mediator-Pattern)
+>       1. [Bridge Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Bridge-Pattern)
 > 1. [Compile Time](https://github.com/Dieptranivsr/DroneIVSR/wiki/Compile-Time)
 > 1. [Generic Programming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming)
 >    1. [Generic Programming Is Better](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming-Is-Better)
