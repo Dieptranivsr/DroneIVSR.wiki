@@ -87,14 +87,14 @@ A window control that requires additional optional features like:
 > * other
 
 An example with an Object Oriented C style pseudocode:
-```c++
+```java
    public class WindowClass
    {
       // ...
    }  // class
 ```
 #### (2) Several objects that support the extension by "decoration". Usually, those objects share a common interface, traits, or superclass, and sometimes, additional, intermediate superclasses .
-```c++
+```java
    /* abstract */ public class WindowDecoratorClass
    {
       // ...
@@ -133,7 +133,7 @@ An example with an Object Oriented C style pseudocode:
 #### (3) The decorated object (class or prototype instantation), and the decorator objects have one or several common features. In order to enssure that functuonality, the decorated object & the decorators have a common interface, traits, or class inheritance.
 
 In the next example, the "Draw();" method & the "GetDescription();" method are the features that are the requirement, and are defined by the "DrawingControlInterface",
-```c++
+```java
    public interface WindowDecoratorInterface
    {
       // ...
