@@ -25,6 +25,9 @@
                )                                        (
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
+<details>
+<summary><b>Table of Contents :point_left:</b></summary>
+<!-- MarkdownTOC -->
 > 1. [Global Variables](#global-variables)
 >    1. [Global Variables Are Bad](https://github.com/Dieptranivsr/DroneIVSR/wiki/Global-Variables-Are-Bad)
 >    1. [Global Variables Considered Harmful](https://github.com/Dieptranivsr/DroneIVSR/wiki/Global-Variables-Considered-Harmful)
@@ -66,3 +69,6 @@
 >       1. [Object Orientation Is Dead](#fed)
 >       1. [Object Oriented Design Is Difficult](#ed)
 > 1. [Data Structures](https://github.com/Dieptranivsr/DroneIVSR/wiki/Data-Structures)
+
+<!-- /MarkdownTOC -->
+</details>
