@@ -30,17 +30,41 @@ Sounds like we should have more of a LaborerPattern... "Build me a 10 story towe
 ---
 
 Essentially,I find no difference between a Abstract Factory Pattern and Builder .Assume there is no family of products but just a list of independent products.Also let it be so,that instead of the client using the Factory to create objects, we have one more class (director) which encapsulates all that the client should do..We have a builder pattern here.It's no pattern.. just a wrapping up together what a client should do..It's just a specialized case of Abstract factory pattern ..Praveen George
+
+---
+
 Abstract factory is the answer to what and the builder to how.
+
+---
+
 Does that mean builder can be the consumer of the products of an Abstract Factory??
-A Builder can be one of implementations of the [AbstractFactory](https://wiki.c2.com/?AbstractFactory). Of course it can use other factories to build the parts of its product.
+
+*A Builder can be one of implementations of the [AbstractFactory](https://wiki.c2.com/?AbstractFactory). Of course it can use other factories to build the parts of its product.*
+
+---
+
 [PleaseComment](https://wiki.c2.com/?PleaseComment): A class that gives some convenient shortcuts for creating a complex object through a builder, would that be a factory? Imagine you have a builder you can create some product with. Now, you want to build such a product by fetching contents one by one from a network connection (or any other long running operation that can be canceled). So you create two convenience methods, one that creates the object structure from scratch and one that resumes a previously canceled one, both calling the builder. Would you call these factory methods? You could put both methods into a single class to abstract from the exact calling order (you could parallelize the network fetching e.g.). Would that be a factory?
+
+---
+
  And Abstract factory in fact could be creating builders??
 
 Yes :-) A MetaFactory
+
+---
+
 [AnswerMe](https://wiki.c2.com/?AnswerMe): I'm not sure this belongs here, so feel free to move it if it doesn't. How do you handle cases where the concrete objects need different types of parameters when constructed? For example, my MFCWidget needs a CWnd*, but my FlashWidget needs a CShockwaveFlash*?
-If the objects to be created have different interfaces, then they shouldn't be grouped together with a Factory in the first place. Construction parameters can be different, but the factory should hide those differences. Try thinking about why you would even need to have a common factory interface for MFCWidget and FlashWidget. By the way, this question probably belongs on the [AbstractFactoryPattern](https://wiki.c2.com/?AbstractFactoryPattern) or [FactoryMethod](https://wiki.c2.com/?FactoryMethod) page.
+
+*If the objects to be created have different interfaces, then they shouldn't be grouped together with a Factory in the first place. Construction parameters can be different, but the factory should hide those differences. Try thinking about why you would even need to have a common factory interface for MFCWidget and FlashWidget. By the way, this question probably belongs on the [AbstractFactoryPattern](https://wiki.c2.com/?AbstractFactoryPattern) or [FactoryMethod](https://wiki.c2.com/?FactoryMethod) page.*
+
 Wouldn't you say that each individual Builder is a Factory? The whole pattern seems substantially different from Factory or [AbstractFactory](https://wiki.c2.com/?AbstractFactory) when implemented properly.
+
+---
+
 I've implemented this pattern, and the way I've understood it is:
+
 I've got a PageView that has lots of widgets on it. These widgets need to be built with an [AbstractFactory](https://wiki.c2.com/?AbstractFactory). Each widget has many other elements nested into it. The PageView is the builder. It provides context to Abstract Factories. My widgets with nested elements could be called builders as well.
+
 As for the CWnd*/CShockwaveFlash question. This variablity can be handled with the [AdapterPattern](https://wiki.c2.com/?AdapterPattern). You wrap that complexity with another object and perhaps create another [AbstractFactory](https://wiki.c2.com/?AbstractFactory) to build it. Supply a variable to hold the value and then when it's included in the [BuilderPattern](https://wiki.c2.com/?BuilderPattern) object, you just have to look at the value and load.
+
 [JoshuaRobinson](https://wiki.c2.com/?JoshuaRobinson)
