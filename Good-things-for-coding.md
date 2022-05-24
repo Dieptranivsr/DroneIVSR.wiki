@@ -29,13 +29,6 @@
 <details>
 <summary><b>Table of Contents :point_left:</b></summary>
 <!-- MarkdownTOC -->
-1. [Global Variables](#global-variables)
-1. [Design Patterns](#design-patterns)
-1. [Compile Time](https://github.com/Dieptranivsr/DroneIVSR/wiki/Compile-Time)
-1. [Generic Programming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming)
-1. [Python Language](#python)
-1. [Object Oriented](https://github.com/Dieptranivsr/DroneIVSR/wiki/Object-Oriented)
-1. [Data Structures](https://github.com/Dieptranivsr/DroneIVSR/wiki/Data-Structures)
 <!-- /MarkdownTOC -->
 </details>
 
