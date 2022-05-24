@@ -42,7 +42,7 @@
 >    1. [Template Method Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Template-Method-Pattern)
 >    1. [Others Pattern](#others-pattern)
 >       1. [Decorator Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Decorator-Pattern)
->       1. [Builder Pattern](#re)
+>       1. [Builder Pattern](https://github.com/Dieptranivsr/DroneIVSR/wiki/Builder-Pattern)
 > 1. [Compile Time](https://github.com/Dieptranivsr/DroneIVSR/wiki/Compile-Time)
 > 1. [Generic Programming](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming)
 >    1. [Generic Programming Is Better](https://github.com/Dieptranivsr/DroneIVSR/wiki/Generic-Programming-Is-Better)
