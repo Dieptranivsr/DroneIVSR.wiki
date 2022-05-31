@@ -1,3 +1,9 @@
+> * Install Unity with version 2020.1.10f1
+> * Change path of Flooded Grounds environment 
+> * Add OnClick() function for load Flooded Grounds environment - sceneSchedule.loadFlooded()
+> * Change Camera_Controller, FpsController & SUN models in Scence_A of Flooded Environment
+> * Build programming
+
 <img src="https://user-images.githubusercontent.com/69444682/171224660-4d2f797b-56cb-4306-b0bf-7e6df2397031.png" width="600">
 
 ---
