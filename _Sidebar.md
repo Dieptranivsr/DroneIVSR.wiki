@@ -76,5 +76,6 @@
 1. [Android](#android)
     1. [Could not start AVD](https://github.com/Dieptranivsr/DroneIVSR/wiki/Could-not-start-AVD)
 
+1. [RPG Flightmare](https://github.com/Dieptranivsr/DroneIVSR/wiki/RPG-Flightmare-add-new-enviroment-(free-install)-from-unity-store)
 <!-- /MarkdownTOC -->
 </details>
