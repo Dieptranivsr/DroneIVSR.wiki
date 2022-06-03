@@ -22,7 +22,7 @@
 ![Screenshot from 2022-06-03 23-07-39](https://user-images.githubusercontent.com/69444682/171903799-d97c2d9c-f8d9-47b9-8da0-2dbfdb3affcf.png)
 
 
-<img src="https://user-images.githubusercontent.com/69444682/171904709-64affaf2-1e0b-424a-8ddc-3cdaa6a55c2f.png" width="500"> <img src="https://user-images.githubusercontent.com/69444682/171903758-ef7db78e-30d8-481a-b7b4-bacdffc88cc8.png" width="500"> 
+<img src="https://user-images.githubusercontent.com/69444682/171904709-64affaf2-1e0b-424a-8ddc-3cdaa6a55c2f.png" width="350"> <img src="https://user-images.githubusercontent.com/69444682/171903758-ef7db78e-30d8-481a-b7b4-bacdffc88cc8.png" width="3500"> 
 
 A cubic B-spline with 16 segments and endpoint interpolation.
 
