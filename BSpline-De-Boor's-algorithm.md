@@ -10,3 +10,6 @@
 Downside of Bézier splines is their global nature: moving a single control point changes the whole spline. A possible solution to this issue are the **B-spline**
 
 Give a degree *k*, control polygon d_o
+
+When $a \ne 0$, there are two solutions to $(ax^2 + bx + c = 0)$ and they are 
+$$ x = {-b \pm \sqrt{b^2-4ac} \over 2a} $$
