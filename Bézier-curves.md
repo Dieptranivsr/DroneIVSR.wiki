@@ -6,7 +6,7 @@
 
 ![Screenshot from 2022-06-03 23-44-56](https://user-images.githubusercontent.com/69444682/171909210-4d55e3fb-2110-4317-a876-bf68e1303c5d.png)
 
-![image](https://user-images.githubusercontent.com/69444682/171909229-1c956b0e-b865-48ad-b48b-012a2c8c902b.png)
+![Screenshot from 2022-06-03 23-47-32](https://user-images.githubusercontent.com/69444682/171909616-4f56a23c-d63a-4090-9ef2-538705668657.png)
 
 Visualisation of the steps of the De Casteljau’s algorithm, t=0.5.
 
