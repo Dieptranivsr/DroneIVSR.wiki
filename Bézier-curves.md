@@ -1,0 +1,17 @@
+## Bézier curves
+
+![Screenshot from 2022-06-03 23-44-20](https://user-images.githubusercontent.com/69444682/171909104-f48957bc-bfed-4db3-94f8-e484d7092403.png)
+
+## De Casteljau’s algorithm
+
+![Screenshot from 2022-06-03 23-44-56](https://user-images.githubusercontent.com/69444682/171909210-4d55e3fb-2110-4317-a876-bf68e1303c5d.png)
+
+![image](https://user-images.githubusercontent.com/69444682/171909229-1c956b0e-b865-48ad-b48b-012a2c8c902b.png)
+
+Visualisation of the steps of the De Casteljau’s algorithm, t=0.5.
+
+![Screenshot from 2022-06-03 23-45-27](https://user-images.githubusercontent.com/69444682/171909306-be39bcf7-bb57-414c-be7d-bad64174b7ef.png)
+
+![image](https://user-images.githubusercontent.com/69444682/171909320-e65e7e33-de25-4e12-b6b3-8f7e4b921a45.png)
+
+Animation of the De Casteljau’s algorithm for a quintic curve (n=5).
