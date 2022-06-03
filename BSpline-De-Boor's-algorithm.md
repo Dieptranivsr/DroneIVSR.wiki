@@ -19,8 +19,24 @@
 
 ![Screenshot from 2022-06-03 23-07-03](https://user-images.githubusercontent.com/69444682/171903562-985ca34b-131f-4a1a-900e-96fdcdbcdec2.png)
 
+![Screenshot from 2022-06-03 23-07-39](https://user-images.githubusercontent.com/69444682/171903799-d97c2d9c-f8d9-47b9-8da0-2dbfdb3affcf.png)
 
+![spiral_B_2](https://user-images.githubusercontent.com/69444682/171903758-ef7db78e-30d8-481a-b7b4-bacdffc88cc8.png)
 
+A cubic B-spline with 16 segments and endpoint interpolation.
 
+## ToDo
 
+1. Implement the De Boor’s algorithm.
+2. Evaluate B-spline for the `simple` dataset. Modify the knot vector and recompute. What changed?
+3. Evaluate B-spline for the `spiral` dataset. Modify the knot vector to `0 0 0 0 1 1 1 1 2 2 2 2 3 3 3 3 4 4 4 4 5 5 5 5`. What changed?
+4. Evaluate B-spline for the `camel` dataset. Move the front leg by changing the x-coordinate of the last control point to `-1.5`. Which segments of the curve have changed? Why?
 
+## NURBS
+
+![Screenshot from 2022-06-03 23-10-13](https://user-images.githubusercontent.com/69444682/171904106-cd831d60-4c45-462a-8ecb-2a1e66d19cb0.png)
+
+```python
+matrix[:,0] *= matrix[:,2]
+matrix[:,0] /= matrix[:,2]
+```
