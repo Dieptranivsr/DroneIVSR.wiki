@@ -28,4 +28,7 @@ Setting `a = 0.25, b = 0.75` gives Chaikin. The following example uses `a = 0.1,
 
 Unlike corner cutting, the four-point scheme is interpolatory.
 
+![Screenshot from 2022-06-04 00-35-50](https://user-images.githubusercontent.com/69444682/171917023-17caa095-7421-4204-a3bf-836604ec66e1.png)
+
+![four-point](https://user-images.githubusercontent.com/69444682/171917008-6244a7de-86bf-45f5-8f6c-7b5dc9854363.gif)
 
