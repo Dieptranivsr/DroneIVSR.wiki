@@ -12,6 +12,7 @@
         1. [px4_fas_planner](https://github.com/Dieptranivsr/DroneIVSR/wiki/Change-code-of-Fast-Planner) 
         1. [B_Spline](https://github.com/Dieptranivsr/DroneIVSR/wiki/B_Spline)
            1. [Bézier curves](https://github.com/Dieptranivsr/DroneIVSR/wiki/B%C3%A9zier-curves)
+           1. [Bézier splines](https://github.com/Dieptranivsr/DroneIVSR/wiki/B%C3%A9zier-splines)
            1. [BSpline De Boor's algorithm](https://github.com/Dieptranivsr/DroneIVSR/wiki/BSpline-De-Boor's-algorithm)
     1. [vinsmono](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-VINSMONO)
     1. [TOEIC](https://github.com/Dieptranivsr/DroneIVSR/wiki/TOEIC)
