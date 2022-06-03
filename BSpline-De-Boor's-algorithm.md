@@ -13,5 +13,14 @@
 
 ![Screenshot from 2022-06-03 23-04-50](https://user-images.githubusercontent.com/69444682/171903298-c12833ea-0a02-4b54-a8b5-3c442f607e8f.png)
 
+## De Boor's algorithm
+
+![Screenshot from 2022-06-03 23-06-16](https://user-images.githubusercontent.com/69444682/171903488-604b71a7-d647-4d0f-8fe1-b4ceff0446c6.png)
+
+![Screenshot from 2022-06-03 23-07-03](https://user-images.githubusercontent.com/69444682/171903562-985ca34b-131f-4a1a-900e-96fdcdbcdec2.png)
+
+
+
+
 
 
