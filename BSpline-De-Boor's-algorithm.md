@@ -40,3 +40,9 @@ A cubic B-spline with 16 segments and endpoint interpolation.
 matrix[:,0] *= matrix[:,2]
 matrix[:,0] /= matrix[:,2]
 ```
+
+## Resources
+* [B-spline](https://en.wikipedia.org/wiki/B-spline) and [De Boor’s algorithm](https://en.wikipedia.org/wiki/De_Boor's_algorithm)
+* [1.4.2 B-spline curve](http://web.mit.edu/hyperbook/Patrikalakis-Maekawa-Cho/node17.html) and [1.4.3 Algorithms for B-spline curves](http://web.mit.edu/hyperbook/Patrikalakis-Maekawa-Cho/node18.html), online chapters from the book Shape Interrogation for Computer Aided Design and Manufacturing by N. Patrikalakis, T. Maekawa & W. Cho
+* [NURBS](https://en.wikipedia.org/wiki/Non-uniform_rational_B-spline) on wikipedia (includes the circle example)
+* [homepage of Prof. de Boor](http://pages.cs.wisc.edu/~deboor/)
