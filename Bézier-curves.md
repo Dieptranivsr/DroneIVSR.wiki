@@ -12,6 +12,6 @@ Visualisation of the steps of the De Casteljau’s algorithm, t=0.5.
 
 ![Screenshot from 2022-06-03 23-45-27](https://user-images.githubusercontent.com/69444682/171909306-be39bcf7-bb57-414c-be7d-bad64174b7ef.png)
 
-![image](https://user-images.githubusercontent.com/69444682/171909320-e65e7e33-de25-4e12-b6b3-8f7e4b921a45.png)
+![BezierCurve](https://user-images.githubusercontent.com/69444682/171909475-09626526-6da4-49a0-9967-294973404b21.gif)
 
 Animation of the De Casteljau’s algorithm for a quintic curve (n=5).
