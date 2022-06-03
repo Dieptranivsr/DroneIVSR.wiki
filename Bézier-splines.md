@@ -22,3 +22,18 @@ Informally, spline is a collection of curves connected with some degree of smoot
 
 ![Screenshot from 2022-06-04 00-04-17](https://user-images.githubusercontent.com/69444682/171912110-aa836418-85ab-44f6-9a46-dac40c3a2ddc.png)
 
+![Screenshot from 2022-06-04 00-05-40](https://user-images.githubusercontent.com/69444682/171912319-6b7ac2ea-7a32-4a01-807b-8f25a1b07cce.png)
+
+![Screenshot from 2022-06-04 00-05-01](https://user-images.githubusercontent.com/69444682/171912280-30d2c312-a674-4fc7-a7e6-5bf5b72f089c.png)
+
+![image](https://user-images.githubusercontent.com/69444682/171912370-0bef3fc9-d054-4be2-8782-518f9b1f2334.png)
+
+![Screenshot from 2022-06-04 00-07-06](https://user-images.githubusercontent.com/69444682/171912543-254a5206-cc42-47ff-beb8-76c72ead5c93.png)
+
+![Screenshot from 2022-06-04 00-06-56](https://user-images.githubusercontent.com/69444682/171912535-be3633fe-361f-458e-992e-e739a0796413.png)
+
+
+
+
+
+
