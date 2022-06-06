@@ -5,3 +5,5 @@
 > However, we do have a similar set of cushions available.
 
 > Why is the staircase off-limits?
+
+> That's not an issue.
