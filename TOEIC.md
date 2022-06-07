@@ -9,3 +9,6 @@
 > That's not an issue.
 
 > it seems like something's mistaken here
+
+> Certainly. What did you want to talk about?
+> Have you looked at the manual yet? It's nearly eighty pages. People can't be expected to understand all of that.
