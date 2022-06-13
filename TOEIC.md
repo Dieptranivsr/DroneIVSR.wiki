@@ -14,3 +14,5 @@
 > * Have you looked at the manual yet? It's nearly eighty pages. People can't be expected to understand all of that.
 
 > * Be a part of it. There's no better way to let us what you think.
+
+> * It just doesn't look professional in its current state.
