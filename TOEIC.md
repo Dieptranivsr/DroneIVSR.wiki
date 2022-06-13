@@ -16,3 +16,5 @@
 > * Be a part of it. There's no better way to let us what you think.
 
 > * It just doesn't look professional in its current state.
+
+> * I'll invite Mr. Kott to say a few words in a moment.
