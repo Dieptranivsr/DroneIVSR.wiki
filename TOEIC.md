@@ -13,4 +13,4 @@
 > * Certainly. What did you want to talk about?
 > * Have you looked at the manual yet? It's nearly eighty pages. People can't be expected to understand all of that.
 
-> * There's no better way to let us what you think.
+> * Be a part of it. There's no better way to let us what you think.
