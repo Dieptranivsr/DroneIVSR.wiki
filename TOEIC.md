@@ -18,3 +18,5 @@
 > * It just doesn't look professional in its current state.
 
 > * I'll invite Mr. Kott to say a few words in a moment.
+
+> * It's important to take detailed notes so you'll be able to refer to them later.
