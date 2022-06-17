@@ -1,3 +1,4 @@
+```shell
 [ WARN] [1655457473.021495790, 241.460000000]: [Traj server]: ready.
 [ WARN] [1655457473.022190356, 241.460000000]: GF: timeout, retries left 2
 [ WARN] [1655457473.022258615, 241.460000000]: WP: timeout, retries left 2
@@ -580,3 +581,4 @@ Traceback (most recent call last):
     raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
 rospy.exceptions.ROSInterruptException: ROS shutdown request
 [sitl-4] killing on exit
+```
