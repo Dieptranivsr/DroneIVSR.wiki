@@ -20,3 +20,5 @@
 > * I'll invite Mr. Kott to say a few words in a moment.
 
 > * It's important to take detailed notes so you'll be able to refer to them later.
+
+> this will be allocated on a first-come, first-served basis
