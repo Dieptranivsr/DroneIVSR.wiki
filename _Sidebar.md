@@ -10,6 +10,7 @@
     1. [Fast Planner](#fast-planner)
         1. [getKinoTraj]()
         1. [px4_fas_planner](https://github.com/Dieptranivsr/DroneIVSR/wiki/Change-code-of-Fast-Planner) 
+        1. [Flightmare](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-Flightmare-on-ROS)
         1. [B_Spline](https://github.com/Dieptranivsr/DroneIVSR/wiki/B_Spline)
            1. [Bézier curves](https://github.com/Dieptranivsr/DroneIVSR/wiki/B%C3%A9zier-curves)
            1. [Bézier splines](https://github.com/Dieptranivsr/DroneIVSR/wiki/B%C3%A9zier-splines)
