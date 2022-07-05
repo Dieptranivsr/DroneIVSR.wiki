@@ -36,7 +36,7 @@ cd protobuf
 git checkout v3.0.0
 ```
 6.2) Apply below patch to file `/<source_root>/protobuf/autogen.sh`
-```shell
+```diff
 --- a/autogen.sh
 +++ b/autogen.sh
 @@ -30,11 +30,16 @@ fi
