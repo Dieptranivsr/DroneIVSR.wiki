@@ -117,8 +117,8 @@ $ catkin config --init --mkdirs --extend /opt/ros/$ROS_DISTRO --merge-devel --cm
 $ cd ~ / catkin_ws / src
 $ git clone https://github.com/uzh-rpg/flightmare.git
 ```
-9. Copy the dependencies:
-```sh
+9. Clone dependencies:
+```shell
 repositories:
   catkin_simple:
     type: git
@@ -148,4 +148,20 @@ repositories:
     type: git
     url: https://github.com/uzh-rpg/rpg_quadrotor_control.git
     version: master
+```
+10. Build workspace
+```shell
+$ catkin_make
+```
+11. Add sourcing of your catkin workspace and FLIGHTMARE_PATH environment variable to your .bashrc file
+```shell
+echo "source ~ / catkin_ws / devel / setup.bash" >> ~ / .bashrc
+echo "export FLIGHTMARE_PATH = ~ / catkin_ws / src / flightmare" >> ~ / .bashrc
+source ~ / .bashrc
+```
+12. Download Flightmare Unity Binary
+Download the Flightmare Unity Binary RPG_Flightmare.tar.xz for rendering from the [Releases](https://github.com/uzh-rpg/flightmare/releases) and extract it into the /path/to/flightmare/flightrender.
+13. You can run the launch file:
+```shell
+$ roslaunch flightros rotors_gazebo.launch
 ```
