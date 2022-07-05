@@ -105,3 +105,47 @@ $ sudo make install
 $ export LD_LIBRARY_PATH=/usr/local/lib
 $ protoc --version
 ```
+7. Create the workspace below
+```shell
+$ cd
+$ mkdir -p catkin_ws/src
+$ cd catkin_ws
+$ catkin config --init --mkdirs --extend /opt/ros/$ROS_DISTRO --merge-devel --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
+8. Copy the Flightmare source code
+```shell
+$ cd ~ / catkin_ws / src
+$ git clone https://github.com/uzh-rpg/flightmare.git
+```
+9. Copy the dependencies:
+```sh
+repositories:
+  catkin_simple:
+    type: git
+    url: https://github.com/catkin/catkin_simple.git
+    version: master
+  eigen_catkin:
+    type: git
+    url: https://github.com/ethz-asl/eigen_catkin.git
+    version: master
+  mav_comm:
+    type: git
+    url: https://github.com/ethz-asl/mav_comm.git
+    version: master
+  rotors_simulator:
+    type: git
+    url: https://github.com/ethz-asl/rotors_simulator.git
+    version: master
+  rpg_quadrotor_common:
+    type: git
+    url: https://github.com/uzh-rpg/rpg_quadrotor_common.git
+    version: master
+  rpg_single_board_io:
+    type: git
+    url: https://github.com/uzh-rpg/rpg_single_board_io.git
+    version: master
+  rpg_quadrotor_control:
+    type: git
+    url: https://github.com/uzh-rpg/rpg_quadrotor_control.git
+    version: master
+```
