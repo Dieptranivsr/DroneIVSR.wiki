@@ -66,7 +66,7 @@ set -ex
 ./configure
 ```
 6.4) Apply below patch to file `/<source_root>/protobuf/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h`
-```shell
+```diff
 --- a/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h
 +++ b/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h
 @@ -127,7 +127,23 @@ inline Atomic64 NoBarrier_CompareAndSwap(volatile Atomic64* ptr,
