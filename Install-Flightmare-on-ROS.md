@@ -22,4 +22,13 @@ $ sudo pip install catkin-tools
 ```shell
 $ protoc--version
 ```
+OR build Protobuf from Source
+6.1) Clone the protobuf repository and checkout the correct version
+```shell
+cd /<source_root>/
+git clone https://github.com/protocolbuffers/protobuf.git
+cd protobuf
+git checkout v3.0.0
+```
+6.2) Apply below patch to file `/<source_root>/protobuf/autogen.sh`
 
