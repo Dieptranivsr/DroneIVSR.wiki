@@ -160,6 +160,7 @@ echo "export FLIGHTMARE_PATH = ~ / catkin_ws / src / flightmare" >> ~ / .bashrc
 source ~ / .bashrc
 ```
 12. Download Flightmare Unity Binary
+
 Download the Flightmare Unity Binary RPG_Flightmare.tar.xz for rendering from the [Releases](https://github.com/uzh-rpg/flightmare/releases) and extract it into the /path/to/flightmare/flightrender.
 13. You can run the launch file:
 ```shell
