@@ -155,13 +155,14 @@ $ catkin_make
 ```
 11. Add sourcing of your catkin workspace and FLIGHTMARE_PATH environment variable to your .bashrc file
 ```shell
-echo "source ~ / catkin_ws / devel / setup.bash" >> ~ / .bashrc
-echo "export FLIGHTMARE_PATH = ~ / catkin_ws / src / flightmare" >> ~ / .bashrc
-source ~ / .bashrc
+echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+echo "export FLIGHTMARE_PATH=~/catkin_ws/src/flightmare" >> ~/.bashrc
+source ~/.bashrc
 ```
 12. Download Flightmare Unity Binary
 
 Download the Flightmare Unity Binary RPG_Flightmare.tar.xz for rendering from the [Releases](https://github.com/uzh-rpg/flightmare/releases) and extract it into the /path/to/flightmare/flightrender.
+
 13. You can run the launch file:
 ```shell
 $ roslaunch flightros rotors_gazebo.launch
