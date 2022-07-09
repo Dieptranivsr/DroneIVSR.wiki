@@ -29,3 +29,35 @@
 ![Screenshot from 2022-05-31 23-21-04](https://user-images.githubusercontent.com/69444682/171223950-9036fe0c-304a-4774-b563-4b2dfc0fe3b1.png)
 ![Screenshot from 2022-05-31 23-21-11](https://user-images.githubusercontent.com/69444682/171223972-b0b27994-bcc4-4dc5-987f-303fc702bc3a.png)
 ![Screenshot from 2022-05-31 23-21-33](https://user-images.githubusercontent.com/69444682/171223991-9d68be90-ec9e-4e8a-9426-1f8db6cb1776.png)
+
+```c#
+using UnityEngine;
+using UnityEngine.PostProcessing;
+
+namespace UnityEditor.PostProcessing
+{
+    [CustomPropertyDrawer(typeof(UnityEngine.PostProcessing.MinAttribute))]
+    sealed class MinDrawer : PropertyDrawer
+    {
+        public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+        {
+            UnityEngine.PostProcessing.MinAttribute attribute = (UnityEngine.PostProcessing.MinAttribute)base.attribute;
+
+            if (property.propertyType == SerializedPropertyType.Integer)
+            {
+                int v = EditorGUI.IntField(position, label, property.intValue);
+                property.intValue = (int)Mathf.Max(v, attribute.min);
+            }
+            else if (property.propertyType == SerializedPropertyType.Float)
+            {
+                float v = EditorGUI.FloatField(position, label, property.floatValue);
+                property.floatValue = Mathf.Max(v, attribute.min);
+            }
+            else
+            {
+                EditorGUI.LabelField(position, label.text, "Use Min with float or int.");
+            }
+        }
+    }
+}
+```
