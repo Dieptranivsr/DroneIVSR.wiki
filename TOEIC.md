@@ -22,3 +22,5 @@
 > * It's important to take detailed notes so you'll be able to refer to them later.
 
 > this will be allocated on a first-come, first-served basis
+
+> If you observe carefully
