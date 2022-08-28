@@ -37,7 +37,7 @@ $ ./setup.sh
 
 Change source code 
 ================= 
-(version Dieptranivsr)
+:man_technologist: (version Dieptranivsr) :man_technologist:
 - Step1. Instead of FastPlanner folder as your folder respectively
 - Step2. Instead of px4_fast_planner folder as your folder respectively (can be ignored model folder)
 
