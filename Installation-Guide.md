@@ -35,14 +35,15 @@ Fix bug
 
 > libcurl: (51) SSL: no alternative certificate subject name matches target host name `api.ignitionfuel.org`
 
-Open `~/.ignition/fuel/config.yaml`, replace
-```
+| --- | 
+| Open `~/.ignition/fuel/config.yaml`, replace|
+|```
     api.ignitionfuel.org
-```
-with
-```
+```|
+| with |
+| ```
     fuel.ignitionrobotics.org
-```
+``` |
 
 ### :lady_beetle: Error2: 
 > Don't run PX4 + Gazebo simulation
