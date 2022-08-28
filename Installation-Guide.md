@@ -4,12 +4,16 @@
 
 ### Installation
 - Clone this package into your ~/catkin_ws/src
+```
 $ cd ~/catkin_ws/src
 $ git clone https://github.com/mzahana/px4_fast_planner.git
+```
 
 - setup all dependencies as follows
+```
 $ cd ~/catkin_ws/src/px4_fast_planner/install
 $ ./setup.sh
+```
 
 ### Change source code (version Dieptranivsr)
 - Step1. Instead of FastPlanner folder as your folder respectively
