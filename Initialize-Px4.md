@@ -1,6 +1,7 @@
 ##########################################################
 #####################  FULL PLAN  #####################
 
+```
 $ roslaunch mavros px4.launch fcu_url:="/dev/ttyTHS1:921600"
 
 $ rostopic echo /mavros/local_position/pose
@@ -16,6 +17,7 @@ DucAnh
 $ rosservice call /land "data: false" 
 
 $ roslaunch geometric_controller mav_trajectory_track_circle.launch init_pos_z:=2
+```
 
 ##########################################################
 #####################  FULL KINO PLAN  #####################
