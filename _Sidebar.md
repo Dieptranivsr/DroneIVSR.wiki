@@ -16,6 +16,7 @@
            1. [Bézier splines](https://github.com/Dieptranivsr/DroneIVSR/wiki/B%C3%A9zier-splines)
            1. [BSpline De Boor's algorithm](https://github.com/Dieptranivsr/DroneIVSR/wiki/BSpline-De-Boor's-algorithm)
            1. [Subdivision Curves](https://github.com/Dieptranivsr/DroneIVSR/wiki/Subdivision-Curves)
+    1. [Record](https://github.com/Dieptranivsr/DroneIVSR/wiki/Initialize-Px4)
     1. [vinsmono](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-VINSMONO)
     1. [TOEIC](https://github.com/Dieptranivsr/DroneIVSR/wiki/TOEIC)
     1. [Depth image Convert 16UC1 to 32FC1](https://github.com/Dieptranivsr/DroneIVSR/wiki/Depth-image-Convert-16UC1-to-32FC1)
