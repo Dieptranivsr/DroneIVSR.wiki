@@ -1,12 +1,5 @@
-Installation Guide
-> * Requirements
-> * Installation
-> * Fix bug
-> * Change source code
-> * Simulation
-
 <details>
-<summary><b>Table of Contents :point_left:</b></summary>
+<summary><b>Installation Guide :point_left:</b></summary>
 <!-- MarkdownTOC -->
 
 1. [x] [Requirements](#install-gstreamer)
