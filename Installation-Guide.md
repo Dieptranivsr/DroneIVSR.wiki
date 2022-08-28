@@ -30,7 +30,7 @@ $ ./setup.sh
 
 Fix bug
 =================
-### Error1: 
+### :lady_beetle: Error1: 
 > [Err] [REST.cc:205] Error in REST request
 
 > libcurl: (51) SSL: no alternative certificate subject name matches target host name `api.ignitionfuel.org`
@@ -44,7 +44,7 @@ with
     fuel.ignitionrobotics.org
 ```
 
-### Error2: 
+### :lady_beetle: Error2: 
 
 Change source code 
 ================= 
