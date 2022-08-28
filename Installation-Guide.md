@@ -13,6 +13,7 @@ Install Gstreamer
 ================= 
 - Ubuntu 18.04
 - ROS melodic
+- Don't build OpenCV from Source
 
 Installation
 ================= 
