@@ -28,6 +28,21 @@ $ cd ~/catkin_ws/src/px4_fast_planner/install
 $ ./setup.sh
 ```
 
+Fix bug
+=================
+## Error1: libcurl: (51) SSL: no alternative certificate subject name matches target host name 'api.ignitionfuel.org'
+> [Err] [REST.cc:205] Error in REST request
+> libcurl: (51) SSL: no alternative certificate subject name matches target host name ‘api.ignitionfuel.org’
+
+Open `~/.ignition/fuel/config.yaml', replace
+```
+api.ignitionfuel.org
+```
+with
+```
+fuel.ignitionrobotics.org
+```
+
 Change source code 
 ================= 
 :man_technologist: (version Dieptranivsr) :man_technologist:
