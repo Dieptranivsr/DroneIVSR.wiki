@@ -5,6 +5,18 @@ Installation Guide
 > * Change source code
 > * Simulation
 
+<details>
+<summary><b>Table of Contents :point_left:</b></summary>
+<!-- MarkdownTOC -->
+
+1. [x] [Requirements](#install-gstreamer)
+1. [x] [Installation](#installation)
+1. [x] [Fix bug](#using-gstreamer)
+1. [x] [Change source code](#live-streaming)
+1. [x] [Simulation](#generate-a-gstreamer-pipeline-diagram)
+</details>
+
+
 ## Requirements
 - Ubuntu 18.04
 - ROS melodic
