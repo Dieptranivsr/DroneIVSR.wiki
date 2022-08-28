@@ -30,8 +30,9 @@ $ ./setup.sh
 
 Fix bug
 =================
-## Error1: libcurl: (51) SSL: no alternative certificate subject name matches target host name 'api.ignitionfuel.org'
+## Error1: libcurl: (51) SSL: no alternative certificate subject name matches target host name `api.ignitionfuel.org`
 > [Err] [REST.cc:205] Error in REST request
+
 > libcurl: (51) SSL: no alternative certificate subject name matches target host name ‘api.ignitionfuel.org’
 
 Open `~/.ignition/fuel/config.yaml', replace
