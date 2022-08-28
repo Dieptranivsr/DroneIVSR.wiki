@@ -36,12 +36,13 @@ $ cd ~/catkin_ws/src/px4_fast_planner/install
 $ ./setup.sh
 ```
 
-Change source code (version Dieptranivsr)
+Change source code 
 ================= 
+(version Dieptranivsr)
 - Step1. Instead of FastPlanner folder as your folder respectively
 - Step2. Instead of px4_fast_planner folder as your folder respectively (can be ignored model folder)
 
-Running in Simulation
+Simulation
 ================= 
 ```
 $ roslaunch px4_fast_planner px4_fast_planner.launch
