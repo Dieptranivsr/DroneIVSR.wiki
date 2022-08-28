@@ -11,11 +11,10 @@ Installation Guide
 
 1. [x] [Requirements](#install-gstreamer)
 1. [x] [Installation](#installation)
-1. [x] [Fix bug](#using-gstreamer)
-1. [x] [Change source code](#live-streaming)
-1. [x] [Simulation](#generate-a-gstreamer-pipeline-diagram)
+1. [x] [Fix bug](#fix-bug)
+1. [x] [Change source code](#change-source-code)
+1. [x] [Simulation](#simulation)
 </details>
-
 
 Install Gstreamer
 ================= 
