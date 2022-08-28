@@ -49,7 +49,7 @@ with
 
 Easy way: Change outdoor_village.world to empty.world
 
-Search empty.world in `home` folder. Copy && Paste. Finally, replace `world` directory in {$px4_fast_planner}/mavros.launch file
+Search empty.world in `home` folder. Copy && Paste. Finally, replace `world_file_directory_link` in {$px4_fast_planner}/mavros.launch file
 
 Change source code 
 ================= 
