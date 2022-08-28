@@ -17,7 +17,8 @@ Installation Guide
 </details>
 
 
-## Requirements
+## Install Gstreamer
+================= 
 - Ubuntu 18.04
 - ROS melodic
 
