@@ -17,12 +17,12 @@ Installation Guide
 </details>
 
 
-## Install Gstreamer
+Install Gstreamer
 ================= 
 - Ubuntu 18.04
 - ROS melodic
 
-## Installation
+Installation
 ================= 
 - Clone this package into your ~/catkin_ws/src
 ```
@@ -36,12 +36,12 @@ $ cd ~/catkin_ws/src/px4_fast_planner/install
 $ ./setup.sh
 ```
 
-## Change source code (version Dieptranivsr)
+Change source code (version Dieptranivsr)
 ================= 
 - Step1. Instead of FastPlanner folder as your folder respectively
 - Step2. Instead of px4_fast_planner folder as your folder respectively (can be ignored model folder)
 
-## Running in Simulation
+Running in Simulation
 ================= 
 ```
 $ roslaunch px4_fast_planner px4_fast_planner.launch
