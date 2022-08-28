@@ -45,6 +45,7 @@ with
 ```
 
 ### :lady_beetle: Error2: 
+> Don't run PX4 + Gazebo simulation
 > Change map (world file) in simulation 
 
 Easy way: Change outdoor_village.world to empty.world
