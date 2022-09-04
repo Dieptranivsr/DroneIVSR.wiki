@@ -24,3 +24,7 @@
 > this will be allocated on a first-come, first-served basis
 
 > If you observe carefully
+
+> Programs, services, texts, images, and so forth, are all files. Input and output devices, and generally all devices, are considered to be files, according to the system.
+
+> In order to manage all those files in an orderly fashion, man likes to think of them in an ordered tree-like structure on the hard disk, as we know from MS-DOS (Disk Operating System) for instance.
