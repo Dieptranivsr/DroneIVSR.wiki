@@ -29,6 +29,10 @@ $ cd ~/catkin_ws/src/px4_fast_planner/install
 $ ./setup.sh
 ```
 
+Add Diep'source code
+================= 
+Replace `fast_planner` folder and `px4_fast_planner` folder (except `px4_fast_planner/model`)
+
 Fix bug
 =================
 ### :lady_beetle: Error1: 
