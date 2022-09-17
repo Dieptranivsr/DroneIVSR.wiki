@@ -29,10 +29,6 @@ $ cd ~/catkin_ws/src/px4_fast_planner/install
 $ ./setup.sh
 ```
 
-Add Diep'source code
-================= 
-Replace `fast_planner` folder and `px4_fast_planner` folder (except `px4_fast_planner/model`)
-
 Fix bug
 =================
 ### :lady_beetle: Error1: 
@@ -60,8 +56,11 @@ Search empty.world in `home` folder. Copy && Paste. Finally, replace `world_file
 ```
         <arg name="world" default="$(find px4_fast_planner)/worlds/empty.world"/>
 ```
-Change source code 
+
+
+Add Diep'source code
 ================= 
+Replace `fast_planner` folder and `px4_fast_planner` folder (except `px4_fast_planner/model`)
 :man_technologist: (version Dieptranivsr) :man_technologist:
 - Step1. Instead of FastPlanner folder as your folder respectively
 - Step2. Instead of px4_fast_planner folder as your folder respectively (can be ignored model folder)
