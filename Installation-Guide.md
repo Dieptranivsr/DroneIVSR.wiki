@@ -62,8 +62,8 @@ Add Diep'source code
 ================= 
 Replace `fast_planner` folder and `px4_fast_planner` folder (except `px4_fast_planner/model`)
 :man_technologist: (version Dieptranivsr) :man_technologist:
-- Step1. Instead of FastPlanner folder as your folder respectively
-- Step2. Instead of px4_fast_planner folder as your folder respectively (can be ignored model folder)
+- Step1. Replace FastPlanner folder as your folder respectively
+- Step2. Replace of px4_fast_planner folder as your folder respectively (can be ignored model folder)
 
 Simulation
 ================= 
