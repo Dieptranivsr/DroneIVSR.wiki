@@ -86,3 +86,11 @@ pose:
     z: 0.0
     w: 1.0"
 ```
+
+Run Flightmare Simulation
+```
+$ cd ${Flightmare_Workspace}
+$ source devel/setup.bash
+$ roslaunch flightros rotors_gazebo.launch 
+$ roslaunch px4_fast_planner flm_planner.launch 
+```
