@@ -30,3 +30,5 @@
 > In order to manage all those files in an orderly fashion, man likes to think of them in an ordered tree-like structure on the hard disk, as we know from MS-DOS (Disk Operating System) for instance.
 
 > There are two main reasons why the map type can be valuable to C++ developers
+
+> Last but not least, these methods differ in the return information they provide.
