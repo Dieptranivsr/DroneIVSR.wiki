@@ -1,4 +1,4 @@
-```
+```shell
 $ git config --global credential.helper store
 $ git init -b main
 or $ git init && git symbolic-ref HEAD refs/heads/main
@@ -6,7 +6,7 @@ $ git add *
 $ git commit -m "any comments"
 ```
 
-```
+```shell
 $ git remote add origin URL eg: https://github.com/Dieptranivsr/commonapi_someip_example.git
 $ git remote -v
 $ git push origin main
@@ -14,7 +14,7 @@ $ git push origin main
 
 This is an example of what the .gitignore file could look like:
 
-```
+```shell
 # Ignore Mac system files
 .DS_store
 
