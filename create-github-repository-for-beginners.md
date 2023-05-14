@@ -40,7 +40,7 @@ $ ssh-keygen -t ed25519 -C "your_email@example.com"
 
 > When you're prompted to "Enter a file in which to save the key", you can press Enter to accept the default file location.
 
-### Create and upload a local repository
+## Create and upload a local repository
 ```
 $ git init -b main
 or $ git init && git symbolic-ref HEAD refs/heads/main
