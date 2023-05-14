@@ -3,6 +3,19 @@
 > My two assumptions for this are that you have Windows 10/11 and WSL already installed.
 > The terminal commands used are based off of Ubuntu/Debian based Linux distributions.
 
+### Git Config
+>> Git should come pre-installed on most, if not all of the WSL Linux distributions. To ensure you have the latest version, use the following command in an Ubuntu or Debian based distro:
+>> sudo apt install git
+#### Name
+>> To set up your Git config file, open a WSL command line and set your name with this command (replacing "Your Name" with your preferred username):
+>> git config --global user.name "Your Name"
+#### Email
+>> Set your email with this command (replacing "[youremail@domain.com](mailto:youremail@domain.com)" with the email you prefer):
+>> git config --global user.email "youremail@domain.com"
+#### Username
+>> And finally, add your GitHub username to link it to git (case sensitive!):
+>> git config --global user.username "GitHub username"
+
 ```shell
 $ git config --global credential.helper store
 $ git init -b main
