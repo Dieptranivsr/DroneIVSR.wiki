@@ -1,9 +1,8 @@
 
-> My two assumptions
-
-> My two assumptions
-
-> My two assumptions
+1. [Configure Git in WSL](#configure-git-in-wsl)
+2. [Generate a new SSH key](#configuration)
+3. [Add a new SSH key to your GitHub account](#code-of-conduct)
+4. [Create and upload a local repository](#filing-issues)
 
 ## Configure Git in WSL
 
