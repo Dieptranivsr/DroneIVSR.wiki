@@ -1,3 +1,8 @@
+## Configuring Git in WSL
+### Requirements
+> My two assumptions for this are that you have Windows 10/11 and WSL already installed.
+> The terminal commands used are based off of Ubuntu/Debian based Linux distributions.
+
 ```shell
 $ git config --global credential.helper store
 $ git init -b main
