@@ -5,19 +5,29 @@
 
 ### Git Config
 >> Git should come pre-installed on most, if not all of the WSL Linux distributions. To ensure you have the latest version, use the following command in an Ubuntu or Debian based distro:
->> sudo apt install git
+```shell
+$ sudo apt install git
+```
 #### Name
 >> To set up your Git config file, open a WSL command line and set your name with this command (replacing "Your Name" with your preferred username):
->> git config --global user.name "Your Name"
+```shell
+git config --global user.name "Your Name"
+```
 #### Email
 >> Set your email with this command (replacing "[youremail@domain.com](mailto:youremail@domain.com)" with the email you prefer):
->> git config --global user.email "youremail@domain.com"
+```shell
+git config --global user.email "youremail@domain.com"
+```
 #### Username
 >> And finally, add your GitHub username to link it to git (case sensitive!):
->> git config --global user.username "GitHub username"
-
+```shell
+git config --global user.username "GitHub username"
+```
+#### Credentials
 ```shell
 $ git config --global credential.helper store
+```
+```
 $ git init -b main
 or $ git init && git symbolic-ref HEAD refs/heads/main
 $ git add *
