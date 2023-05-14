@@ -27,6 +27,19 @@ git config --global user.username "GitHub username"
 ```shell
 $ git config --global credential.helper store
 ```
+
+### Generating a new SSH key
+> You can generate a new SSH key on your local machine. After you generate the key, you can add the key to your account on GitHub.com to enable authentication for Git operations over SSH.
+
+> Open Git Bash
+
+> Paste the text below, substituting in your GitHub email address
+```shell
+$ ssh-keygen -t ed25519 -C "your_email@example.com"
+```
+
+> When you're prompted to "Enter a file in which to save the key", you can press Enter to accept the default file location.
+
 ```
 $ git init -b main
 or $ git init && git symbolic-ref HEAD refs/heads/main
