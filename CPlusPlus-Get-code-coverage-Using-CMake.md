@@ -1,3 +1,13 @@
+<details>
+<summary><b>Table of Contents :point_left:</b></summary>
+<!-- MarkdownTOC -->
+
+1. [x] [Displays an indented directory tree](#displays-an-indented-directory-tree)
+1. [x] [Script could be run to get Code Coverage report](#script-could-be-run-to-get-code-coverage-report)
+   1. [x] [Capture from Webcam](#Capture-from-webcam)
+   1. [ ] [RTSP Streaming ERROR Updating](#RTSP-Streaming-ERROR-Updating)
+</details>
+
 ## Displays an indented directory tree
 ```
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 2
@@ -105,7 +115,7 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 3
 20 directories, 42 files
 ```
 
-##Script could be run to get Code Coverage report
+## Script could be run to get Code Coverage report
 ```bash
 #!/bin/bash
 
