@@ -10,6 +10,13 @@
    1. [ ] [Unittest of Unittest Project](#unittest-of-unittest-project)
 </details>
 
+## Code Coverage Report
+
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/585ff2ab-c837-4161-8dc0-1304402a8d7c)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/30ce4bf1-2db7-4c07-9968-d7f76998b142)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/6ae83025-6e58-44d0-8973-e6e3aa1e92a9)
+
+
 ## Displays an indented directory tree
 ```
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 4
