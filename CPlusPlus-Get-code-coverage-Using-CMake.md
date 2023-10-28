@@ -10,6 +10,28 @@
 
 ## Displays an indented directory tree
 ```
+dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 4
+.
+├── CMakeLists.txt
+├── README.md
+├── src
+│   ├── CMakeLists.txt
+│   ├── main.cpp
+│   └── manager
+│       ├── multiply.cpp
+│       └── multiply.h
+└── unittests
+    ├── CMakeLists.txt
+    └── tests
+        ├── main.cpp
+        └── manager
+            └── ManagerTestSuite.cpp
+
+5 directories, 9 files
+```
+
+
+```
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 2
 .
 ├── CMakeLists.txt
