@@ -147,3 +147,52 @@ if [ $? -eq 0 ]; then
     exit 0
 fi
 ```
+
+UnittestProject/CMakeLists.txt
+```txt
+cmake_policy(SET CMP0048 NEW)
+
+project(test_project)
+
+cmake_minimum_required(VERSION 3.20)
+
+set(CMAKE_CXX_STANDARD 17)
+
+include(GNUInstallDirs)
+
+find_package(GTest REQUIRED)
+
+if (${BUILD_UT} MATCHES "On")
+    message (STATUS "Building test_project unittest")
+    find_library(GCOV_LIB NAMES gcov)
+    link_libraries(${GCOV_LIB})
+    #find_library(GCOV_LIBRARY NAMES gcov)
+    #link_libraries(${GCOV_LIBRARY})
+    add_compile_options(-fprofile-arcs)
+    add_compile_options(-ftest-coverage)
+    add_compile_options(-DBUILD_UT)
+    add_subdirectory(unittests)
+else()
+    message (STATUS "Building test_project release/debug")
+    add_subdirectory(src)
+    add_subdirectory(unittests)
+endif()
+
+option(ENABLE_CODE_COVERAGE "Enable Code Coverage Flags" FALSE)
+
+set(CODE_COVERAGE_CXXFLAGS "-g;O0;-ftest-coverage;-fprofile-arcs;-fprofile-abs-path;-nopipe;" CACHE STRING "Code coverage CXX flags")
+set(CODE_COVERAGE_LDFLAGS "-ftest-coverage;-fprofile-arcs;" CACHE STRING "Code coverage linker flags")
+
+if(ENABLE_CODE_COVERAGE)
+    foreach(_code_coverage_flag IN LISTS CODE_COVERAGE_CXXFLAGS)
+        add_compile_options(${_code_coverage_flag})
+    endforeach()
+    foreach(_code_coverage_flag IN LISTS CODE_COVERAGE_LDFLAGS)
+        add_compile_options(${_code_coverage_flag})
+    endforeach()
+    unset(_code_coverage_flag)
+    message(STATUS "Enabling code coverage on all targets, CXX flags: ${CODE_COVERAGE_CXXFLAGS}, LD flags: ${CODE_COVERAGE_LDFLAGS}")
+endif()
+
+set(CMAKE_COLOR_DIAGNOSTICS TRUE)
+```
