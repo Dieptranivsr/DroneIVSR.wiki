@@ -231,8 +231,72 @@ set_target_properties(test_unittest_bin PROPERTIES
 install(TARGETS test_unittest_bin RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT test_unittest)
 ```
 
+UnittestProject/src/manager/multiply.h
+```c++
+int multiply(int a, int b);
 
+float multiply(float a, float b);
 
+double multiply(double a, double b);
+```
+
+UnittestProject/src/manager/multiply.cpp
+```c++
+#include "multiply.h"
+
+int multiply(int a, int b)
+{
+    return a*b;
+}
+
+float multiply(float a, float b)
+{
+    return a*b;
+}
+
+double multiply(double a, double b)
+{
+    return a*b;
+}
+```
+
+UnittestProject/unittests/tests/main.cpp
+```c++
+#include <gtest/gtest.h>
+
+int main(int argc, char** argv)
+{
+    ::testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+}
+```
+
+UnittestProject/unittests/tests/manager/ManagerTestSuite.cpp
+```c++
+#include <multiply.h>
+#include <gtest/gtest.h>
+
+TEST(MultiplyTests, TestIntegerOne_One)
+{
+    const auto expected = 1;
+    const auto actual = multiply(1, 1);
+    ASSERT_EQ(expected, actual);
+}
+
+TEST(MultiplyTests, TestIntegerZero_Zero)
+{
+    const auto expected = 0;
+    const auto actual = multiply(0, 0);
+    ASSERT_EQ(expected, actual);
+}
+
+TEST(MultiplyTests, TestIntegerZero_One)
+{
+    const auto expected = 0;
+    const auto actual = multiply(0, 1);
+    ASSERT_EQ(actual, expected);
+}
+```
 
 <details>
 <summary><b>Specific directories For Getting Code Coverage Using CMake :point_left:</b></summary>
