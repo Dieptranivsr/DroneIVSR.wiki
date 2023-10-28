@@ -113,7 +113,7 @@ set(CMAKE_COLOR_DIAGNOSTICS TRUE)
 ```
 
 <details>
-<summary><b>Table of Contents :point_left:</b></summary>
+<summary><b>Specific directories For Getting Code Coverage Using CMake :point_left:</b></summary>
 
 ```
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 2
