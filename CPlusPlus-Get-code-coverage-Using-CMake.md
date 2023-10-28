@@ -112,6 +112,128 @@ endif()
 set(CMAKE_COLOR_DIAGNOSTICS TRUE)
 ```
 
+UnittestProject/src/CMakeLists.txt
+```CMake
+cmake_minimum_required(VERSION 3.20)
+
+project(project_src VERSION 1.0.0 LANGUAGES CXX)
+
+set(TEST_BINARY_NAME "test_project" CACHE STRING "test_project")
+
+
+#target_include_directories(test_project_common
+# INTERFACE
+#    manager)
+
+#target_link_libraries(test_project_common
+# INTERFACE
+#    #manager
+#)
+
+FILE(GLOB_RECURSE PRJ_SRCS_LIST
+    ${CMAKE_CURRENT_SOURCE_DIR}/manager/multiply.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/manager/multiply.cpp
+    #${CMAKE_CURRENT_SOURCE_DIR}/manager/file1.cpp
+)
+
+#add_library(test-core-common INTERFACE)
+
+#target_include_directories(test-core-common BEFORE INTERFACE
+#    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}>
+#    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/common/include>
+#)
+
+add_library(test-core OBJECT ${PRJ_SRCS_LIST})
+target_include_directories(test-core BEFORE INTERFACE
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}>
+    #$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/common/include>
+)
+
+# target_link_libraries(test-core PRIVATE
+#     test-core-common
+# )
+
+message (STATUS "Building test_service_app")
+add_executable(test_service_app)
+target_sources(test_service_app PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp
+)
+
+target_link_libraries(test_service_app
+ PUBLIC
+    test-core
+)
+
+target_include_directories(test_service_app
+ PUBLIC
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}>
+    #$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/common/include>
+)
+
+target_compile_options(test_service_app 
+ PUBLIC
+    -Wno-comment
+ PRIVATE
+    -Werror=uninitialized
+    -Werror=return-type
+)
+
+install(TARGETS test_service_app RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT test-service)
+```
+
+UnittestProject/unittests/CMakeLists.txt
+```CMake
+message (STATUS "Building test_unittest_bin")
+
+cmake_policy(SET CMP0048 NEW)
+cmake_minimum_required(VERSION 3.20)
+
+project(project_unittest VERSION 1.0.0 LANGUAGES CXX)
+
+find_package(GTest REQUIRED)
+
+FILE(GLOB_RECURSE PRJ_SRCS_LIST
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/manager/multiply.cpp
+    #${CMAKE_CURRENT_SOURCE_DIR}/../src/file1.cpp
+
+    #${CMAKE_CURRENT_SOURCE_DIR}/common/*.cpp
+    #${CMAKE_CURRENT_SOURCE_DIR}/mocks/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/manager/*.cpp
+    #${CMAKE_CURRENT_SOURCE_DIR}/tests/manager/file1.cpp
+    #${CMAKE_CURRENT_SOURCE_DIR}/manager/file1.cpp
+)
+
+add_executable(test_unittest_bin)
+target_sources(test_unittest_bin PUBLIC
+    ${PRJ_SRCS_LIST}
+)
+
+target_include_directories(test_unittest_bin
+ PUBLIC
+    #$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/common>
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/tests>
+    #$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/../src/common>
+    #$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/../src/common/include>
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/../src/manager>
+)
+
+target_link_libraries(test_unittest_bin
+ PUBLIC
+    GTest::gtest GTest::gtest_main GTest::gmock GTest::gmock_main
+)
+
+set_target_properties(test_unittest_bin PROPERTIES
+    CXX_STANDARD 17
+    OUTPUT_NAME test-unittest
+)
+
+install(TARGETS test_unittest_bin RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT test_unittest)
+```
+
+
+
+
 <details>
 <summary><b>Specific directories For Getting Code Coverage Using CMake :point_left:</b></summary>
 
