@@ -1,3 +1,41 @@
+## Displays an indented directory tree
+```
+dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 2
+.
+├── CMakeLists.txt
+├── README.md
+├── build
+│   ├── CMakeCache.txt
+│   ├── CMakeFiles
+│   ├── Makefile
+│   ├── cmake_install.cmake
+│   ├── final.cov
+│   ├── init.cov
+│   ├── report
+│   ├── run.cov
+│   └── unittests
+├── get_codecoverage_unittest.sh
+├── script
+│   ├── CMakeLists.txt
+│   └── get_codecoverage_unittest.sh
+├── src
+│   ├── CMakeLists.txt
+│   ├── main.cpp
+│   └── manager
+├── test.sh
+├── unittest_cov
+│   └── home
+└── unittests
+    ├── CMakeFiles
+    ├── CMakeLists.txt
+    ├── Makefile
+    ├── cmake_install.cmake
+    └── tests
+
+12 directories, 17 files
+```
+
+
 ```
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 3
 .
@@ -67,7 +105,7 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 3
 20 directories, 42 files
 ```
 
-Script could be run to get Code Coverage report
+##Script could be run to get Code Coverage report
 ```bash
 #!/bin/bash
 
