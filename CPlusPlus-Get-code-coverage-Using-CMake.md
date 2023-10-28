@@ -149,7 +149,7 @@ fi
 ```
 
 UnittestProject/CMakeLists.txt
-```txt
+```CMake
 cmake_policy(SET CMP0048 NEW)
 
 project(test_project)
