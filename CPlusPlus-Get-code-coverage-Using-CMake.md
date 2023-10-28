@@ -1,5 +1,73 @@
+```
+dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 3
+.
+├── CMakeLists.txt
+├── README.md
+├── build
+│   ├── CMakeCache.txt
+│   ├── CMakeFiles
+│   │   ├── 3.25.2
+│   │   ├── CMakeDirectoryInformation.cmake
+│   │   ├── CMakeError.log
+│   │   ├── CMakeOutput.log
+│   │   ├── CMakeScratch
+│   │   ├── Makefile.cmake
+│   │   ├── Makefile2
+│   │   ├── TargetDirectories.txt
+│   │   ├── cmake.check_cache
+│   │   ├── pkgRedirects
+│   │   └── progress.marks
+│   ├── Makefile
+│   ├── cmake_install.cmake
+│   ├── final.cov
+│   ├── init.cov
+│   ├── report
+│   │   ├── amber.png
+│   │   ├── emerald.png
+│   │   ├── gcov.css
+│   │   ├── glass.png
+│   │   ├── index-sort-l.html
+│   │   ├── index.html
+│   │   ├── manager
+│   │   ├── ruby.png
+│   │   ├── snow.png
+│   │   └── updown.png
+│   ├── run.cov
+│   └── unittests
+│       ├── CMakeFiles
+│       ├── Makefile
+│       ├── cmake_install.cmake
+│       └── test-unittest
+├── get_codecoverage_unittest.sh
+├── script
+│   ├── CMakeLists.txt
+│   └── get_codecoverage_unittest.sh
+├── src
+│   ├── CMakeLists.txt
+│   ├── main.cpp
+│   └── manager
+│       ├── multiply.cpp
+│       └── multiply.h
+├── test.sh
+├── unittest_cov
+│   └── home
+│       └── dieptt3
+└── unittests
+    ├── CMakeFiles
+    │   ├── CMakeDirectoryInformation.cmake
+    │   ├── progress.marks
+    │   └── test_unittest_bin.dir
+    ├── CMakeLists.txt
+    ├── Makefile
+    ├── cmake_install.cmake
+    └── tests
+        ├── main.cpp
+        └── manager
 
+20 directories, 42 files
+```
 
+Script could be run to get Code Coverage report
 ```bash
 #!/bin/bash
 
