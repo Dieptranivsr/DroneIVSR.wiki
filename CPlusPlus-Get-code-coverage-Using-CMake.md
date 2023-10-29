@@ -79,8 +79,7 @@ fi
 ## CMakeList File of Unittest Project
 
 UnittestProject/CMakeLists.txt
-```CMake
-cmake_policy(SET CMP0048 NEW)
+```CMakecmake_policy(SET CMP0048 NEW)
 
 project(test_project)
 
@@ -110,8 +109,8 @@ endif()
 
 option(ENABLE_CODE_COVERAGE "Enable Code Coverage Flags" FALSE)
 
-set(CODE_COVERAGE_CXXFLAGS "-g;O0;-ftest-coverage;-fprofile-arcs;-fprofile-abs-path;-nopipe;" CACHE STRING "Code coverage CXX flags")
-set(CODE_COVERAGE_LDFLAGS "-ftest-coverage;-fprofile-arcs;" CACHE STRING "Code coverage linker flags")
+set(CODE_COVERAGE_CXXFLAGS "-g;O0;-coverage;-ftest-coverage;-fprofile-arcs;-fprofile-abs-path;-nopipe;" CACHE STRING "Code coverage CXX flags")
+set(CODE_COVERAGE_LDFLAGS "-coverage;-ftest-coverage;-fprofile-arcs;" CACHE STRING "Code coverage linker flags")
 
 if(ENABLE_CODE_COVERAGE)
     foreach(_code_coverage_flag IN LISTS CODE_COVERAGE_CXXFLAGS)
