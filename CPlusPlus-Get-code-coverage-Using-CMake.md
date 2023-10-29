@@ -12,12 +12,12 @@
 
 ## Code Coverage Report
 
-![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/4c65dc89-da64-4f40-a9c1-d7797b4c28bf)
-![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/aef2e8ba-03b5-4ced-8819-0a96dd1c3a8f)
-![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/98e5fa19-9e89-4a5e-ae73-9e88b4660ed5)
-![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/4499788f-9e44-4440-94c4-7abb8e889f8c)
-![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/58b7e71b-4c00-4e4f-94ef-49dc36e0a6ba)
-![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/95254632-078d-4bb1-ac6b-ea6653ada379)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/93997499-66df-44ab-ba6b-abf33ec2f728)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/0797e7be-5e2d-4f7a-a067-1a60f5c2d2ae)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/5c2ddfa4-6e66-4d66-9f4e-d8193eb8e3a7)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/06a188b2-062b-4e74-a3df-ee63b712efb2)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/a8ca45af-6bb5-44aa-bf34-488f24dd49a7)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/ce7bec62-0fea-4757-8709-8ec41fec3e70)
 
 
 ## Displays an indented directory tree
@@ -516,6 +516,20 @@ TEST(MultiplyTests, TestIntegerZero_One)
     const auto actual = multiply(0, 1);
     ASSERT_EQ(actual, expected);
 }
+
+TEST(MultiplyTests, DISABLED_TestFloatValues)
+{
+    const auto expected = 1.1f;
+    const auto actual = multiply(0.1f, 1.0f);
+    ASSERT_EQ(actual, expected);
+}
+
+TEST(MultiplyTests, TestDoubleValues)
+{
+    const auto expected = 0.1;
+    const auto actual = multiply(0.1, 1.0);
+    ASSERT_EQ(actual, expected);
+}
 ```
 
 <details>
@@ -563,7 +577,7 @@ Building ...
 [100%] Built target test_unittest_bin
 
 
-[==========] Running 11 tests from 3 test suites.
+[==========] Running 12 tests from 3 test suites.
 [----------] Global test environment set-up.
 [----------] 3 tests from canonicalTests
 [ RUN      ] canonicalTests.relativePath
@@ -587,18 +601,24 @@ Building ...
 [       OK ] Coordinate.OffsetValid (0 ms)
 [----------] 5 tests from Coordinate (0 ms total)
 
-[----------] 3 tests from MultiplyTests
+[----------] 4 tests from MultiplyTests
 [ RUN      ] MultiplyTests.TestIntegerOne_One
 [       OK ] MultiplyTests.TestIntegerOne_One (0 ms)
 [ RUN      ] MultiplyTests.TestIntegerZero_Zero
 [       OK ] MultiplyTests.TestIntegerZero_Zero (0 ms)
 [ RUN      ] MultiplyTests.TestIntegerZero_One
 [       OK ] MultiplyTests.TestIntegerZero_One (0 ms)
-[----------] 3 tests from MultiplyTests (0 ms total)
+[ DISABLED ] MultiplyTests.DISABLED_TestFloatValues
+[ RUN      ] MultiplyTests.TestDoubleValues
+[       OK ] MultiplyTests.TestDoubleValues (0 ms)
+[----------] 4 tests from MultiplyTests (0 ms total)
 
 [----------] Global test environment tear-down
-[==========] 11 tests from 3 test suites ran. (2 ms total)
-[  PASSED  ] 11 tests.
+[==========] 12 tests from 3 test suites ran. (3 ms total)
+[  PASSED  ] 12 tests.
+
+  YOU HAVE 1 DISABLED TEST
+
 
 
 DEBUG ==> Pulling out data to analyze
@@ -664,8 +684,8 @@ Reading tracefile /home/dieptt3/Developments/UnittestProject/build/init.cov
 Reading tracefile /home/dieptt3/Developments/UnittestProject/build/run.cov
 Writing data to build/final.cov
 Summary coverage rate:
-  lines......: 88.6% (31 of 35 lines)
-  functions..: 75.0% (6 of 8 functions)
+  lines......: 94.3% (33 of 35 lines)
+  functions..: 87.5% (7 of 8 functions)
   branches...: 71.9% (46 of 64 branches)
 Reading data file /home/dieptt3/Developments/UnittestProject/build/final.cov
 Found 3 entries.
@@ -677,15 +697,15 @@ Processing file manager/coordinate.cpp
 Processing file manager/multiply.cpp
 Writing directory view page.
 Overall coverage rate:
-  lines......: 88.6% (31 of 35 lines)
-  functions..: 75.0% (6 of 8 functions)
+  lines......: 94.3% (33 of 35 lines)
+  functions..: 87.5% (7 of 8 functions)
   branches...: 71.9% (46 of 64 branches)
 Coverage report: /home/dieptt3/Developments/UnittestProject/build/report/index.html
 
 
 [================== Unittest Project ==================]
-[----------] Time: 2023-10-29 16:38:15.128984
-[----------] Total Execution Time: 12.8170950413 s
+[----------] Time: 2023-10-29 16:46:20.126806
+[----------] Total Execution Time: 16.5206303596 s
 [----------] You could get lcov report files. 
 [======================================================]
 ```
