@@ -12,10 +12,13 @@
 
 ## Code Coverage Report
 
-![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/6e90d35e-143c-450c-8dde-ab0439853f13)
-![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/4e33c028-e7d5-4d69-9c8e-098d68e435ef)
-![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/fcbad71f-82e9-4b2d-8e44-04db3fd224b9)
-![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/1e2a9982-592b-41b7-951f-38fc83b14a74)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/4c65dc89-da64-4f40-a9c1-d7797b4c28bf)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/aef2e8ba-03b5-4ced-8819-0a96dd1c3a8f)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/98e5fa19-9e89-4a5e-ae73-9e88b4660ed5)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/4499788f-9e44-4440-94c4-7abb8e889f8c)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/58b7e71b-4c00-4e4f-94ef-49dc36e0a6ba)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/95254632-078d-4bb1-ac6b-ea6653ada379)
+
 
 ## Displays an indented directory tree
 ```shell
@@ -26,6 +29,9 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 4
 ├── get_codecoverage_report.sh
 ├── src
 │   ├── CMakeLists.txt
+│   ├── common
+│   │   ├── canonicalpath.cpp
+│   │   └── canonicalpath.h
 │   ├── main.cpp
 │   └── manager
 │       ├── coordinate.cpp
@@ -35,12 +41,14 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 4
 └── unittests
     ├── CMakeLists.txt
     └── tests
+        ├── common
+        │   └── canonicalpath_tests.cpp
         ├── main.cpp
         └── manager
             ├── CoordinateTests.cpp
             └── ManagerTestSuite.cpp
 
-5 directories, 13 files
+7 directories, 16 files
 ```
 
 ## Script could be run to get Code Coverage report
@@ -169,6 +177,7 @@ set(TEST_BINARY_NAME "test_project" CACHE STRING "test_project")
 #)
 
 FILE(GLOB_RECURSE PRJ_SRCS_LIST
+    ${CMAKE_CURRENT_SOURCE_DIR}/common/canonicalpath.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/manager/coordinate.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/manager/multiply.cpp
     #${CMAKE_CURRENT_SOURCE_DIR}/manager/file1.cpp
@@ -205,6 +214,8 @@ target_link_libraries(test_service_app
 target_include_directories(test_service_app
  PUBLIC
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}>
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/common>
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/manager>
     #$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/common/include>
 )
 
@@ -231,13 +242,15 @@ project(project_unittest VERSION 1.0.0 LANGUAGES CXX)
 find_package(GTest REQUIRED)
 
 FILE(GLOB_RECURSE PRJ_SRCS_LIST
-    ${CMAKE_CURRENT_SOURCE_DIR}/../src/manager/multiply.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/common/canonicalpath.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/manager/coordinate.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/manager/multiply.cpp
     #${CMAKE_CURRENT_SOURCE_DIR}/../src/file1.cpp
 
     #${CMAKE_CURRENT_SOURCE_DIR}/common/*.cpp
     #${CMAKE_CURRENT_SOURCE_DIR}/mocks/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/common/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/manager/*.cpp
     #${CMAKE_CURRENT_SOURCE_DIR}/tests/manager/file1.cpp
     #${CMAKE_CURRENT_SOURCE_DIR}/manager/file1.cpp
@@ -254,6 +267,7 @@ target_include_directories(test_unittest_bin
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/tests>
     #$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/../src/common>
     #$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/../src/common/include>
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/../src/common>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/../src/manager>
 )
 
@@ -271,6 +285,46 @@ install(TARGETS test_unittest_bin RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" 
 ```
 
 ## Source of Unittest Project
+UnittestProject/src/common/canonicalpath.h
+```c++
+std::string canonicalpath(const std::string &path);
+```
+
+UnittestProject/src/common/canonicalpath.cpp
+```c++
+#include <iostream>
+#include <vector>
+#include <regex>
+
+#include <canonicalpath.h>
+
+std::string canonicalpath(const std::string &path)
+{
+    if (path.length() <= 1)
+        return path;
+
+    std::string sep = path[0] == '/' ? "/" : "";
+
+    std::vector<std::string> entries;
+    std::smatch match;
+    std::regex re("[^/]+");
+    for (auto p = path; std::regex_search(p, match, re); p = match.suffix()) {
+        if (match.str() == ".." && !entries.empty()
+                && !(sep == "" && entries.back() == ".."))
+            entries.pop_back();
+        else
+            entries.push_back(match.str());
+    }
+
+    std::string cpath;
+    for (auto s: entries) {
+        cpath += sep + s;
+        sep = "/";
+    }
+    return cpath;
+}
+```
+
 UnittestProject/src/manager/multiply.h
 ```c++
 int multiply(int a, int b);
@@ -354,7 +408,33 @@ int main(int argc, char** argv)
 }
 ```
 
+UnittestProject/unittests/tests/common/canonicalpath_tests.cpp
+```c++
+#include <gtest/gtest.h>
 
+#include <canonicalpath.h>
+
+TEST(canonicalTests, relativePath) {
+    EXPECT_STREQ(canonicalpath("abc/de/").data(), "abc/de");
+    EXPECT_STREQ(canonicalpath("abc/../de").data(), "de");
+    EXPECT_STREQ(canonicalpath("../../abc").data(), "../../abc");
+    EXPECT_STREQ(canonicalpath("abc/../../../de").data(), "../../de");
+    EXPECT_STREQ(canonicalpath("abc/../de/../fgh").data(), "fgh");
+}
+
+TEST(canonicalTests, absolutePath) {
+    EXPECT_STREQ(canonicalpath("/abc/de/").data(), "/abc/de");
+    EXPECT_STREQ(canonicalpath("/abc/../de").data(), "/de");
+    EXPECT_STREQ(canonicalpath("/../../abc").data(), "/abc");
+    EXPECT_STREQ(canonicalpath("/abc/../../../de").data(), "/de");
+    EXPECT_STREQ(canonicalpath("/abc/../de/../fgh").data(), "/fgh");
+}
+
+TEST(canonicalTests, boundaryCase) {
+    EXPECT_STREQ(canonicalpath("").data(), "");
+    EXPECT_STREQ(canonicalpath("/").data(), "/");
+}
+```
 UnittestProject/unittests/tests/manager/CoordinateTests.cpp
 ```c++
 #include <gtest/gtest.h>
@@ -472,17 +552,28 @@ FITNESS FOR A PARTICULAR PURPOSE.
 
 
 Building ...
-[ 16%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.o
-[ 33%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.o
-[ 50%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.o
-[ 66%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/CoordinateTests.cpp.o
-[ 83%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.o
+[ 12%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/__/src/common/canonicalpath.cpp.o
+[ 25%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.o
+[ 37%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.o
+[ 50%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/common/canonicalpath_tests.cpp.o
+[ 62%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.o
+[ 75%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/CoordinateTests.cpp.o
+[ 87%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.o
 [100%] Linking CXX executable test-unittest
 [100%] Built target test_unittest_bin
 
 
-[==========] Running 8 tests from 2 test suites.
+[==========] Running 11 tests from 3 test suites.
 [----------] Global test environment set-up.
+[----------] 3 tests from canonicalTests
+[ RUN      ] canonicalTests.relativePath
+[       OK ] canonicalTests.relativePath (1 ms)
+[ RUN      ] canonicalTests.absolutePath
+[       OK ] canonicalTests.absolutePath (0 ms)
+[ RUN      ] canonicalTests.boundaryCase
+[       OK ] canonicalTests.boundaryCase (0 ms)
+[----------] 3 tests from canonicalTests (2 ms total)
+
 [----------] 5 tests from Coordinate
 [ RUN      ] Coordinate.DoubleConstrutor
 [       OK ] Coordinate.DoubleConstrutor (0 ms)
@@ -506,8 +597,8 @@ Building ...
 [----------] 3 tests from MultiplyTests (0 ms total)
 
 [----------] Global test environment tear-down
-[==========] 8 tests from 2 test suites ran. (0 ms total)
-[  PASSED  ] 8 tests.
+[==========] 11 tests from 3 test suites ran. (2 ms total)
+[  PASSED  ] 11 tests.
 
 
 DEBUG ==> Pulling out data to analyze
@@ -516,24 +607,28 @@ Capturing coverage data from /home/dieptt3/Developments/UnittestProject/build/
 Found gcov version: 9.4.0
 Using intermediate gcov format
 Scanning /home/dieptt3/Developments/UnittestProject/build/ for .gcno files ...
-Found 5 graph files in /home/dieptt3/Developments/UnittestProject/build/
+Found 7 graph files in /home/dieptt3/Developments/UnittestProject/build/
 Processing __/src/manager/multiply.cpp.gcno
 Processing __/src/manager/coordinate.cpp.gcno
+Processing __/src/common/canonicalpath.cpp.gcno
 Processing tests/manager/ManagerTestSuite.cpp.gcno
 Processing tests/manager/CoordinateTests.cpp.gcno
 Processing tests/main.cpp.gcno
-Excluded data for 25 files due to include/exclude options
+Processing tests/common/canonicalpath_tests.cpp.gcno
+Excluded data for 71 files due to include/exclude options
 Finished .info-file creation
 Capturing coverage data from /home/dieptt3/Developments/UnittestProject/build/
 Found gcov version: 9.4.0
 Using intermediate gcov format
 Scanning /home/dieptt3/Developments/UnittestProject/build/ for .gcda files ...
-Found 10 data files in /home/dieptt3/Developments/UnittestProject/build/
+Found 14 data files in /home/dieptt3/Developments/UnittestProject/build/
 Processing unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.gcda
 Processing unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.gcda
+Processing unittests/CMakeFiles/test_unittest_bin.dir/__/src/common/canonicalpath.cpp.gcda
 Processing unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.gcda
 Processing unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/CoordinateTests.cpp.gcda
 Processing unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.gcda
+Processing unittests/CMakeFiles/test_unittest_bin.dir/tests/common/canonicalpath_tests.cpp.gcda
 Processing unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.gcda
 /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.gcno:cannot open notes file
 /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.gcda:stamp mismatch with notes file
@@ -542,6 +637,10 @@ Processing unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittest
 /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.gcno:cannot open notes file
 /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.gcda:stamp mismatch with notes file
 geninfo: WARNING: GCOV did not produce any data for /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.gcda
+Processing unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/common/canonicalpath.cpp.gcda
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/common/canonicalpath.cpp.gcno:cannot open notes file
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/common/canonicalpath.cpp.gcda:stamp mismatch with notes file
+geninfo: WARNING: GCOV did not produce any data for /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/common/canonicalpath.cpp.gcda
 Processing unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.gcda
 /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.gcno:cannot open notes file
 /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.gcda:stamp mismatch with notes file
@@ -554,34 +653,39 @@ Processing unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittest
 /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.gcno:cannot open notes file
 /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.gcda:stamp mismatch with notes file
 geninfo: WARNING: GCOV did not produce any data for /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.gcda
-Excluded data for 25 files due to include/exclude options
+Processing unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/common/canonicalpath_tests.cpp.gcda
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/common/canonicalpath_tests.cpp.gcno:cannot open notes file
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/common/canonicalpath_tests.cpp.gcda:stamp mismatch with notes file
+geninfo: WARNING: GCOV did not produce any data for /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/common/canonicalpath_tests.cpp.gcda
+Excluded data for 71 files due to include/exclude options
 Finished .info-file creation
 Combining tracefiles.
 Reading tracefile /home/dieptt3/Developments/UnittestProject/build/init.cov
 Reading tracefile /home/dieptt3/Developments/UnittestProject/build/run.cov
 Writing data to build/final.cov
 Summary coverage rate:
-  lines......: 77.8% (14 of 18 lines)
-  functions..: 71.4% (5 of 7 functions)
-  branches...: 92.9% (13 of 14 branches)
+  lines......: 88.6% (31 of 35 lines)
+  functions..: 75.0% (6 of 8 functions)
+  branches...: 71.9% (46 of 64 branches)
 Reading data file /home/dieptt3/Developments/UnittestProject/build/final.cov
-Found 2 entries.
+Found 3 entries.
 Found common filename prefix "/home/dieptt3/Developments/UnittestProject/src"
 Writing .css and .png files.
 Generating output.
+Processing file common/canonicalpath.cpp
 Processing file manager/coordinate.cpp
 Processing file manager/multiply.cpp
 Writing directory view page.
 Overall coverage rate:
-  lines......: 77.8% (14 of 18 lines)
-  functions..: 71.4% (5 of 7 functions)
-  branches...: 92.9% (13 of 14 branches)
+  lines......: 88.6% (31 of 35 lines)
+  functions..: 75.0% (6 of 8 functions)
+  branches...: 71.9% (46 of 64 branches)
 Coverage report: /home/dieptt3/Developments/UnittestProject/build/report/index.html
 
 
 [================== Unittest Project ==================]
-[----------] Time: 2023-10-29 13:05:59.503399
-[----------] Total Execution Time: 7.28165197372 s
+[----------] Time: 2023-10-29 16:38:15.128984
+[----------] Total Execution Time: 12.8170950413 s
 [----------] You could get lcov report files. 
 [======================================================]
 ```
@@ -629,6 +733,14 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 9
 │   ├── init.cov
 │   ├── report
 │   │   ├── amber.png
+│   │   ├── common
+│   │   │   ├── canonicalpath.cpp.func-sort-c.html
+│   │   │   ├── canonicalpath.cpp.func.html
+│   │   │   ├── canonicalpath.cpp.gcov.html
+│   │   │   ├── index-sort-b.html
+│   │   │   ├── index-sort-f.html
+│   │   │   ├── index-sort-l.html
+│   │   │   └── index.html
 │   │   ├── emerald.png
 │   │   ├── gcov.css
 │   │   ├── glass.png
@@ -667,6 +779,11 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 9
 │       │       ├── DependInfo.cmake
 │       │       ├── __
 │       │       │   └── src
+│       │       │       ├── common
+│       │       │       │   ├── canonicalpath.cpp.gcda
+│       │       │       │   ├── canonicalpath.cpp.gcno
+│       │       │       │   ├── canonicalpath.cpp.o
+│       │       │       │   └── canonicalpath.cpp.o.d
 │       │       │       └── manager
 │       │       │           ├── coordinate.cpp.gcda
 │       │       │           ├── coordinate.cpp.gcno
@@ -685,6 +802,11 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 9
 │       │       ├── link.txt
 │       │       ├── progress.make
 │       │       └── tests
+│       │           ├── common
+│       │           │   ├── canonicalpath_tests.cpp.gcda
+│       │           │   ├── canonicalpath_tests.cpp.gcno
+│       │           │   ├── canonicalpath_tests.cpp.o
+│       │           │   └── canonicalpath_tests.cpp.o.d
 │       │           ├── main.cpp.gcda
 │       │           ├── main.cpp.gcno
 │       │           ├── main.cpp.o
@@ -704,6 +826,9 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 9
 ├── get_codecoverage_report.sh
 ├── src
 │   ├── CMakeLists.txt
+│   ├── common
+│   │   ├── canonicalpath.cpp
+│   │   └── canonicalpath.h
 │   ├── main.cpp
 │   └── manager
 │       ├── coordinate.cpp
@@ -713,11 +838,13 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 9
 └── unittests
     ├── CMakeLists.txt
     └── tests
+        ├── common
+        │   └── canonicalpath_tests.cpp
         ├── main.cpp
         └── manager
             ├── CoordinateTests.cpp
             └── ManagerTestSuite.cpp
 
-32 directories, 91 files
+37 directories, 109 files
 ```
 </details>
