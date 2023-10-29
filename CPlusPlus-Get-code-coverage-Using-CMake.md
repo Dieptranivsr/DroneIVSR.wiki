@@ -47,16 +47,16 @@ UT_TARGET=test_unittest_bin
 UT_FILE=test-unittest
 start=$(date +%s.%N)
 
-rm -rf build && rm -rf unittest_cov
+rm -rf build unittest_cov local
 mkdir build && cd build && cmake -D BUILD_UT=On -D GCOV_LIB=/usr/lib/gcc/x86_64-linux-gnu/9/libgcov.a -D ENABLE_CODE_COVERAGE=TRUE .. && echo -e '\n' && \
-make test_unittest_bin && cd .. && GCOV_PREFIX=unittest_cov ./build/unittests/test-unittest && echo -e '\n' && \
-cp -r ${PWD}/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests ${PWD}/build
+make test_unittest_bin && cd .. && GCOV_PREFIX=build/unittest_cov ./build/unittests/test-unittest && echo -e '\n' && \
+cp -r ${PWD}/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests ${PWD}/build
 
-lcov --gcov-tool gcov-9 -i -c -o build/init.cov -d ${PWD}/build/ --include '*/src/*' --exclude '*/test/*'
-lcov --gcov-tool gcov-9 -c -o build/run.cov -d ${PWD}/build/ --include '*/src/*' --exclude '*/test/*'
-lcov --gcov-tool gcov-9 -o build/final.cov -a ${PWD}/build/init.cov -a ${PWD}/build/run.cov
+lcov --rc lcov_branch_coverage=1 --gcov-tool gcov-9 -i -c -o build/init.cov -d ${PWD}/build/ --include '*/src/*' --exclude '*/test/*'
+lcov --rc lcov_branch_coverage=1 --gcov-tool gcov-9 -c -o build/run.cov -d ${PWD}/build/ --include '*/src/*' --exclude '*/test/*'
+lcov --rc lcov_branch_coverage=1 --gcov-tool gcov-9 -o build/final.cov -a ${PWD}/build/init.cov -a ${PWD}/build/run.cov
 
-genhtml --rc genhtml_med_limit=80 --no-function-coverage --no-branch-coverage --highlight --legend ${PWD}/build/final.cov -o ${PWD}/build/report
+genhtml --rc genhtml_med_limit=80 --function-coverage --branch-coverage --highlight --legend ${PWD}/build/final.cov -o ${PWD}/build/report
 
 end=$(date +%s.%N)    
 runtime=$(python -c "print(${end} - ${start})")
