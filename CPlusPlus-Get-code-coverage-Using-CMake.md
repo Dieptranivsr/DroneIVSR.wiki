@@ -23,10 +23,13 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 4
 .
 ├── CMakeLists.txt
 ├── README.md
+├── get_codecoverage_report.sh
 ├── src
 │   ├── CMakeLists.txt
 │   ├── main.cpp
 │   └── manager
+│       ├── coordinate.cpp
+│       ├── coordinate.hpp
 │       ├── multiply.cpp
 │       └── multiply.h
 └── unittests
@@ -34,9 +37,10 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 4
     └── tests
         ├── main.cpp
         └── manager
+            ├── CoordinateTests.cpp
             └── ManagerTestSuite.cpp
 
-5 directories, 9 files
+5 directories, 13 files
 ```
 
 ## Script could be run to get Code Coverage report
