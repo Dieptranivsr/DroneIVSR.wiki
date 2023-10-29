@@ -51,16 +51,39 @@ UT_TARGET=test_unittest_bin
 UT_FILE=test-unittest
 start=$(date +%s.%N)
 
+function check_prerequisites {
+    if ! hash lcov 2> /dev/null; then
+        echo -e "Please install lcov first: 'sudo apt-get install lcov'"
+        exit 1
+    else
+        lcov -v && gcov -v
+    fi
+}
+
+check_prerequisites
+
+# Build and Run test on Ubuntu
 rm -rf build unittest_cov local
 mkdir build && cd build && cmake -D BUILD_UT=On -D GCOV_LIB=/usr/lib/gcc/x86_64-linux-gnu/9/libgcov.a -D ENABLE_CODE_COVERAGE=TRUE .. && echo -e '\n' && \
-make test_unittest_bin && cd .. && GCOV_PREFIX=build/unittest_cov ./build/unittests/test-unittest && echo -e '\n' && \
-cp -r ${PWD}/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests ${PWD}/build
+echo "Building ..." && make test_unittest_bin && echo -e '\n' && \
+cd .. && GCOV_PREFIX=build/unittest_cov ./build/unittests/test-unittest && echo -e '\n' && \
+echo "DEBUG ==> Pulling out data to analyze" && cp -r ${PWD}/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests ${PWD}/build
 
+if [ $? -ne 0 ]; then
+    echo -e '\n'
+    echo "[----------] Failed"
+    exit 0
+fi
+
+## gen branch cov
+echo "Looks good, generating coverage info..."
 lcov --rc lcov_branch_coverage=1 --gcov-tool gcov-9 -i -c -o build/init.cov -d ${PWD}/build/ --include '*/src/*' --exclude '*/test/*'
 lcov --rc lcov_branch_coverage=1 --gcov-tool gcov-9 -c -o build/run.cov -d ${PWD}/build/ --include '*/src/*' --exclude '*/test/*'
 lcov --rc lcov_branch_coverage=1 --gcov-tool gcov-9 -o build/final.cov -a ${PWD}/build/init.cov -a ${PWD}/build/run.cov
 
 genhtml --rc genhtml_med_limit=80 --function-coverage --branch-coverage --highlight --legend ${PWD}/build/final.cov -o ${PWD}/build/report
+
+echo "Coverage report: ${PWD}/build/report/index.html"
 
 end=$(date +%s.%N)    
 runtime=$(python -c "print(${end} - ${start})")
@@ -420,6 +443,13 @@ TEST(MultiplyTests, TestIntegerZero_One)
 
 ```shell
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ ./get_codecoverage_report.sh 
+lcov: LCOV version 1.14
+gcov (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+Copyright (C) 2019 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.
+There is NO warranty; not even for MERCHANTABILITY or 
+FITNESS FOR A PARTICULAR PURPOSE.
+
 -- The C compiler identification is GNU 9.4.0
 -- The CXX compiler identification is GNU 9.4.0
 -- Detecting C compiler ABI info
@@ -441,6 +471,7 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ ./get_codecoverage_repor
 -- Build files have been written to: /home/dieptt3/Developments/UnittestProject/build
 
 
+Building ...
 [ 16%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.o
 [ 33%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.o
 [ 50%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.o
@@ -448,6 +479,8 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ ./get_codecoverage_repor
 [ 83%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.o
 [100%] Linking CXX executable test-unittest
 [100%] Built target test_unittest_bin
+
+
 [==========] Running 8 tests from 2 test suites.
 [----------] Global test environment set-up.
 [----------] 5 tests from Coordinate
@@ -477,6 +510,8 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ ./get_codecoverage_repor
 [  PASSED  ] 8 tests.
 
 
+DEBUG ==> Pulling out data to analyze
+Looks good, generating coverage info...
 Capturing coverage data from /home/dieptt3/Developments/UnittestProject/build/
 Found gcov version: 9.4.0
 Using intermediate gcov format
@@ -534,18 +569,19 @@ Found 2 entries.
 Found common filename prefix "/home/dieptt3/Developments/UnittestProject/src"
 Writing .css and .png files.
 Generating output.
-Processing file manager/multiply.cpp
 Processing file manager/coordinate.cpp
+Processing file manager/multiply.cpp
 Writing directory view page.
 Overall coverage rate:
   lines......: 77.8% (14 of 18 lines)
   functions..: 71.4% (5 of 7 functions)
   branches...: 92.9% (13 of 14 branches)
+Coverage report: /home/dieptt3/Developments/UnittestProject/build/report/index.html
 
 
 [================== Unittest Project ==================]
-[----------] Time: 2023-10-29 12:36:11.025808
-[----------] Total Execution Time: 8.46508049965 s
+[----------] Time: 2023-10-29 13:05:59.503399
+[----------] Total Execution Time: 7.28165197372 s
 [----------] You could get lcov report files. 
 [======================================================]
 ```
