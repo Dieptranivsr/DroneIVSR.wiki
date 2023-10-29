@@ -417,7 +417,6 @@ TEST(MultiplyTests, TestIntegerZero_One)
 
 <details>
 <summary><b>Log in Terminal when Getting Code Coverage Report :point_left:</b></summary>
-```
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ ./get_codecoverage_report.sh 
 -- The C compiler identification is GNU 9.4.0
 -- The CXX compiler identification is GNU 9.4.0
@@ -547,14 +546,11 @@ Overall coverage rate:
 [----------] Total Execution Time: 8.46508049965 s
 [----------] You could get lcov report files. 
 [======================================================]
-```
 </details>
 
 
 <details>
 <summary><b>Specific directories For Getting Code Coverage Using CMake :point_left:</b></summary>
-
-```
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 9
 .
 ├── CMakeLists.txt
@@ -682,6 +678,4 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 9
             └── ManagerTestSuite.cpp
 
 32 directories, 91 files
-```
-
 </details>
