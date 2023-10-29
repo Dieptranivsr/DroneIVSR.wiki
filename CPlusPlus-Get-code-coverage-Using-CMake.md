@@ -417,7 +417,7 @@ TEST(MultiplyTests, TestIntegerZero_One)
 
 <details>
 <summary><b>Log in Terminal when Getting Code Coverage Report :point_left:</b></summary>
-```shell
+```
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ ./get_codecoverage_report.sh 
 -- The C compiler identification is GNU 9.4.0
 -- The CXX compiler identification is GNU 9.4.0
@@ -554,7 +554,7 @@ Overall coverage rate:
 <details>
 <summary><b>Specific directories For Getting Code Coverage Using CMake :point_left:</b></summary>
 
-```shell
+```
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 9
 .
 ├── CMakeLists.txt
