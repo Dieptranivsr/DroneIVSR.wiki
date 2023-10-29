@@ -18,7 +18,7 @@
 ![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/1e2a9982-592b-41b7-951f-38fc83b14a74)
 
 ## Displays an indented directory tree
-```
+```shell
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 4
 .
 ├── CMakeLists.txt
@@ -417,6 +417,7 @@ TEST(MultiplyTests, TestIntegerZero_One)
 
 <details>
 <summary><b>Log in Terminal when Getting Code Coverage Report :point_left:</b></summary>
+```shell
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ ./get_codecoverage_report.sh 
 -- The C compiler identification is GNU 9.4.0
 -- The CXX compiler identification is GNU 9.4.0
@@ -546,13 +547,14 @@ Overall coverage rate:
 [----------] Total Execution Time: 8.46508049965 s
 [----------] You could get lcov report files. 
 [======================================================]
+```
 </details>
 
 
 <details>
 <summary><b>Specific directories For Getting Code Coverage Using CMake :point_left:</b></summary>
 
-```
+```shell
 dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 9
 .
 ├── CMakeLists.txt
