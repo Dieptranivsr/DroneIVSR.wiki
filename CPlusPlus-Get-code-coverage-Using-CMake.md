@@ -79,7 +79,8 @@ fi
 ## CMakeList File of Unittest Project
 
 UnittestProject/CMakeLists.txt
-```CMakecmake_policy(SET CMP0048 NEW)
+```CMake
+cmake_policy(SET CMP0048 NEW)
 
 project(test_project)
 
@@ -208,6 +209,7 @@ find_package(GTest REQUIRED)
 
 FILE(GLOB_RECURSE PRJ_SRCS_LIST
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/manager/multiply.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/manager/multiply.cpp
     #${CMAKE_CURRENT_SOURCE_DIR}/../src/file1.cpp
 
     #${CMAKE_CURRENT_SOURCE_DIR}/common/*.cpp
@@ -275,6 +277,48 @@ double multiply(double a, double b)
 }
 ```
 
+UnittestProject/src/manager/coordinate.cpp
+```c++
+#pragma once
+
+class Coordinate {
+ private:      
+
+ public:
+    Coordinate(double lat, double lng);
+    bool operator==(const Coordinate &other) const;
+    bool operator!=(const Coordinate &other) const;
+    void Offset(const Coordinate &other);
+    double lat;
+    double lng;
+};
+```
+
+UnittestProject/src/manager/coordinate.cpp
+```c++
+#include <stdexcept>
+#include <coordinate.hpp>
+
+Coordinate::Coordinate(double lat, double lng) : lat(lat), lng(lng) {
+    if (lat > 90.0 || lat < -90.0 || lng > 180.0 || lng < -180.0) {
+        throw std::runtime_error("ERROR: Failed to parse coordinate coordinate. Value out of range");
+    }
+}
+
+bool Coordinate::operator==(const Coordinate &other) const {
+    return (lat == other.lat && lng == other.lng);
+}
+
+bool Coordinate::operator!=(const Coordinate &other) const {
+    return !(*this == other);
+}
+
+void Coordinate::Offset(const Coordinate &other) {
+    lat += other.lat;
+    lng += other.lng;
+}
+```
+
 ## Unittest of Unittest Project
 UnittestProject/unittests/tests/main.cpp
 ```c++
@@ -284,6 +328,63 @@ int main(int argc, char** argv)
 {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
+}
+```
+
+
+UnittestProject/unittests/tests/manager/CoordinateTests.cpp
+```c++
+#include <gtest/gtest.h>
+#include <coordinate.hpp>
+
+TEST(Coordinate, DoubleConstrutor) {
+    Coordinate coordinate = Coordinate(-43.454,89.0454);
+    EXPECT_DOUBLE_EQ(-43.454, coordinate.lat);
+    EXPECT_DOUBLE_EQ(89.0454, coordinate.lng);
+}
+
+TEST(Coordinate, DoubleConstrutorOutOfRange) {
+
+    EXPECT_THROW({
+        Coordinate coordinate = Coordinate(90.100,50.0);    
+    }, std::runtime_error);    
+
+    EXPECT_THROW({
+        Coordinate coordinate = Coordinate(-90.1,50.0);    
+    }, std::runtime_error);
+
+    EXPECT_THROW({
+        Coordinate coordinate = Coordinate(45.0,180.1);    
+    }, std::runtime_error); 
+
+    EXPECT_THROW({
+        Coordinate coordinate = Coordinate(45.0,-180.1);    
+    }, std::runtime_error); 
+}
+
+TEST(Coordinate, EqualOverload) {
+    Coordinate a = Coordinate(10.1,-34.2);
+    Coordinate b = Coordinate(10.1,-34.2);    
+    Coordinate c = Coordinate(10.1,34.2);
+    EXPECT_TRUE(a == b);
+    EXPECT_FALSE(a == c);
+}
+
+TEST(Coordinate, NotEqualOverload) {
+    Coordinate a = Coordinate(-48.0,90.0);
+    Coordinate b = Coordinate(-48.0,90.0);
+    Coordinate c = Coordinate(10.1,34.2);
+    EXPECT_FALSE(a != b);   
+    EXPECT_TRUE(a != c);
+}
+
+TEST(Coordinate, OffsetValid) {
+    Coordinate a = Coordinate(10.0,-10.0);
+    Coordinate b = Coordinate(0.1, 0.2);
+
+    a.Offset(b);
+    EXPECT_DOUBLE_EQ(10.1, a.lat);
+    EXPECT_DOUBLE_EQ(-9.8, a.lng);    
 }
 ```
 
