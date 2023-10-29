@@ -145,7 +145,7 @@ set(TEST_BINARY_NAME "test_project" CACHE STRING "test_project")
 #)
 
 FILE(GLOB_RECURSE PRJ_SRCS_LIST
-    ${CMAKE_CURRENT_SOURCE_DIR}/manager/multiply.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/manager/coordinate.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/manager/multiply.cpp
     #${CMAKE_CURRENT_SOURCE_DIR}/manager/file1.cpp
 )
