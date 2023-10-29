@@ -416,47 +416,144 @@ TEST(MultiplyTests, TestIntegerZero_One)
 ```
 
 <details>
+<summary><b>Log in Terminal when Getting Code Coverage Report :point_left:</b></summary>
+dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ ./get_codecoverage_report.sh 
+-- The C compiler identification is GNU 9.4.0
+-- The CXX compiler identification is GNU 9.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found GTest: /usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake (found version "1.13.0")  
+-- Building test_project unittest
+-- Building test_unittest_bin
+-- Enabling code coverage on all targets, CXX flags: -g;O0;-coverage;-ftest-coverage;-fprofile-arcs;-fprofile-abs-path;-nopipe;, LD flags: -coverage;-ftest-coverage;-fprofile-arcs;
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/dieptt3/Developments/UnittestProject/build
+
+
+[ 16%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.o
+[ 33%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.o
+[ 50%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.o
+[ 66%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/CoordinateTests.cpp.o
+[ 83%] Building CXX object unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.o
+[100%] Linking CXX executable test-unittest
+[100%] Built target test_unittest_bin
+[==========] Running 8 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from Coordinate
+[ RUN      ] Coordinate.DoubleConstrutor
+[       OK ] Coordinate.DoubleConstrutor (0 ms)
+[ RUN      ] Coordinate.DoubleConstrutorOutOfRange
+[       OK ] Coordinate.DoubleConstrutorOutOfRange (0 ms)
+[ RUN      ] Coordinate.EqualOverload
+[       OK ] Coordinate.EqualOverload (0 ms)
+[ RUN      ] Coordinate.NotEqualOverload
+[       OK ] Coordinate.NotEqualOverload (0 ms)
+[ RUN      ] Coordinate.OffsetValid
+[       OK ] Coordinate.OffsetValid (0 ms)
+[----------] 5 tests from Coordinate (0 ms total)
+
+[----------] 3 tests from MultiplyTests
+[ RUN      ] MultiplyTests.TestIntegerOne_One
+[       OK ] MultiplyTests.TestIntegerOne_One (0 ms)
+[ RUN      ] MultiplyTests.TestIntegerZero_Zero
+[       OK ] MultiplyTests.TestIntegerZero_Zero (0 ms)
+[ RUN      ] MultiplyTests.TestIntegerZero_One
+[       OK ] MultiplyTests.TestIntegerZero_One (0 ms)
+[----------] 3 tests from MultiplyTests (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 2 test suites ran. (0 ms total)
+[  PASSED  ] 8 tests.
+
+
+Capturing coverage data from /home/dieptt3/Developments/UnittestProject/build/
+Found gcov version: 9.4.0
+Using intermediate gcov format
+Scanning /home/dieptt3/Developments/UnittestProject/build/ for .gcno files ...
+Found 5 graph files in /home/dieptt3/Developments/UnittestProject/build/
+Processing __/src/manager/multiply.cpp.gcno
+Processing __/src/manager/coordinate.cpp.gcno
+Processing tests/manager/ManagerTestSuite.cpp.gcno
+Processing tests/manager/CoordinateTests.cpp.gcno
+Processing tests/main.cpp.gcno
+Excluded data for 25 files due to include/exclude options
+Finished .info-file creation
+Capturing coverage data from /home/dieptt3/Developments/UnittestProject/build/
+Found gcov version: 9.4.0
+Using intermediate gcov format
+Scanning /home/dieptt3/Developments/UnittestProject/build/ for .gcda files ...
+Found 10 data files in /home/dieptt3/Developments/UnittestProject/build/
+Processing unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.gcda
+Processing unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.gcda
+Processing unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.gcda
+Processing unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/CoordinateTests.cpp.gcda
+Processing unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.gcda
+Processing unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.gcda
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.gcno:cannot open notes file
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.gcda:stamp mismatch with notes file
+geninfo: WARNING: GCOV did not produce any data for /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/coordinate.cpp.gcda
+Processing unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.gcda
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.gcno:cannot open notes file
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.gcda:stamp mismatch with notes file
+geninfo: WARNING: GCOV did not produce any data for /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/__/src/manager/multiply.cpp.gcda
+Processing unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.gcda
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.gcno:cannot open notes file
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.gcda:stamp mismatch with notes file
+geninfo: WARNING: GCOV did not produce any data for /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/ManagerTestSuite.cpp.gcda
+Processing unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/CoordinateTests.cpp.gcda
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/CoordinateTests.cpp.gcno:cannot open notes file
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/CoordinateTests.cpp.gcda:stamp mismatch with notes file
+geninfo: WARNING: GCOV did not produce any data for /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/manager/CoordinateTests.cpp.gcda
+Processing unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.gcda
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.gcno:cannot open notes file
+/home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.gcda:stamp mismatch with notes file
+geninfo: WARNING: GCOV did not produce any data for /home/dieptt3/Developments/UnittestProject/build/unittest_cov/home/dieptt3/Developments/UnittestProject/build/unittests/CMakeFiles/test_unittest_bin.dir/tests/main.cpp.gcda
+Excluded data for 25 files due to include/exclude options
+Finished .info-file creation
+Combining tracefiles.
+Reading tracefile /home/dieptt3/Developments/UnittestProject/build/init.cov
+Reading tracefile /home/dieptt3/Developments/UnittestProject/build/run.cov
+Writing data to build/final.cov
+Summary coverage rate:
+  lines......: 77.8% (14 of 18 lines)
+  functions..: 71.4% (5 of 7 functions)
+  branches...: 92.9% (13 of 14 branches)
+Reading data file /home/dieptt3/Developments/UnittestProject/build/final.cov
+Found 2 entries.
+Found common filename prefix "/home/dieptt3/Developments/UnittestProject/src"
+Writing .css and .png files.
+Generating output.
+Processing file manager/multiply.cpp
+Processing file manager/coordinate.cpp
+Writing directory view page.
+Overall coverage rate:
+  lines......: 77.8% (14 of 18 lines)
+  functions..: 71.4% (5 of 7 functions)
+  branches...: 92.9% (13 of 14 branches)
+
+
+[================== Unittest Project ==================]
+[----------] Time: 2023-10-29 12:36:11.025808
+[----------] Total Execution Time: 8.46508049965 s
+[----------] You could get lcov report files. 
+[======================================================]
+</details>
+
+
+<details>
 <summary><b>Specific directories For Getting Code Coverage Using CMake :point_left:</b></summary>
 
 ```
-dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 2
-.
-├── CMakeLists.txt
-├── README.md
-├── build
-│   ├── CMakeCache.txt
-│   ├── CMakeFiles
-│   ├── Makefile
-│   ├── cmake_install.cmake
-│   ├── final.cov
-│   ├── init.cov
-│   ├── report
-│   ├── run.cov
-│   └── unittests
-├── get_codecoverage_unittest.sh
-├── script
-│   ├── CMakeLists.txt
-│   └── get_codecoverage_unittest.sh
-├── src
-│   ├── CMakeLists.txt
-│   ├── main.cpp
-│   └── manager
-├── test.sh
-├── unittest_cov
-│   └── home
-└── unittests
-    ├── CMakeFiles
-    ├── CMakeLists.txt
-    ├── Makefile
-    ├── cmake_install.cmake
-    └── tests
-
-12 directories, 17 files
-```
-
-
-```
-dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 3
+dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 9
 .
 ├── CMakeLists.txt
 ├── README.md
@@ -464,6 +561,19 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 3
 │   ├── CMakeCache.txt
 │   ├── CMakeFiles
 │   │   ├── 3.25.2
+│   │   │   ├── CMakeCCompiler.cmake
+│   │   │   ├── CMakeCXXCompiler.cmake
+│   │   │   ├── CMakeDetermineCompilerABI_C.bin
+│   │   │   ├── CMakeDetermineCompilerABI_CXX.bin
+│   │   │   ├── CMakeSystem.cmake
+│   │   │   ├── CompilerIdC
+│   │   │   │   ├── CMakeCCompilerId.c
+│   │   │   │   ├── a.out
+│   │   │   │   └── tmp
+│   │   │   └── CompilerIdCXX
+│   │   │       ├── CMakeCXXCompilerId.cpp
+│   │   │       ├── a.out
+│   │   │       └── tmp
 │   │   ├── CMakeDirectoryInformation.cmake
 │   │   ├── CMakeError.log
 │   │   ├── CMakeOutput.log
@@ -483,45 +593,93 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 3
 │   │   ├── emerald.png
 │   │   ├── gcov.css
 │   │   ├── glass.png
+│   │   ├── index-sort-b.html
+│   │   ├── index-sort-f.html
 │   │   ├── index-sort-l.html
 │   │   ├── index.html
 │   │   ├── manager
+│   │   │   ├── coordinate.cpp.func-sort-c.html
+│   │   │   ├── coordinate.cpp.func.html
+│   │   │   ├── coordinate.cpp.gcov.html
+│   │   │   ├── index-sort-b.html
+│   │   │   ├── index-sort-f.html
+│   │   │   ├── index-sort-l.html
+│   │   │   ├── index.html
+│   │   │   ├── multiply.cpp.func-sort-c.html
+│   │   │   ├── multiply.cpp.func.html
+│   │   │   └── multiply.cpp.gcov.html
 │   │   ├── ruby.png
 │   │   ├── snow.png
 │   │   └── updown.png
 │   ├── run.cov
+│   ├── unittest_cov
+│   │   └── home
+│   │       └── dieptt3
+│   │           └── Developments
+│   │               └── UnittestProject
+│   │                   └── build
+│   │                       └── unittests
+│   │                           └── CMakeFiles
 │   └── unittests
 │       ├── CMakeFiles
+│       │   ├── CMakeDirectoryInformation.cmake
+│       │   ├── progress.marks
+│       │   └── test_unittest_bin.dir
+│       │       ├── DependInfo.cmake
+│       │       ├── __
+│       │       │   └── src
+│       │       │       └── manager
+│       │       │           ├── coordinate.cpp.gcda
+│       │       │           ├── coordinate.cpp.gcno
+│       │       │           ├── coordinate.cpp.o
+│       │       │           ├── coordinate.cpp.o.d
+│       │       │           ├── multiply.cpp.gcda
+│       │       │           ├── multiply.cpp.gcno
+│       │       │           ├── multiply.cpp.o
+│       │       │           └── multiply.cpp.o.d
+│       │       ├── build.make
+│       │       ├── cmake_clean.cmake
+│       │       ├── compiler_depend.make
+│       │       ├── compiler_depend.ts
+│       │       ├── depend.make
+│       │       ├── flags.make
+│       │       ├── link.txt
+│       │       ├── progress.make
+│       │       └── tests
+│       │           ├── main.cpp.gcda
+│       │           ├── main.cpp.gcno
+│       │           ├── main.cpp.o
+│       │           ├── main.cpp.o.d
+│       │           └── manager
+│       │               ├── CoordinateTests.cpp.gcda
+│       │               ├── CoordinateTests.cpp.gcno
+│       │               ├── CoordinateTests.cpp.o
+│       │               ├── CoordinateTests.cpp.o.d
+│       │               ├── ManagerTestSuite.cpp.gcda
+│       │               ├── ManagerTestSuite.cpp.gcno
+│       │               ├── ManagerTestSuite.cpp.o
+│       │               └── ManagerTestSuite.cpp.o.d
 │       ├── Makefile
 │       ├── cmake_install.cmake
 │       └── test-unittest
-├── get_codecoverage_unittest.sh
-├── script
-│   ├── CMakeLists.txt
-│   └── get_codecoverage_unittest.sh
+├── get_codecoverage_report.sh
 ├── src
 │   ├── CMakeLists.txt
 │   ├── main.cpp
 │   └── manager
+│       ├── coordinate.cpp
+│       ├── coordinate.hpp
 │       ├── multiply.cpp
 │       └── multiply.h
-├── test.sh
-├── unittest_cov
-│   └── home
-│       └── dieptt3
 └── unittests
-    ├── CMakeFiles
-    │   ├── CMakeDirectoryInformation.cmake
-    │   ├── progress.marks
-    │   └── test_unittest_bin.dir
     ├── CMakeLists.txt
-    ├── Makefile
-    ├── cmake_install.cmake
     └── tests
         ├── main.cpp
         └── manager
+            ├── CoordinateTests.cpp
+            └── ManagerTestSuite.cpp
 
-20 directories, 42 files
+32 directories, 91 files
 ```
 
 </details>
