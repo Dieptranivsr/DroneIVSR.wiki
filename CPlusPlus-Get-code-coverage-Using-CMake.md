@@ -3062,6 +3062,7 @@ inline const HelpGroupDetails& Options::group_help(const std::string& group) con
 
 <details>
 <summary><b>cxxopts_tests.cpp</b></summary>
+
 ```c++
 #include <gtest/gtest.h>
 #include <iostream>
