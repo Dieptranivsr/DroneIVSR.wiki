@@ -3062,7 +3062,6 @@ inline const HelpGroupDetails& Options::group_help(const std::string& group) con
 
 <details>
 <summary><b>cxxopts_tests.cpp</b></summary>
-
 ```c++
 #include <gtest/gtest.h>
 #include <iostream>
@@ -3105,7 +3104,7 @@ class Argv {
     int m_argc;
 };
 
-TEST(OptionTestSuite, options)
+TEST(OptionTestSuite, BasicOptions)
 {
     cxxopts::Options options("tester", " - test basic options");
 
@@ -3172,36 +3171,932 @@ TEST(OptionTestSuite, options)
     EXPECT_EQ(arguments[2].key(), "value");
     EXPECT_EQ(arguments[3].key(), "av");
 
-    // EXPECT_THROW(result["nothing"].as<std::string>().c_str(), cxxopts::exceptions::option_has_no_value&);
+    EXPECT_THROW(result["nothing"].as<std::string>(), cxxopts::exceptions::option_has_no_value);
     EXPECT_EQ(options.program(), "tester");
+}
 
-    // CHECK(result.count("long") == 1);
-    // CHECK(result.count("s") == 1);
-    // CHECK(result.count("value") == 1);
-    // CHECK(result.count("a") == 1);
-    // CHECK(result["value"].as<std::string>() == "value");
-    // CHECK(result["a"].as<std::string>() == "b");
-    // CHECK(result.count("6") == 1);
-    // CHECK(result.count("p") == 2);
-    // CHECK(result.count("space") == 2);
-    // CHECK(result.count("quick") == 2);
-    // CHECK(result.count("f") == 2);
-    // CHECK(result.count("z") == 4);
-    // CHECK(result.count("period.delimited") == 1);
+TEST(OptionTestSuite, ShortOptions)
+{
+    cxxopts::Options options("test_short", " - test short options");
 
-    // auto& arguments = result.arguments();
-    // REQUIRE(arguments.size() == 16);
-    // CHECK(arguments[0].key() == "long");
-    // CHECK(arguments[0].value() == "true");
-    // CHECK(arguments[0].as<bool>() == true);
+    options.add_options()
+        ("a", "a short option", cxxopts::value<std::string>())
+        ("b", "b option")
+        ("c", "c option", cxxopts::value<std::string>());
 
-    // CHECK(arguments[1].key() == "short");
-    // CHECK(arguments[2].key() == "value");
-    // CHECK(arguments[3].key() == "av");
+    Argv argv({"test_short", "-a", "value", "-bcfoo=something"});
 
-    // CHECK_THROWS_AS(result["nothing"].as<std::string>(), cxxopts::exceptions::option_has_no_value&);
+    auto actual_argv = argv.argv();
+    auto argc = argv.argc();
 
-    // CHECK(options.program() == "tester");
+    auto result = options.parse(argc, actual_argv);
+
+    EXPECT_EQ(result.count("a"), 1);
+    EXPECT_STREQ(result["a"].as<std::string>().c_str(), "value");
+
+    auto& arguments = result.arguments();
+    EXPECT_EQ(arguments.size(), 3);
+    // EXPECT_EQ(arguments[0].key().c_str(), "a");
+    EXPECT_STREQ(arguments[0].value().c_str(), "value");
+
+    EXPECT_EQ(result.count("b"), 1);
+    EXPECT_EQ(result.count("c"), 1);
+
+    EXPECT_STREQ(result["c"].as<std::string>().c_str(), "foo=something");
+
+    EXPECT_THROW(options.add_options()("", "nothing option"), cxxopts::exceptions::invalid_option_format);
+}
+
+TEST(OptionTestSuite, NoPositional)
+{
+    cxxopts::Options options("test_no_positional",
+        " - test no positional options");
+
+    Argv av({"tester", "a", "b", "def"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(argc, 4);
+    EXPECT_EQ(strcmp(argv[1], "a"), 0);
+}
+
+TEST(OptionTestSuite, AllPositional)
+{
+    std::vector<std::string> positional;
+
+    cxxopts::Options options("test_all_positional", " - test all positional");
+    options.add_options()
+        ("positional", "Positional parameters",
+        cxxopts::value<std::vector<std::string>>(positional));
+
+    Argv av({"tester", "a", "b", "c"});
+
+    auto argc = av.argc();
+    auto argv = av.argv();
+
+    std::vector<std::string> pos_names = {"positional"};
+
+    options.parse_positional(pos_names.begin(), pos_names.end());
+
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(result.unmatched().size(), 0);
+    EXPECT_EQ(positional.size(), 3);
+
+    EXPECT_STREQ(positional[0].c_str(), "a");
+    EXPECT_STREQ(positional[1].c_str(), "b");
+    EXPECT_STREQ(positional[2].c_str(), "c");
+}
+
+TEST(OptionTestSuite, SomePositionalExplicit)
+{
+    cxxopts::Options options("positional_explicit", " - test positional");
+
+    options.add_options()
+        ("input", "Input file", cxxopts::value<std::string>())
+        ("output", "Output file", cxxopts::value<std::string>())
+        ("positional", "Positional parameters",
+        cxxopts::value<std::vector<std::string>>());
+
+    options.parse_positional({"input", "output", "positional"});
+
+    Argv av({"tester", "--output", "a", "b", "c", "d"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(result.unmatched().size(), 0);
+    EXPECT_EQ(result.count("output"), 1);
+    EXPECT_STREQ(result["input"].as<std::string>().c_str(), "b");
+    EXPECT_STREQ(result["output"].as<std::string>().c_str(), "a");
+
+    auto& positional = result["positional"].as<std::vector<std::string>>();
+
+    EXPECT_EQ(positional.size(), 2);
+    EXPECT_STREQ(positional[0].c_str(), "c");
+    EXPECT_STREQ(positional[1].c_str(), "d");
+}
+
+TEST(OptionTestSuite, NoPositionalWithExtras)
+{
+    cxxopts::Options options("posargmaster", "shows incorrect handling");
+    options.add_options()
+        ("dummy", "oh no", cxxopts::value<std::string>());
+
+    Argv av({"extras", "--", "a", "b", "c", "d"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    auto old_argv = argv;
+    auto old_argc = argc;
+
+    auto result = options.parse(argc, argv);
+
+    auto& unmatched = result.unmatched();
+    std::vector<std::string> expectedValue{"a", "b", "c", "d"};
+    EXPECT_EQ(unmatched, expectedValue);
+}
+
+TEST(OptionTestSuite, PositionalNotValid)
+{
+    cxxopts::Options options("positional_invalid", "invalid positional argument");
+    options.add_options()
+        ("long", "a long option", cxxopts::value<std::string>());
+
+    options.parse_positional("something");
+
+    Argv av({"foobar", "bar", "baz"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    EXPECT_THROW(options.parse(argc, argv), cxxopts::exceptions::no_such_option);
+}
+
+TEST(OptionTestSuite, PositionalWithEmptyArguments)
+{
+    cxxopts::Options options("positional_with_empty_arguments", "positional with empty argument");
+    options.add_options()
+        ("long", "a long option", cxxopts::value<std::string>())
+        ("program", "program to run", cxxopts::value<std::string>())
+        ("programArgs", "program arguments", cxxopts::value<std::vector<std::string>>());
+
+    options.parse_positional("program", "programArgs");
+
+    Argv av({"foobar", "--long", "long_value", "--", "someProgram", "ab", "-c", "d", "--ef", "gh", "--ijk=lm", "n", "", "o", });
+    std::vector<std::string> expected({"ab", "-c", "d", "--ef", "gh", "--ijk=lm", "n", "", "o", });
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+    auto actual = result["programArgs"].as<std::vector<std::string>>();
+
+    EXPECT_EQ(result.count("program"), 1);
+    EXPECT_STREQ(result["program"].as<std::string>().c_str(), "someProgram");
+    EXPECT_EQ(result.count("programArgs"), expected.size());
+    EXPECT_EQ(actual, expected);
+}
+
+TEST(OptionTestSuite, PositionalWithListDelimiter)
+{
+    std::string single;
+    std::vector<std::string> positional;
+
+    cxxopts::Options options("test_all_positional_list_delimiter", " - test all positional with list delimiters");
+    options.add_options()
+        ("single", "Single positional param", cxxopts::value<std::string>(single))
+        ("positional", "Positional parameters vector", cxxopts::value<std::vector<std::string>>(positional));
+
+    Argv av({"tester", "a,b", "c,d", "e"});
+
+    auto argc = av.argc();
+    auto argv = av.argv();
+
+    std::vector<std::string> pos_names = {"single", "positional"};
+
+    options.parse_positional(pos_names.begin(), pos_names.end());
+
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(result.unmatched().size(), 0);
+    EXPECT_EQ(positional.size(), 2);
+
+    EXPECT_STREQ(single.c_str(), "a,b");
+    EXPECT_STREQ(positional[0].c_str(), "c,d");
+    EXPECT_STREQ(positional[1].c_str(), "e");
+}
+
+TEST(OptionTestSuite, EmptyWithImplicitValue)
+{
+    cxxopts::Options options("empty_implicit", "doesn't handle empty");
+    options.add_options()
+        ("implicit", "Has implicit", cxxopts::value<std::string>()
+        ->implicit_value("foo"));
+
+    Argv av({"implicit", "--implicit="});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(result.count("implicit"), 1);
+    EXPECT_STREQ(result["implicit"].as<std::string>().c_str(), "");
+}
+
+TEST(OptionTestSuite, BooleanWithoutImplicitValue_tc1)
+{
+    // When no value provided
+    cxxopts::Options options("no_implicit", "bool without an implicit value");
+    options.add_options()
+        ("bool", "Boolean without implicit", cxxopts::value<bool>()
+        ->no_implicit_value());
+
+    Argv av({"no_implicit", "--bool"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    EXPECT_THROW(options.parse(argc, argv), cxxopts::exceptions::missing_argument);
+}
+
+TEST(OptionTestSuite, BooleanWithoutImplicitValue_tc2)
+{
+    // With equal-separated true
+    cxxopts::Options options("no_implicit", "bool without an implicit value");
+    options.add_options()
+        ("bool", "Boolean without implicit", cxxopts::value<bool>()
+        ->no_implicit_value());
+
+    Argv av({"no_implicit", "--bool=true"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+    EXPECT_EQ(result.count("bool"), 1);
+    EXPECT_EQ(result["bool"].as<bool>(), true);
+}
+
+TEST(OptionTestSuite, BooleanWithoutImplicitValue_tc3)
+{
+    // With space-separated false
+    cxxopts::Options options("no_implicit", "bool without an implicit value");
+    options.add_options()
+        ("bool", "Boolean without implicit", cxxopts::value<bool>()
+        ->no_implicit_value());
+
+    Argv av({"no_implicit", "--bool=false"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+    EXPECT_EQ(result.count("bool"), 1);
+    EXPECT_EQ(result["bool"].as<bool>(), false);
+}
+
+TEST(OptionTestSuite, BooleanWithoutImplicitValue_tc4)
+{
+    // With space-separated true
+    cxxopts::Options options("no_implicit", "bool without an implicit value");
+    options.add_options()
+        ("bool", "Boolean without implicit", cxxopts::value<bool>()
+        ->no_implicit_value());
+
+    Argv av({"no_implicit", "--bool", "true"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+    EXPECT_EQ(result.count("bool"), 1);
+    EXPECT_EQ(result["bool"].as<bool>(), true);
+}
+
+TEST(OptionTestSuite, BooleanWithoutImplicitValue_tc5)
+{
+    // With space-separated false
+    cxxopts::Options options("no_implicit", "bool without an implicit value");
+    options.add_options()
+        ("bool", "Boolean without implicit", cxxopts::value<bool>()
+        ->no_implicit_value());
+
+    Argv av({"no_implicit", "--bool", "false"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+    EXPECT_EQ(result.count("bool"), 1);
+    EXPECT_EQ(result["bool"].as<bool>(), false);
+}
+
+TEST(OptionTestSuite, Default_Values_tc1)
+{
+    // Sets defaults
+    cxxopts::Options options("defaults", "has defaults");
+    options.add_options()
+        ("default", "Has implicit", cxxopts::value<int>()->default_value("42"))
+        ("v,vector", "Default vector", cxxopts::value<std::vector<int>>()
+        ->default_value("1,4"));
+
+    Argv av({"implicit"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+    EXPECT_EQ(result.count("default"), 0);
+    EXPECT_EQ(result["default"].as<int>(), 42);
+
+    auto& v = result["vector"].as<std::vector<int>>();
+    EXPECT_EQ(v.size(), 2);
+    EXPECT_EQ(v[0], 1);
+    EXPECT_EQ(v[1], 4);
+}
+
+TEST(OptionTestSuite, Default_Values_tc2)
+{
+    // When values provided
+    cxxopts::Options options("defaults", "has defaults");
+    options.add_options()
+        ("default", "Has implicit", cxxopts::value<int>()->default_value("42"))
+        ("v,vector", "Default vector", cxxopts::value<std::vector<int>>()
+        ->default_value("1,4"));
+
+    Argv av({"implicit", "--default", "5"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+    EXPECT_EQ(result.count("default"), 1);
+    EXPECT_EQ(result["default"].as<int>(), 5);
+}
+
+TEST(OptionTestSuite, ParseIntoAReference)
+{
+    int value = 0;
+    bool b_value = true;
+
+    cxxopts::Options options("into_reference", "parses into a reference");
+    options.add_options()
+        ("ref", "A reference", cxxopts::value(value))
+        ("bool", "A bool", cxxopts::value(b_value));
+
+    Argv av({"into_reference", "--ref", "42"});
+
+    auto argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+    EXPECT_EQ(result.count("ref"), 1);
+    EXPECT_EQ(value, 42);
+    EXPECT_EQ(result.count("bool"), 0);
+    EXPECT_EQ(b_value, true);
+}
+
+TEST(OptionTestSuite, Integers)
+{
+    cxxopts::Options options("parses_integers", "parses integers correctly");
+    options.add_options()
+        ("positional", "Integers", cxxopts::value<std::vector<int>>());
+
+    Argv av({"ints", "--", "5", "6", "-6", "0", "0xab", "0xAf", "0x0"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    options.parse_positional("positional");
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(result.count("positional"), 7);
+
+    auto& positional = result["positional"].as<std::vector<int>>();
+    EXPECT_EQ(positional.size(), 7);
+    EXPECT_EQ(positional[0], 5);
+    EXPECT_EQ(positional[1], 6);
+    EXPECT_EQ(positional[2], -6);
+    EXPECT_EQ(positional[3], 0);
+    EXPECT_EQ(positional[4], 0xab);
+    EXPECT_EQ(positional[5], 0xaf);
+    EXPECT_EQ(positional[6], 0x0);
+}
+
+TEST(OptionTestSuite, LeadingZeroIntegers)
+{
+    cxxopts::Options options("parses_integers", "parses integers correctly");
+    options.add_options()
+        ("positional", "Integers", cxxopts::value<std::vector<int>>());
+
+    Argv av({"ints", "--", "05", "06", "0x0ab", "0x0001"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    options.parse_positional("positional");
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(result.count("positional"), 4);
+
+    auto& positional = result["positional"].as<std::vector<int>>();
+    EXPECT_EQ(positional.size(), 4);
+    EXPECT_EQ(positional[0], 5);
+    EXPECT_EQ(positional[1], 6);
+    EXPECT_EQ(positional[2], 0xab);
+    EXPECT_EQ(positional[3], 0x1);
+}
+
+TEST(OptionTestSuite, UnsignedIntegers)
+{
+    cxxopts::Options options("parses_unsigned", "detects unsigned errors");
+    options.add_options()
+        ("positional", "Integers", cxxopts::value<std::vector<unsigned int>>());
+
+    Argv av({"ints", "--", "-2"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    options.parse_positional("positional");
+    EXPECT_THROW(options.parse(argc, argv), cxxopts::exceptions::incorrect_argument_type);
+}
+
+TEST(OptionTestSuite, IntegerBounds)
+{
+    // No overflow
+    cxxopts::Options options("integer_boundaries", "check min/max integer");
+    options.add_options()
+        ("positional", "Integers", cxxopts::value<std::vector<int8_t>>());
+
+    Argv av({"ints", "--", "127", "-128", "0x7f", "-0x80", "0x7e"});
+
+    auto argv = av.argv();
+    auto argc = av.argc();
+
+    options.parse_positional("positional");
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(result.count("positional"), 5);
+
+    auto& positional = result["positional"].as<std::vector<int8_t>>();
+    EXPECT_EQ(positional[0], 127);
+    EXPECT_EQ(positional[1], -128);
+    EXPECT_EQ(positional[2], 0x7f);
+    EXPECT_EQ(positional[3], -0x80);
+    EXPECT_EQ(positional[4], 0x7e);
+}
+
+TEST(OptionTestSuite, OverflowOnBoundary)
+{
+    using namespace cxxopts::values;
+
+    int8_t si;
+    uint8_t ui;
+
+    EXPECT_THROW((integer_parser("128", si)), cxxopts::exceptions::incorrect_argument_type);
+    EXPECT_THROW((integer_parser("-129", si)), cxxopts::exceptions::incorrect_argument_type);
+    EXPECT_THROW((integer_parser("256", ui)), cxxopts::exceptions::incorrect_argument_type);
+    EXPECT_THROW((integer_parser("-0x81", si)), cxxopts::exceptions::incorrect_argument_type);
+    EXPECT_THROW((integer_parser("0x80", si)), cxxopts::exceptions::incorrect_argument_type);
+    EXPECT_THROW((integer_parser("0x100", ui)), cxxopts::exceptions::incorrect_argument_type);
+}
+
+TEST(OptionTestSuite, IntegerOverflow)
+{
+    using namespace cxxopts::values;
+
+    cxxopts::Options options("reject_overflow", "rejects overflowing integers");
+    options.add_options()
+        ("positional", "Integers", cxxopts::value<std::vector<int8_t>>());
+
+    Argv av({"ints", "--", "128"});
+
+    auto argv = av.argv();
+    auto argc = av.argc();
+
+    options.parse_positional("positional");
+    EXPECT_THROW(options.parse(argc, argv), cxxopts::exceptions::incorrect_argument_type);
+
+    int integer = 0;
+    EXPECT_THROW((integer_parser("23423423423", integer)), cxxopts::exceptions::incorrect_argument_type);
+    EXPECT_THROW((integer_parser("234234234234", integer)), cxxopts::exceptions::incorrect_argument_type);
+}
+
+TEST(OptionTestSuite, Floats)
+{
+    cxxopts::Options options("parses_floats", "parses floats correctly");
+    options.add_options()
+        ("double", "Double precision", cxxopts::value<double>())
+        ("positional", "Floats", cxxopts::value<std::vector<float>>());
+
+    Argv av({"floats", "--double", "0.5", "--", "4", "-4", "1.5e6", "-1.5e6"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    options.parse_positional("positional");
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(result.count("double"), 1);
+    EXPECT_EQ(result.count("positional"), 4);
+
+    EXPECT_EQ(result["double"].as<double>(), 0.5);
+
+    auto& positional = result["positional"].as<std::vector<float>>();
+    EXPECT_EQ(positional[0], 4);
+    EXPECT_EQ(positional[1], -4);
+    EXPECT_EQ(positional[2], 1.5e6);
+    EXPECT_EQ(positional[3], -1.5e6);
+}
+
+TEST(OptionTestSuite, InvalidIntegers)
+{
+    cxxopts::Options options("invalid_integers", "rejects invalid integers");
+    options.add_options()
+    ("positional", "Integers", cxxopts::value<std::vector<int>>());
+
+    Argv av({"ints", "--", "Ae"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    options.parse_positional("positional");
+    EXPECT_THROW(options.parse(argc, argv), cxxopts::exceptions::incorrect_argument_type);
+}
+
+TEST(OptionTestSuite, Booleans)
+{
+    cxxopts::Options options("parses_floats", "parses floats correctly");
+    options.add_options()
+        ("bool", "A Boolean", cxxopts::value<bool>())
+        ("debug", "Debugging", cxxopts::value<bool>())
+        ("timing", "Timing", cxxopts::value<bool>())
+        ("verbose", "Verbose", cxxopts::value<bool>())
+        ("dry-run", "Dry Run", cxxopts::value<bool>())
+        ("noExplicitDefault", "No Explicit Default", cxxopts::value<bool>())
+        ("defaultTrue", "Timing", cxxopts::value<bool>()->default_value("true"))
+        ("defaultFalse", "Timing", cxxopts::value<bool>()->default_value("false"))
+        ("others", "Other arguments", cxxopts::value<std::vector<std::string>>())
+        ;
+
+    options.parse_positional("others");
+
+    Argv av({"booleans", "--bool=false", "--debug=true", "--timing", "--verbose=1", "--dry-run=0", "extra"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(result.count("bool"), 1);
+    EXPECT_EQ(result.count("debug"), 1);
+    EXPECT_EQ(result.count("timing"), 1);
+    EXPECT_EQ(result.count("verbose"), 1);
+    EXPECT_EQ(result.count("dry-run"), 1);
+    EXPECT_EQ(result.count("noExplicitDefault"), 0);
+    EXPECT_EQ(result.count("defaultTrue"), 0);
+    EXPECT_EQ(result.count("defaultFalse"), 0);
+
+    EXPECT_EQ(result["bool"].as<bool>(), false);
+    EXPECT_EQ(result["debug"].as<bool>(), true);
+    EXPECT_EQ(result["timing"].as<bool>(), true);
+    EXPECT_EQ(result["verbose"].as<bool>(), true);
+    EXPECT_EQ(result["dry-run"].as<bool>(), false);
+    EXPECT_EQ(result["noExplicitDefault"].as<bool>(), false);
+    EXPECT_EQ(result["defaultTrue"].as<bool>(), true);
+    EXPECT_EQ(result["defaultFalse"].as<bool>(), false);
+
+    EXPECT_EQ(result.count("others"), 1);
+}
+
+TEST(OptionTestSuite, StdVector)
+{
+    std::vector<double> vector;
+    cxxopts::Options options("vector", " - tests vector");
+    options.add_options()
+        ("vector", "an vector option", cxxopts::value<std::vector<double>>(vector));
+
+    Argv av({"vector", "--vector", "1,-2.1,3,4.5"});
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    options.parse(argc, argv);
+
+    EXPECT_EQ(vector.size(), 4);
+    EXPECT_EQ(vector[0], 1);
+    EXPECT_EQ(vector[1], -2.1);
+    EXPECT_EQ(vector[2], 3);
+    EXPECT_EQ(vector[3], 4.5);
+}
+
+// #ifdef CXXOPTS_HAS_OPTIONAL
+// TEST(OptionTestSuite, StdOptional)
+// {
+//     std::optional<std::string> optional;
+//     cxxopts::Options options("optional", " - tests optional");
+//     options.add_options()
+//         ("optional", "an optional option", cxxopts::value<std::optional<std::string>>(optional));
+
+//     Argv av({"optional", "--optional", "foo"});
+
+//     auto** argv = av.argv();
+//     auto argc = av.argc();
+
+//     options.parse(argc, argv);
+
+//     EXPECT_TRUE(optional.has_value());
+//     // EXPECT_STREQ(*optional, "foo");
+// }
+// #endif
+
+TEST(OptionTestSuite, UnrecognisedOptions)
+{
+    cxxopts::Options options("unknown_options", " - test unknown options");
+
+    options.add_options()
+        ("long", "a long option")
+        ("s,short", "a short option");
+
+    Argv av({
+        "unknown_options",
+        "--unknown",
+        "--long",
+        "-su",
+        "--another_unknown",
+        "-a",
+    });
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    // Default behaviour
+    EXPECT_THROW(options.parse(argc, argv), cxxopts::exceptions::no_such_option);
+
+    // After allowing unrecognised options
+    options.allow_unrecognised_options();
+    auto result = options.parse(argc, argv);
+    auto& unmatched = result.unmatched();
+    std::vector<std::string> expectedValue{"--unknown", "-u", "--another_unknown", "-a"};
+    EXPECT_EQ(unmatched, expectedValue);
+}
+
+TEST(OptionTestSuite, AllowBadShortSyntax)
+{
+    cxxopts::Options options("unknown_options", " - test unknown options");
+
+    options.add_options()
+        ("long", "a long option")
+        ("s,short", "a short option");
+
+    Argv av({
+        "--ab?",
+        "-?b?#@"
+    });
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    // Default behaviour
+    EXPECT_THROW(options.parse(argc, argv), cxxopts::exceptions::invalid_option_syntax);
+
+    // After allowing unrecognised options
+    options.allow_unrecognised_options();
+    EXPECT_NO_THROW(options.parse(argc, argv));
+    EXPECT_EQ(argc, 2);
+    // EXPECT_EQ(argv[1], Catch::Equals("-?b?#@"));
+}
+
+TEST(OptionTestSuite, InvalidOptionSyntax)
+{
+    cxxopts::Options options("invalid_syntax", " - test invalid syntax");
+
+    Argv av({
+        "invalid_syntax",
+        "--a",
+    });
+
+    auto** argv = av.argv();
+    auto argc = av.argc();
+
+    // Default behaviour
+    EXPECT_THROW(options.parse(argc, argv), cxxopts::exceptions::invalid_option_syntax);
+}
+
+TEST(OptionTestSuite, OptionsEmpty)
+{
+    cxxopts::Options options("Options list empty", " - test empty option list");
+    options.add_options();
+    options.add_options("");
+    options.add_options("", {});
+    options.add_options("test");
+
+    Argv argv_({
+        "test",
+        "--unknown"
+        });
+    auto argc = argv_.argc();
+    auto** argv = argv_.argv();
+
+    EXPECT_TRUE(options.groups().empty());
+    EXPECT_THROW(options.parse(argc, argv), cxxopts::exceptions::no_such_option);
+}
+
+TEST(OptionTestSuite, InitializerListWithGroup)
+{
+    cxxopts::Options options("Initializer list group", " - test initializer list with group");
+
+    options.add_options("", {
+        {"a, address", "server address", cxxopts::value<std::string>()->default_value("127.0.0.1")},
+        {"p, port",  "server port",  cxxopts::value<std::string>()->default_value("7110"), "PORT"},
+    });
+
+    cxxopts::Option help{"h,help", "Help"};
+
+    options.add_options("TEST_GROUP", {
+        {"t, test", "test option"},
+        help
+    });
+
+    Argv argv({
+        "test",
+        "--address",
+        "10.0.0.1",
+        "-p",
+        "8000",
+        "-t",
+        });
+    auto** actual_argv = argv.argv();
+    auto argc = argv.argc();
+    auto result = options.parse(argc, actual_argv);
+
+    EXPECT_EQ(options.groups().size(), 2);
+    EXPECT_EQ(result.count("address"), 1);
+    EXPECT_EQ(result.count("port"), 1);
+    EXPECT_EQ(result.count("test"), 1);
+    EXPECT_EQ(result.count("help"), 0);
+    EXPECT_EQ(result["address"].as<std::string>(), "10.0.0.1");
+    EXPECT_EQ(result["port"].as<std::string>(), "8000");
+    EXPECT_TRUE(result["test"].as<bool>());
+}
+
+TEST(OptionTestSuite, Option_add_with_add_option_string_Option)
+{
+    cxxopts::Options options("Option add with add_option", " - test Option add with add_option(string, Option)");
+
+    cxxopts::Option option_1("t,test", "test option", cxxopts::value<int>()->default_value("7"), "TEST");
+
+    options.add_option("", option_1);
+    options.add_option("TEST", {"a,aggregate", "test option 2", cxxopts::value<int>(), "AGGREGATE"});
+    options.add_option("TEST", {"multilong,m,multilong-alias", "test option 3", cxxopts::value<int>(), "An option with multiple long names"});
+
+    Argv argv_({
+        "test",
+        "--test",
+        "5",
+        "-a",
+        "4",
+        "--multilong-alias",
+        "6"
+        });
+    auto argc = argv_.argc();
+    auto** argv = argv_.argv();
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(result.arguments().size(), 3);
+    EXPECT_EQ(options.groups().size(), 2);
+    EXPECT_EQ(result.count("address"), 0);
+    EXPECT_EQ(result.count("aggregate"), 1);
+    EXPECT_EQ(result.count("test"), 1);
+    EXPECT_EQ(result["aggregate"].as<int>(), 4);
+    EXPECT_EQ(result["multilong"].as<int>(), 6);
+    EXPECT_EQ(result["multilong-alias"].as<int>(), 6);
+    EXPECT_EQ(result["m"].as<int>(), 6);
+    EXPECT_EQ(result["test"].as<int>(), 5);
+}
+
+TEST(OptionTestSuite, ConstArray)
+{
+    const char* const option_list[] = {"empty", "options"};
+    cxxopts::Options options("Empty options", " - test constness");
+    auto result = options.parse(2, option_list);
+}
+
+TEST(OptionTestSuite, ParameterFollowOption)
+{
+    cxxopts::Options options("param_follow_opt", " - test parameter follow option without space.");
+    options.add_options()
+        ("j,job", "Job", cxxopts::value<std::vector<unsigned>>());
+    Argv av({"implicit",
+        "-j", "9",
+        "--job", "7",
+        "--job=10",
+        "-j5",
+    });
+
+    auto ** argv = av.argv();
+    auto argc = av.argc();
+
+    auto result = options.parse(argc, argv);
+
+    EXPECT_EQ(result.count("job"), 4);
+
+    auto job_values = result["job"].as<std::vector<unsigned>>();
+    EXPECT_EQ(job_values[0], 9);
+    EXPECT_EQ(job_values[1], 7);
+    EXPECT_EQ(job_values[2], 10);
+    EXPECT_EQ(job_values[3], 5);
+}
+
+TEST(OptionTestSuite, Iterator)
+{
+    cxxopts::Options options("tester", " - test iterating over parse result");
+
+    options.add_options()
+        ("long", "a long option")
+        ("s,short", "a short option")
+        ("a", "a short-only option")
+        ("value", "an option with a value", cxxopts::value<std::string>())
+        ("default", "an option with default value", cxxopts::value<int>()->default_value("42"))
+        ("nothing", "won't exist", cxxopts::value<std::string>())
+        ;
+
+    Argv argv({
+        "tester",
+        "--long",
+        "-s",
+        "-a",
+        "--value",
+        "value",
+    });
+
+    auto** actual_argv = argv.argv();
+    auto argc = argv.argc();
+
+    auto result = options.parse(argc, actual_argv);
+
+    auto iter = result.begin();
+
+    EXPECT_NE(iter, result.end());
+    EXPECT_STREQ(iter->key().c_str(), "long");
+    EXPECT_STREQ(iter->value().c_str(), "true");
+
+    EXPECT_NE(++iter, result.end());
+    EXPECT_STREQ(iter->key().c_str(), "short");
+    EXPECT_STREQ(iter->value().c_str(), "true");
+
+    EXPECT_NE(++iter, result.end());
+    EXPECT_STREQ(iter->key().c_str(), "a");
+    EXPECT_STREQ(iter->value().c_str(), "true");
+
+    EXPECT_NE(++iter, result.end());
+    EXPECT_STREQ(iter->key().c_str(), "value");
+    EXPECT_STREQ(iter->value().c_str(), "value");
+
+    EXPECT_NE(++iter, result.end());
+    EXPECT_STREQ(iter->key().c_str(), "default");
+    EXPECT_STREQ(iter->value().c_str(), "42");
+    
+    EXPECT_EQ(++iter, result.end());
+}
+
+TEST(OptionTestSuite, IteratorNoArgs) {
+    cxxopts::Options options("tester", " - test iterating over parse result");
+
+    options.add_options()
+        ("value", "an option with a value", cxxopts::value<std::string>())
+        ("default", "an option with default value", cxxopts::value<int>()->default_value("42"))
+        ("nothing", "won't exist", cxxopts::value<std::string>())
+        ;
+
+    Argv argv({
+        "tester",
+    });
+
+    auto** actual_argv = argv.argv();
+    auto argc = argv.argc();
+
+    auto result = options.parse(argc, actual_argv);
+
+    auto iter = result.begin();
+
+    EXPECT_NE(iter, result.end());
+    EXPECT_STREQ(iter->key().c_str(), "default");
+    EXPECT_STREQ(iter->value().c_str(), "42");
+    
+    ++iter;
+    EXPECT_EQ(iter, result.end());
+}
+
+TEST(OptionTestSuite, NoOptionsHelp) {
+    std::vector<std::string> positional;
+
+    cxxopts::Options options("test", "test no options help");
+
+    // explicitly setting custom help empty to overwrite
+    // default "[OPTION...]" when there are no options
+    options.positional_help("<posArg1>...<posArgN>")
+        .custom_help("")
+        .add_options()
+        ("positional", "", cxxopts::value<std::vector<std::string>>(positional));
+
+    Argv av({"test", "posArg1", "posArg2", "posArg3"});
+
+    auto argc   = av.argc();
+    auto** argv = av.argv();
+
+    options.parse_positional({"positional"});
+
+    EXPECT_NO_THROW(options.parse(argc, argv));
+    EXPECT_NE(options.help().find("test <posArg1>...<posArgN>"), std::string::npos);
 }
 ```
 </details>
