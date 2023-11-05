@@ -4101,3 +4101,135 @@ TEST(OptionTestSuite, NoOptionsHelp) {
 }
 ```
 </details>
+
+<details>
+<summary><b>DataBaseTests.cpp</b></summary>
+
+```c++
+#include <iostream>
+#include <vector>
+#include <gtest/gtest.h>
+#include <gmock/gmock.h>
+
+using ::testing::AtLeast;
+using ::testing::Return;
+using ::testing::_;
+using ::testing::Invoke;
+using ::testing::DoDefault;
+using ::testing::DoAll;
+
+class DataBaseConnect {
+ public:
+    // virtual bool login(std::string username, std::string password) { return true;}
+    virtual bool login(std::string username, std::string password) {
+        std:: cout << "ORIGINAL LOGIN ..." << std::endl;
+        return false;
+    }
+    virtual bool logout(std::string username) { return true;}
+    virtual int fetchRecord() { return -1;}
+};
+
+class MockDataBaseConnect : public DataBaseConnect {
+ public:
+    MOCK_METHOD2(login, bool (std::string username, std::string password));
+    MOCK_METHOD1(logout, bool (std::string username));
+    MOCK_METHOD0(fetchRecord, int ());
+};
+
+class MyDataBase {
+ public:
+    MyDataBase(DataBaseConnect &_dbC): dbc(_dbC) {}
+
+    int Init(std::string username, std::string password) {
+        if (dbc.login(username, password) != true) {
+            std::cout << "DB FAILURE" << std::endl;
+            return -1;
+        } else {
+            std::cout << "DB SUCCESS" << std::endl;
+            return 1;
+        }
+    }
+ private:
+    DataBaseConnect &dbc;
+};
+
+struct testABC {
+    bool dummyLogin(std::string a, std::string b) {
+        std::cout << "Dummy Login get called." << std::endl;
+        return true;
+    }
+};
+
+TEST(MyDataBaseTestSuite, DISABLED_LoginSuccess_tc1) {
+    //  Arrange
+    MockDataBaseConnect mDB;
+    MyDataBase db(mDB);
+
+    // EXPECT_CALL(mDB, login("Terminator", "I'm back"))
+    //     .Times(AtLeast(1))
+    //     .WillOnce(Return(true));
+
+    EXPECT_CALL(mDB, login(_, _))
+        .Times(AtLeast(1))
+        .WillOnce(Return(true));
+
+    // Action
+    int retValue = db.Init("Terminator", "I'm back");
+
+    // Assert
+    EXPECT_EQ(retValue, 1);
+}
+
+TEST(MyDataBaseTestSuite, LoginSuccess_tc2) {
+    //  Arrange
+    MockDataBaseConnect mDB;
+    MyDataBase db(mDB);
+    testABC dbTest;
+
+    ON_CALL(mDB, login(_, _)).WillByDefault(Invoke(&dbTest, &testABC::dummyLogin));
+
+    EXPECT_CALL(mDB, login(_, _))
+        .Times(AtLeast(1))
+        .WillOnce(DoDefault());
+
+    // Action
+    int retValue = db.Init("Terminator", "I'm back");
+
+    // Assert
+    EXPECT_EQ(retValue, 1);
+}
+
+TEST(MyDataBaseTestSuite, LoginSuccess_tc3) {
+    //  Arrange
+    MockDataBaseConnect mDB;
+    MyDataBase db(mDB);
+    testABC dbTest;
+
+    EXPECT_CALL(mDB, login(_, _))
+        .Times(AtLeast(1))
+        .WillOnce(DoAll(Invoke(&dbTest, &testABC::dummyLogin), Return(true)));
+
+    // Action
+    int retValue = db.Init("Terminator", "I'm back");
+
+    // Assert
+    EXPECT_EQ(retValue, 1);
+}
+
+TEST(MyDataBaseTestSuite, LoginFailure) {
+    //  Arrange
+    MockDataBaseConnect mDB;
+    MyDataBase db(mDB);
+
+    EXPECT_CALL(mDB, login(_, _))
+        .Times(AtLeast(1))
+        .WillOnce(Return(false));
+
+    // Action
+    int retValue = db.Init("Terminator", "I'm back");
+
+    // Assert
+    EXPECT_EQ(retValue, -1);
+}
+```
+</details>
