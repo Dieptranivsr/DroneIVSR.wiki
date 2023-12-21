@@ -1,3 +1,7 @@
+## Example
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/d2d7bed6-40a2-4e08-957e-7cc9e8c333a9)
+
+
 ## Initializing a Git repository
 
 If your locally-hosted code isn't tracked by any VCS, the first step is to initialize a Git repository. If your project is already tracked by Git, skip to "[Importing a Git repository with the command line](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github#importing-a-git-repository-with-the-command-line)."
