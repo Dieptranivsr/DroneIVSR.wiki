@@ -47,7 +47,7 @@ ssh-ed25519 AAAAC3NzaC1lxxxxxxxxxxxxxxxxxxxxxxxxxxxx2z42iZBc6KceBfVmKrSkjk5oCh7B
 # In the upper-right corner of any page, click your profile photo, then click Settings.
 
 ```
-![Alt text](image.png)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/4a54200f-2b09-4327-a9d7-6d7c78527013)
 ```shell
 # In the "Access" section of the sidebar, click  SSH and GPG keys.
 
@@ -63,4 +63,4 @@ ssh-ed25519 AAAAC3NzaC1lxxxxxxxxxxxxxxxxxxxxxxxxxxxx2z42iZBc6KceBfVmKrSkjk5oCh7B
 
 # If prompted, confirm access to your account on GitHub. For more information, see "Sudo mode."
 ```
-![Alt text](image-1.png)
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/cdd886c9-16e4-47ff-90e8-8bbeec37f5ec)
