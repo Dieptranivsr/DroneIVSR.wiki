@@ -4,9 +4,9 @@ If your locally-hosted code isn't tracked by any VCS, the first step is to initi
 
 1. Open Terminal.
 
-1. Navigate to the root directory of your project.
+2. Navigate to the root directory of your project.
 
-1. Initialize the local directory as a Git repository. By default, the initial branch is called main.
+3. Initialize the local directory as a Git repository. By default, the initial branch is called main.
 
 If you’re using Git 2.28.0 or a later version, you can set the name of the default branch using -b.
 ```shell
