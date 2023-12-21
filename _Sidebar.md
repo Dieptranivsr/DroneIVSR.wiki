@@ -4,6 +4,7 @@
 
 1. [Github](#github)
     1. [Connect with ssh](https://github.com/Dieptranivsr/DroneIVSR/wiki/Set-up-to-connect-with-ssh)
+    1. [Push new repo from local machine](https://github.com/Dieptranivsr/DroneIVSR/wiki/Push-new-repo-from-local-machine)
     1. [Create repo](https://github.com/Dieptranivsr/DroneIVSR/wiki/create-github-repository-for-beginners)
     1. [Command Line Github](https://github.com/Dieptranivsr/DroneIVSR/wiki/Communication-with-Github)
     1. [Diagram Syntax](https://github.com/Dieptranivsr/DroneIVSR/wiki/Diagram-Syntax)
