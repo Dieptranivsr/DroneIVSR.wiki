@@ -1,4 +1,30 @@
+[Initializing a Git repository](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github#initializing-a-git-repository)
+If your locally-hosted code isn't tracked by any VCS, the first step is to initialize a Git repository. If your project is already tracked by Git, skip to "[Importing a Git repository with the command line](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github#importing-a-git-repository-with-the-command-line)."
 
+Open Terminal.
+
+Navigate to the root directory of your project.
+
+Initialize the local directory as a Git repository. By default, the initial branch is called main.
+
+If you’re using Git 2.28.0 or a later version, you can set the name of the default branch using -b.
+```shell
+git init -b main
+```
+If you’re using Git 2.27.1 or an earlier version, you can set the name of the default branch using git symbolic-ref.
+```shell
+git init && git symbolic-ref HEAD refs/heads/main
+```
+Add the files in your new local repository. This stages them for the first commit.
+```shell
+$ git add .
+```
+# Adds the files in the local repository and stages them for commit. To unstage a file, use 'git reset HEAD YOUR-FILE'.
+Commit the files that you've staged in your local repository.
+```shell
+$ git commit -m "First commit"
+```
+# Commits the tracked changes and prepares them to be pushed to a remote repository. To remove this commit and modify the file, use 'git reset --soft HEAD~1' and commit and add the file again.
 [Adding a local repository to GitHub using Git](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github#adding-a-local-repository-to-github-using-git)
 Before you can add your local repository to GitHub using Git, you must authenticate to GitHub on the command line. For more information, see "[About authentication to GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#authenticating-with-the-command-line)."
 
