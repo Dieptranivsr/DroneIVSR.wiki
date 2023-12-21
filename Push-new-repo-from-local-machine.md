@@ -1,11 +1,12 @@
-[Initializing a Git repository](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github#initializing-a-git-repository)
+## Initializing a Git repository
+
 If your locally-hosted code isn't tracked by any VCS, the first step is to initialize a Git repository. If your project is already tracked by Git, skip to "[Importing a Git repository with the command line](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github#importing-a-git-repository-with-the-command-line)."
 
-Open Terminal.
+1. Open Terminal.
 
-Navigate to the root directory of your project.
+1. Navigate to the root directory of your project.
 
-Initialize the local directory as a Git repository. By default, the initial branch is called main.
+1. Initialize the local directory as a Git repository. By default, the initial branch is called main.
 
 If you’re using Git 2.28.0 or a later version, you can set the name of the default branch using -b.
 ```shell
