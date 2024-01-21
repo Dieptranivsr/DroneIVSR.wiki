@@ -10,8 +10,8 @@
 [] ready to review
 
 ```txt
-[] work in progress
-[] under testing
+- [] work in progress
+- [] under testing
 [] testing in progress
 [] testing done
 [] offshore review pending
