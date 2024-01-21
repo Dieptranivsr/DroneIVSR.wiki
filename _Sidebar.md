@@ -3,6 +3,7 @@
 <!-- MarkdownTOC -->
 
 1. [Github](#github)
+    1. [Report status of task](https://github.com/Dieptranivsr/DroneIVSR/wiki/Report-status-of-task)
     1. [Connect with ssh](https://github.com/Dieptranivsr/DroneIVSR/wiki/Set-up-to-connect-with-ssh)
     1. [Push new repo from local machine](https://github.com/Dieptranivsr/DroneIVSR/wiki/Push-new-repo-from-local-machine)
     1. [Create repo](https://github.com/Dieptranivsr/DroneIVSR/wiki/create-github-repository-for-beginners)
