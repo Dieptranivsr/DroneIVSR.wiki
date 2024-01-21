@@ -9,6 +9,10 @@
 - [ ] offshore review completed
 - [ ] ready to review
 
+Function | MySQL / MariaDB | PostgreSQL | SQLite
+:------------ | :-------------| :-------------| :-------------
+substr | :heavy_check_mark: |  :white_check_mark: | :heavy_check_mark:
+
 | Task           | Time required | Assigned to   | Current Status | Finished | 
 |----------------|---------------|---------------|----------------|-----------|
 | Calendar Cache | > 5 hours  |  | in progress | - [x] ok?
