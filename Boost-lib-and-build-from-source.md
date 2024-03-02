@@ -4,12 +4,15 @@
 ### Rule of thumb for visibility settings
 When working out which visibility settings to use for the properties of your targets you can refer to the following table:
 
-First Header  | Second Header | Third Header |
- ------------ | :-----------: | -----------: |
-Content       |          *Long Cell*        ||
-Content       |   **Cell**    |         Cell |
-New section   |     More      |         Data |
-And more      | With an escaped '\|'       ||
+-tx-
+|             |          Grouping           || 
+First Header  | Second Header | Third Header | 
+ ------------ | :-----------: | -----------: | 
+Content       |          *Long Cell*        || 
+Content       |   **Cell**    |         Cell | 
+New section   |     More      |         Data | 
+And more      | With an escaped '\|'       || 
+[Prototype table]
 
 Who needs ? |      Others ||
 Target          | YES | NO |
