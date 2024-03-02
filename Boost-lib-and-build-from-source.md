@@ -3,6 +3,8 @@
 
 ### Rule of thumb for visibility settings
 When working out which visibility settings to use for the properties of your targets you can refer to the following table:
+
+-tx-
 | Who needs ? | Others ||
 Target | YES | NO |
  ----- | --- | -- |
