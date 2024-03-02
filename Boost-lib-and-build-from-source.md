@@ -2,7 +2,7 @@
 > In CMake, PUBLIC (for everyone) = INTERFACE (for the other) + PRIVATE (for me)
 
 ### Rule of thumb for visibility settings
-When working out which visibility settings to use for the properties of your targets you can refer to the following table:
+> When working out which visibility settings to use for the properties of your targets you can refer to the following table:
 
 <div class="block-language-tx"><table>
 <thead>
