@@ -4,6 +4,10 @@
 ### Rule of thumb for visibility settings
 When working out which visibility settings to use for the properties of your targets you can refer to the following table:
 
+Stage | Direct Products | ATP Yields
+----: | --------------: | ---------:
+Glycolysis | 2 ATP ||
+^^ | 2 NADH | 3--5 ATP |
 
 Who needs ? |      Others ||
 Target          | YES | NO |
