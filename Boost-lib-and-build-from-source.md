@@ -1,4 +1,6 @@
 
+` In CMake, PUBLIC (for everyone) = INTERFACE (for the other) + PRIVATE (for me
+
 Go to page. Link https://www.boost.org/users/history/version_1_82_0.html
 
 ```shell
