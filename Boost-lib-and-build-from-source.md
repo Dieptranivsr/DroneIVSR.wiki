@@ -7,7 +7,7 @@ When working out which visibility settings to use for the properties of your tar
 -tx-
 | Who needs ? |    Others ||
 Target          | YES | NO |
- -----          | --- | -- |
+ -----       | :---: | --: |
 YES | `PUBLIC` | `PRIVATE` |
 NO | `INTERFACE` |     N/A |
 
