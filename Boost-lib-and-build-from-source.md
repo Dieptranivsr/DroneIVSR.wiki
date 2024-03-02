@@ -99,5 +99,7 @@ target_link_libraries(boost_test
 )
 
 # https://cmake.org/cmake/help/latest/prop_gbl/CMAKE_CXX_KNOWN_FEATURES.html
-target_compile_features(boost_test PRIVATE cxx_std_17)
+target_compile_features(boost_test
+    PRIVATE
+        cxx_std_17)
 ```
