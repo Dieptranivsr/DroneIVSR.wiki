@@ -4,15 +4,38 @@
 ### Rule of thumb for visibility settings
 When working out which visibility settings to use for the properties of your targets you can refer to the following table:
 
--tx-
-|             |          Grouping           || 
-First Header  | Second Header | Third Header | 
- ------------ | :-----------: | -----------: | 
-Content       |          *Long Cell*        || 
-Content       |   **Cell**    |         Cell | 
-New section   |     More      |         Data | 
-And more      | With an escaped '\|'       || 
-[Prototype table]
+<div class="block-language-tx"><table>
+<thead>
+<tr>
+<th>First Header</th>
+<th style="text-align:center">Second Header</th>
+<th style="text-align:right">Third Header</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content</td>
+<td style="text-align:center" colspan="2"><em>Long Cell</em></td>
+</tr>
+<tr>
+<td>Content</td>
+<td style="text-align:center"><strong>Cell</strong></td>
+<td style="text-align:right">Cell</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td>New section</td>
+<td style="text-align:center">More</td>
+<td style="text-align:right">Data</td>
+</tr>
+<tr>
+<td>And more</td>
+<td style="text-align:center" colspan="2">With an escaped '|'</td>
+</tr>
+</tbody>
+</table>
+</div>
 
 Who needs ? |      Others ||
 Target          | YES | NO |
