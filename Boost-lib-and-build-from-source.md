@@ -31,6 +31,18 @@
 </table>
 </div>
 
+### The internal dependency tree
+> You can visualize the dependencies between the targets in your project with Graphviz:
+```
+$ cd build
+$ cmake --graphviz=project.dot ..
+$ dot -T svg project.dot -o project.svg
+```
+
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/1adf6712-eba5-46c0-a4aa-c1a7a6f35e52)
+
+The dependencies between targets in the cellular automata project.
+
 Go to page. Link https://www.boost.org/users/history/version_1_82_0.html
 
 ```shell
