@@ -1,6 +1,13 @@
 
 > In CMake, PUBLIC (for everyone) = INTERFACE (for the other) + PRIVATE (for me)
 
+### Rule of thumb for visibility settings
+When working out which visibility settings to use for the properties of your targets you can refer to the following table:
+| - | - |
+| Target | YES | NO |
+| YES | `PUBLIC` | `PRIVATE` |
+| NO | `INTERFACE` | N/A |
+
 Go to page. Link https://www.boost.org/users/history/version_1_82_0.html
 
 ```shell
