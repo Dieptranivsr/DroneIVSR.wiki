@@ -52,6 +52,7 @@
 
 1. [C++](#c++)
     1. [Get code coverage Using CMake](https://github.com/Dieptranivsr/DroneIVSR/wiki/CPlusPlus-Get-code-coverage-Using-CMake)
+    1. [Boost Libraries](https://github.com/Dieptranivsr/DroneIVSR/wiki/Boost-lib-and-build-from-source)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array)
     1. [Assigns the given value to the elements in the range (vector)](https://github.com/Dieptranivsr/DroneIVSR/wiki/Assigns-the-given-value-to-the-elements-in-the-range-(vector))
     1. [Templates](#templates)
