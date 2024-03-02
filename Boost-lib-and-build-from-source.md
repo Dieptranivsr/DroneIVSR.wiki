@@ -7,41 +7,29 @@ When working out which visibility settings to use for the properties of your tar
 <div class="block-language-tx"><table>
 <thead>
 <tr>
-<th>First Header</th>
-<th style="text-align:center">Second Header</th>
-<th style="text-align:right">Third Header</th>
+<th>Who need ?</th>
+<th style="text-align:center" colspan="2">Long Cell</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Content</td>
-<td style="text-align:center" colspan="2"><em>Long Cell</em></td>
+<td><strong>Target</strong></td>
+<td style="text-align:center"><strong>YES</strong></td>
+<td style="text-align:center"><strong>NO</strong></td>
 </tr>
 <tr>
-<td>Content</td>
-<td style="text-align:center"><strong>Cell</strong></td>
-<td style="text-align:right">Cell</td>
-</tr>
-</tbody>
-<tbody>
-<tr>
-<td>New section</td>
-<td style="text-align:center">More</td>
-<td style="text-align:right">Data</td>
+<td><strong>YES</strong></td>
+<td style="text-align:center">PUBLIC</td>
+<td style="text-align:center">PRIVATE</td>
 </tr>
 <tr>
-<td>And more</td>
-<td style="text-align:center" colspan="2">With an escaped '|'</td>
+<td><strong>NO</strong></td>
+<td style="text-align:center">INTERFACE</td>
+<td style="text-align:center">N/A</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-Who needs ? |      Others ||
-Target          | YES | NO |
- -----:      | :---: | --: |
-YES | `PUBLIC` | `PRIVATE` |
-NO | `INTERFACE` |     N/A |
 
 Go to page. Link https://www.boost.org/users/history/version_1_82_0.html
 
