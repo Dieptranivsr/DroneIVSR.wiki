@@ -96,7 +96,8 @@ std::string checkFileExist() {
     static const std::regex pattern("^(/abc/def/ghi.)([0-9]{3}[A-Z]{3})(.txt)$");
     //  |       ^           (/abc/def/ghi.) ([0-9]{3}[A-Z]{3})  (.txt)      $       |
     //  | Start of line     /abc/def/ghi.       XXX     AAA     .txt    End of line |
-    //  |                                   X=[0-9]   A=[A-Z]                       |
+    //  |                                       ___       ___                       |
+    //  |                                   X = 0,9   A = A-Z                       |
 
     std::string searchFile{};
     for (const auto& entry : std::filesystem::directory_iterator{fullFolderPath}) {
