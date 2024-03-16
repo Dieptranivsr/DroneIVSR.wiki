@@ -1,8 +1,10 @@
+# Some problems can happen
+- :heavy_check_mark: [Replace switch case if there are many case by using std::map and typedef function pointer](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#replace-switch-case-if-there-are-many-case-by-using-stdmap-and-typedef-function-pointer)
+- [Others](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#Others)
 
+## Replace switch case if there are many case by using std::map and typedef function pointer
 
-### Replace switch case if there are many case by using std::map and typedef function pointer
-
-#### Before
+### Before
 ```c++
 #include <iostream>
 #include <cmath>
@@ -34,7 +36,7 @@ auto main () -> int {
 }
 ```
 
-#### After
+### After
 ```c++
 #include <iostream>
 #include <map>
@@ -81,3 +83,5 @@ auto main () -> int {
     return 0;
 }
 ```
+
+## Others
