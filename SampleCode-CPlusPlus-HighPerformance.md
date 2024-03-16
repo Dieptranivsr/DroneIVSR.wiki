@@ -1,5 +1,6 @@
 # Some problems can happen
 - [x] [Replace switch case if there are many case by using std::map and typedef function pointer](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#replace-switch-case-if-there-are-many-case-by-using-stdmap-and-typedef-function-pointer)
+- [x] [Check File Exist](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#check-file-exist)
 - [ ] [Others](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#Others)
 
 ## Replace switch case if there are many case by using std::map and typedef function pointer
@@ -81,6 +82,31 @@ auto main () -> int {
         value++;
     }
     return 0;
+}
+```
+## Check File Exist
+```c++
+#include <iostream>
+#include <string>
+#include <regex>
+#include <fstream>
+
+std::string checkFileExist() {
+    static const std::filesystem::path fullFolderPath{"/abc/def"};
+    static const std::regex pattern("^(/abc/def/ghi.)([0-9]{3}[A-Z]{3})(.txt)$");
+    //  |       ^           (/abc/def/ghi.) ([0-9]{3}[A-Z]{3})  (.txt)      $       |
+    //  | Start of line     /abc/def/ghi.       XXX     AAA     .txt    End of line |
+    //  |                                   X=[0-9]   A=[A-Z]                       |
+
+    std::string searchFile{};
+    for (const auto& entry : std::filesystem::directory_iterator{fullFolderPath}) {
+        auto tempPath = entry.path().string();
+        if ((true == entry.is_regular_file()) &&
+            (true == std::regex_match(tempPath.begin(), tempPath.end(), pattern))){
+            searchFile = tempPath;
+            break;
+        }
+    }
 }
 ```
 
