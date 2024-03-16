@@ -110,5 +110,7 @@ std::string checkFileExist() {
     }
 }
 ```
+### Knowledge improvement refers to regex
+![z5254971432629_6e5d8a56bb74941d1dd09e0653d602f9](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/82910bd5-4ccd-4fc7-a1d7-63a7d2c14d9b)
 
 ## Others
