@@ -4,12 +4,28 @@
 
 #### Before
 ```c++
+#include <iostream>
+#include <cmath>
+
 auto main () -> int {
     int key = 1, value = 1;
+    int a = 0;
 
     while (key < 3) {
         switch (key) {
-
+            case 0:
+            case 1:
+                a = value;
+                std::cerr << "a: " << a << std::endl;
+                break;
+            case 2:
+                a = std::pow(value, 10);
+                std::cerr << "a: " << a << std::endl;
+                break;
+            default:
+                // do something
+                break;
+        }
 
         key++;
         value++;
