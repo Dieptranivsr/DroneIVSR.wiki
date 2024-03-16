@@ -1,9 +1,9 @@
 # Some problems can happen
-- [x] [Replace switch case if there are many case by using std::map and typedef function pointer](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#replace-switch-case-if-there-are-many-case-by-using-stdmap-and-typedef-function-pointer)
+- [x] [Replace switch case if there are many case by using std::map and typedef function pointer](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#replace-switch-case-if-there-are-many-case-by-using-both-stdmap-and-typedef-function-pointer)
 - [x] [Check whether file exists in given folder](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#check-whether-file-exists-in-given-folder)
 - [ ] [Others](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#Others)
 
-## Replace switch case if there are many case by using std::map and typedef function pointer
+## Replace switch case if there are many case by using both std::map and typedef function pointer
 
 ### Before
 ```c++
