@@ -2,6 +2,7 @@
 - [x] [Replace switch case if there are many case by using std::map and typedef function pointer](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#replace-switch-case-if-there-are-many-case-by-using-both-stdmap-and-typedef-function-pointer)
 - [x] [Check whether file exists in given folder](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#check-whether-file-exists-in-given-folder)
    - [x] [Knowledge improvement refers to Regex](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#knowledge-improvement-refers-to-regex)
+- [x] [Compare two vectors](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#compare-two-vectors)
 - [ ] [Others](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#Others)
 
 ## Replace switch case if there are many case by using both std::map and typedef function pointer
@@ -127,10 +128,10 @@ auto function () -> int {
     std::array<int, MAX_SIZE + 1> array_1{1, 2, 3, ...};
     std::array<int, MAX_SIZE + 1> array_2{1, 2, 3, ...};
 
-    if (false == std::equal(array_1.begin(), array_1.end(), array_2 .data())) {
-        std::cout << "The contents of both sequences differ.";
-        std::equal(array_1.begin(), array_1.end(), array_2.data());
-        std::cout << "Updating value for array_2.\n";
+    if (false == std::equal(array_1.begin(), array_1.end(), array_2.data())) {
+        std::cout << "The contents of both sequences differ.\n";
+        std::copy(array_1.begin(), array_1.end(), array_2.data());
+        std::cout << "Updating value for array_2.";
     } else {
         std::cout << "The contents of both sequences are equal.\n";
     }
