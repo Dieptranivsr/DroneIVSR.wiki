@@ -117,20 +117,23 @@ std::string checkFileExist() {
 ## Compare two vectors
 ```c++
 #include <iostream>
-#include <string>
+#include <vector>
+#include <array>
+#include <algorithm>
 
 constexpr auto MAX_SIZE = 1024;
 
 auto function () -> int {
-    std::array<int, MAX_SIZE + 1> vector_1 = {1, 2, 3, ...};
-    std::array<int, MAX_SIZE + 1> vector_2 = {1, 2, 3, ...};
+    std::array<int, MAX_SIZE + 1> array_1{1, 2, 3, ...};
+    std::array<int, MAX_SIZE + 1> array_2{1, 2, 3, ...};
 
-    if (false == std::equal(vector_1.begin(), vector_1.end(), vector_2 .data())) {
+    if (false == std::equal(array_1.begin(), array_1.end(), array_2 .data())) {
         std::cout << "The contents of both sequences differ.";
-        std::equal(vector_1.begin(), vector_1.end(), vector_2 .data());
-        std::cout << "Updating value for vector_2.\n";
-    } else
+        std::equal(array_1.begin(), array_1.end(), array_2.data());
+        std::cout << "Updating value for array_2.\n";
+    } else {
         std::cout << "The contents of both sequences are equal.\n";
+    }
     ...
     return 0;
 }
