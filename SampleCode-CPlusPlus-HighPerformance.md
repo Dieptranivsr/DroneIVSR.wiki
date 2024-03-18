@@ -114,4 +114,26 @@ std::string checkFileExist() {
 ### Knowledge improvement refers to regex
 ![z5254971432629_6e5d8a56bb74941d1dd09e0653d602f9](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/82910bd5-4ccd-4fc7-a1d7-63a7d2c14d9b)
 
+## Compare two vectors
+```c++
+#include <iostream>
+#include <string>
+
+constexpr auto MAX_SIZE = 1024;
+
+auto function () -> int {
+    std::array<int, MAX_SIZE + 1> vector_1 = {1, 2, 3, ...};
+    std::array<int, MAX_SIZE + 1> vector_2 = {1, 2, 3, ...};
+
+    if (false == std::equal(vector_1.begin(), vector_1.end(), vector_2 .data())) {
+        std::cout << "The contents of both sequences differ.";
+        std::equal(vector_1.begin(), vector_1.end(), vector_2 .data());
+        std::cout << "Updating value for vector_2.\n";
+    } else
+        std::cout << "The contents of both sequences are equal.\n";
+    ...
+    return 0;
+}
+```
+
 ## Others
