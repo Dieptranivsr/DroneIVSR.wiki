@@ -4,8 +4,8 @@
    - [x] [Knowledge improvement refers to Regex](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#knowledge-improvement-refers-to-regex)
 - [x] [Compare two vectors](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#compare-two-vectors)
 - [x] [Dev Null (Shell script)](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#dev-null)
-- [x] [Advantages and Features of filesystem](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#advantages-and-features-of-filesystem)
 - [x] [Error Code (File system)]()
+   - [x] [Advantages and Features of filesystem](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#advantages-and-features-of-filesystem)
 - [ ] [Others](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#Others)
 
 ![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/0b038b0d-b7df-43d2-802c-5427ed97ebfd)
@@ -167,7 +167,7 @@ như vậy `echo hello >/dev/null 2>&1' có ý nghĩa là
 đang trỏ tới `/dev/null' nên standard error sẽ redirect tới `/dev/null'
 ```
 
-## Advantages and Features of filesystem
+### Advantages and Features of filesystem
 Let’s explore some of the key features provided by the <filesystem> library:
 
  - Path Manipulation: The file system library introduces the std::filesystem::path class to represent file system paths. This class encapsulates the platform-specific path representation and provides an easy way to manipulate and inspect paths.
