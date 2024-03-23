@@ -3,6 +3,7 @@
 - [x] [Check whether file exists in given folder](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#check-whether-file-exists-in-given-folder)
    - [x] [Knowledge improvement refers to Regex](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#knowledge-improvement-refers-to-regex)
 - [x] [Compare two vectors](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#compare-two-vectors)
+- [x] [Dev Null](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#dev-null)
 - [ ] [Others](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#Others)
 
 ## Replace switch case if there are many case by using both std::map and typedef function pointer
@@ -138,6 +139,18 @@ auto function () -> int {
     ...
     return 0;
 }
+```
+
+## DevNull
+```txt
+Còn /dev/null hoá ra là một device hay cũng là một file đặc biệt trong linux/unix thường được dùng để chứa các dữ liệu rác từ các input stream khi chúng ta không muốn xử lý hay muốn hiển thị nó, nói dễ hiểu hơn /dev/null giống như một Hố Đen có thể chứa tất cả các dữ liệu được redirect tới nó.
+
+Các toán tử > là các toán tử redirect từ luồng stream này sang luống stream khác.
+
+như vậy echo hello >/dev/null 2>&1 có ý nghĩa là
+
+>/dev/null: redirect tất cả các standard output sang /dev/null . Tương đương cách viết 1>/dev/null
+2>&1: redirect tất cả các standard error sang standard output. Nhưng thời điểm này standard output đang trỏ tới /dev/null nên standard error sẽ redirect tới /dev/null
 ```
 
 ## Others
