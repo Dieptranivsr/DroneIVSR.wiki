@@ -141,7 +141,7 @@ auto function () -> int {
 }
 ```
 
-## DevNull
+## Dev Null
 ```txt
 Còn /dev/null hoá ra là một device hay cũng là một file đặc biệt trong linux/unix thường được dùng để chứa các dữ liệu rác từ các input stream khi chúng ta không muốn xử lý hay muốn hiển thị nó, nói dễ hiểu hơn /dev/null giống như một Hố Đen có thể chứa tất cả các dữ liệu được redirect tới nó.
 
