@@ -5,6 +5,7 @@
 - [x] [Compare two vectors](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#compare-two-vectors)
 - [x] [Dev Null (Shell script)](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#dev-null)
 - [x] [Advantages and Features of filesystem](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#advantages-and-features-of-filesystem)
+- [x] [Error Code (File system)]()
 - [ ] [Others](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#Others)
 
 ![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/0b038b0d-b7df-43d2-802c-5427ed97ebfd)
