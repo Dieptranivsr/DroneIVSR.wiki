@@ -148,17 +148,18 @@ Mỗi file đều có một cái định danh gì đó để có thể cầm n�
 Một file descriptor được diễn đạt như một số nguyên dương, các chuẩn input, output 
 và error cũng không phải ngoại lệ,
 
-Còn /dev/null hoá ra là một device hay cũng là một file đặc biệt trong linux/unix
+Còn `/dev/null' hoá ra là một device hay cũng là một file đặc biệt trong linux/unix
 thường được dùng để chứa các dữ liệu rác từ các input stream khi chúng ta không muốn xử lý
-hay muốn hiển thị nó, nói dễ hiểu hơn /dev/null giống như một Hố Đen có thể chứa tất cả
+hay muốn hiển thị nó, nói dễ hiểu hơn `/dev/null' giống như một Hố Đen có thể chứa tất cả
 các dữ liệu được redirect tới nó.
 
 Các toán tử `>' là các toán tử redirect từ luồng stream này sang luống stream khác.
 
 như vậy `echo hello >/dev/null 2>&1' có ý nghĩa là
 
-- >/dev/null: redirect tất cả các standard output sang /dev/null . Tương đương cách viết 1>/dev/null
-- 2>&1: redirect tất cả các standard error sang standard output. Nhưng thời điểm này standard output đang trỏ tới /dev/null nên standard error sẽ redirect tới `/dev/null'
+- `>/dev/null': redirect tất cả các standard output sang /dev/null . Tương đương cách viết `1>/dev/null'
+- `2>&1': redirect tất cả các standard error sang standard output. Nhưng thời điểm này standard output 
+đang trỏ tới `/dev/null' nên standard error sẽ redirect tới `/dev/null'
 ```
 
 ## Others
