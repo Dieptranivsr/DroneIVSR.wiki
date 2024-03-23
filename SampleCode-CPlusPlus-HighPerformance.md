@@ -3,10 +3,10 @@
 - [x] [Check whether file exists in given folder](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#check-whether-file-exists-in-given-folder)
    - [x] [Knowledge improvement refers to Regex](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#knowledge-improvement-refers-to-regex)
 - [x] [Compare two vectors](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#compare-two-vectors)
-- [x] [Dev Null (Shell script)](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#dev-null)
 - [x] [Error Code (File system)]()
    - [x] [Advantages and Features of filesystem](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#advantages-and-features-of-filesystem)
 - [ ] [Others](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#Others)
+   - [x] [Dev Null (Shell script)](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#dev-null)
 
 ![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/0b038b0d-b7df-43d2-802c-5427ed97ebfd)
 
@@ -146,7 +146,7 @@ auto function () -> int {
 }
 ```
 
-## Dev Null
+### Dev Null
 ```txt
 mọi thứ trong linux đều là file, ngay cả các standard input, output và error cũng đều là file.
 Mỗi file đều có một cái định danh gì đó để có thể cầm nắm hay thao tác được đó là các file descriptor.
