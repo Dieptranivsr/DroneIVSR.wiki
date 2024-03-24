@@ -3,7 +3,7 @@
 - [x] [Check whether file exists in given folder](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#check-whether-file-exists-in-given-folder)
    - [x] [Knowledge improvement refers to Regex](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#knowledge-improvement-refers-to-regex)
 - [x] [Compare two vectors](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#compare-two-vectors)
-- [x] [Error Code (File system)]()
+- [x] [Error Code (File system)](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#error_code-in-filesystem)
    - [x] [Advantages and Features of filesystem](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#advantages-and-features-of-filesystem)
 - [ ] [Others](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#Others)
    - [x] [Dev Null (Shell script)](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#dev-null)
@@ -167,7 +167,9 @@ như vậy `echo hello >/dev/null 2>&1' có ý nghĩa là
 đang trỏ tới `/dev/null' nên standard error sẽ redirect tới `/dev/null'
 ```
 
-## error_code filesystem
+## error_code in filesystem
+ > #include <filesystem>
+ > #include <system_error>
  > bool std::filesystem::remove ( const [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path)& p, std::error_code& ec ) noexcept;
 
  > bool std::filesystem::create_directory( const std::filesystem::path& p, std::error_code& ec ) noexcept;
