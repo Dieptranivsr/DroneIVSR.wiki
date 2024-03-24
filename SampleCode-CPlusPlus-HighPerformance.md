@@ -171,8 +171,8 @@ như vậy `echo hello >/dev/null 2>&1' có ý nghĩa là
  > #include <filesystem>
  > #include <system_error>
  > bool std::filesystem::remove ( const std::filesystem::path& p, std::error_code& ec ) noexcept;
-
  > bool std::filesystem::create_directory ( const std::filesystem::path& p, std::error_code& ec ) noexcept;
+ > void std::filesystem::copy( const std::filesystem::path& from, const std::filesystem::path& to, std::filesystem::copy_options options, std::error_code& ec );
 
 ### Advantages and Features of filesystem
 Let’s explore some of the key features provided by the <filesystem> library:
