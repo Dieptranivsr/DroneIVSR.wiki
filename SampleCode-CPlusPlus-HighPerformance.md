@@ -167,6 +167,11 @@ như vậy `echo hello >/dev/null 2>&1' có ý nghĩa là
 đang trỏ tới `/dev/null' nên standard error sẽ redirect tới `/dev/null'
 ```
 
+## error_code filesystem
+ > bool std::filesystem::remove ( const [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path)& p, std::error_code& ec ) noexcept;
+
+ > bool std::filesystem::create_directory( const std::filesystem::path& p, std::error_code& ec ) noexcept;
+
 ### Advantages and Features of filesystem
 Let’s explore some of the key features provided by the <filesystem> library:
 
