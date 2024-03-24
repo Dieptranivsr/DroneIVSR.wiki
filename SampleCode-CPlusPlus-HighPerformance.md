@@ -170,9 +170,9 @@ như vậy `echo hello >/dev/null 2>&1' có ý nghĩa là
 ## error_code in filesystem
  > #include <filesystem>
  > #include <system_error>
- > bool std::filesystem::remove ( const [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path)& p, std::error_code& ec ) noexcept;
+ > bool std::filesystem::remove ( const std::filesystem::path& p, std::error_code& ec ) noexcept;
 
- > bool std::filesystem::create_directory( const std::filesystem::path& p, std::error_code& ec ) noexcept;
+ > bool std::filesystem::create_directory ( const std::filesystem::path& p, std::error_code& ec ) noexcept;
 
 ### Advantages and Features of filesystem
 Let’s explore some of the key features provided by the <filesystem> library:
