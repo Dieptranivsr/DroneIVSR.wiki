@@ -52,7 +52,8 @@ auto main () -> int {
 #include <cstdint>
 #include <cmath>
 
-typedef int (*FunctionGroup)(const int& value);
+#typedef int (*FunctionGroup)(const int& value);
+using FunctionGroup = std::add_pointer_t<int(const int&)>;
 
 enum class KeyFunction : std::uint32_t {
     One = 1,
