@@ -51,7 +51,7 @@ dieptt3@DESKTOP-BF5GK0T:~/Developments/UnittestProject$ tree -L 4
 7 directories, 16 files
 ```
 
-## Script could be run to get Code Coverage report
+## LCOV - Script could be run to get Code Coverage report
 ```bash
 #!/bin/bash
 
@@ -95,6 +95,64 @@ echo "Coverage report: ${PWD}/build/report/index.html"
 
 end=$(date +%s.%N)    
 runtime=$(python -c "print(${end} - ${start})")
+
+if [ $? -eq 0 ]; then
+    echo -e '\n'
+    echo "[================== Unittest Project ==================]"
+    echo "[----------] Time: $(TZ=Asia/Ho_Chi_Minh date +%Y-%m-%d\ %H:%M:%S.%6N)"
+    echo "[----------] Total Execution Time: $runtime s"
+    echo "[----------] You could get lcov report files. "
+    echo "[======================================================]"
+    exit 0
+fi
+```
+
+## GCOVR - Script could be run to get Code Coverage report
+```sh
+#!/bin/sh
+#!/bin/bash
+
+UT_TARGET=test_unittest_bin
+UT_FILE=test-unittest
+start=$(date +%s.%N)
+
+function check_prerequisites {
+    if ! hash gcovr 2> /dev/null; then
+        echo -e "Please install gcovr first: 'python3 -m pip install gcovr'"
+        exit 1
+    #else
+        #gcovr -v && gcov -v
+    fi
+}
+
+check_prerequisites
+
+# Build and Run test on Ubuntu
+rm -rf build unittest_cov local
+mkdir build && cd build && cmake -D BUILD_UT=On -D GCOV_LIB=/usr/lib/gcc/x86_64-linux-gnu/9/libgcov.a -D ENABLE_CODE_COVERAGE=TRUE .. && echo -e '\n' && \
+echo "Building ..." && make test_unittest_bin && echo -e '\n' && \
+cd ..
+rm -rf output && mkdir output
+echo "${PWD}"
+cp -r build/unittests/test-unittest output/.
+cd output
+export TERM=xterm; GCOV_PREFIX=coverage GCOV_PREFIX_STRIP=5 ./test-unittest && echo -e '\n' && cd .. && \
+echo "DEBUG ==> Pulling out data to analyze" && cp -r ${PWD}/output/coverage/unittests ${PWD}/build
+
+if [ $? -ne 0 ]; then
+    echo -e '\n'
+    echo "[----------] Failed"
+    exit 0
+fi
+
+## gen branch cov
+rm -rf report && mkdir report
+gcovr -v -e ".*(mock|stub|unittest).*" --html --html-details -o report/code_coverage_report.html --gcov-executable gcov-9
+
+echo "Coverage report: ${PWD}/report/code_coverage_report.html"
+
+end=$(date +%s.%N)    
+runtime=$(python3 -c "print(${end} - ${start})")
 
 if [ $? -eq 0 ]; then
     echo -e '\n'
