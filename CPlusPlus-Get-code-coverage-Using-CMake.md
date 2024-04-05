@@ -116,7 +116,8 @@ UT_FILE=test-unittest
 start=$(date +%s.%N)
 
 # python3 -m pip install gcovr
-# sudo apt-get update gcc-8 g++-8 gcc-9 g++-9
+# sudo apt-get install gcc-8 g++-8 gcc-9 g++-9
+# sudo apt-get install gcc-10 g++-10
 function check_prerequisites {
     if ! hash gcovr 2> /dev/null; then
         echo -e "Please install gcovr first: 'python3 -m pip install gcovr'"
