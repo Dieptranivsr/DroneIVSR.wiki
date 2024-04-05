@@ -10,7 +10,10 @@
    1. [ ] [Unittest of Unittest Project](#unittest-of-unittest-project)
 </details>
 
-## Code Coverage Report
+## GCOVR - Code Coverage Report
+![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/67d2c2ae-db36-4b60-b90e-30cac02b535d)
+
+## LCOV - Code Coverage Report
 
 ![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/93997499-66df-44ab-ba6b-abf33ec2f728)
 ![image](https://github.com/Dieptranivsr/DroneIVSR/assets/69444682/0797e7be-5e2d-4f7a-a067-1a60f5c2d2ae)
