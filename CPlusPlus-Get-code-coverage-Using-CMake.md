@@ -110,12 +110,13 @@ fi
 ## GCOVR - Script could be run to get Code Coverage report
 ```sh
 #!/bin/sh
-#!/bin/bash
 
 UT_TARGET=test_unittest_bin
 UT_FILE=test-unittest
 start=$(date +%s.%N)
 
+# python3 -m pip install gcovr
+# sudo apt-get update gcc-8 g++-8 gcc-9 g++-9
 function check_prerequisites {
     if ! hash gcovr 2> /dev/null; then
         echo -e "Please install gcovr first: 'python3 -m pip install gcovr'"
