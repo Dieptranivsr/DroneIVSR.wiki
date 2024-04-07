@@ -152,9 +152,9 @@ fi
 
 ## gen branch cov
 rm -rf report && mkdir report
-gcovr -v -e ".*(mock|stub|unittest).*" --html --html-details -o report/code_coverage_report.html --gcov-executable gcov-9
+gcovr -v -e ".*(mock|stub|unittest).*" --html --html-details -o report/report.html --gcov-executable gcov-9
 
-echo "Coverage report: ${PWD}/report/code_coverage_report.html"
+echo "Coverage report: ${PWD}/report/report.html"
 
 end=$(date +%s.%N)    
 runtime=$(python3 -c "print(${end} - ${start})")
