@@ -125,8 +125,8 @@ function check_prerequisites {
     if ! hash gcovr 2> /dev/null; then
         echo -e "Please install gcovr first: 'python3 -m pip install gcovr'"
         exit 1
-    #else
-        #gcovr -v && gcov -v
+    else
+        gcovr --version && gcov -v
     fi
 }
 
