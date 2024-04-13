@@ -5,6 +5,7 @@
 - [x] [Compare two vectors](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#compare-two-vectors)
 - [x] [Error Code (File system)](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#error_code-in-filesystem)
    - [x] [Advantages and Features of filesystem](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#advantages-and-features-of-filesystem)
+- [x] [Define Macro](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#define-macro)
 - [ ] [Others](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#Others)
    - [x] [Dev Null (Shell script)](https://github.com/Dieptranivsr/DroneIVSR/wiki/SampleCode-CPlusPlus-HighPerformance#dev-null)
 
@@ -187,4 +188,20 @@ Let’s explore some of the key features provided by the <filesystem> library:
  - Error Handling: The <filesystem> library provides exceptions to handle errors during file system operations. You can catch exceptions like std::filesystem::filesystem_error to gracefully handle failures.
  - Portable Code: One of the main advantages of using <filesystem> is the portability it brings to your code. Since it abstracts platform-specific details, you can write code that works consistently across different operating systems.
 
+## Define Macro
+```c++
+#if !defined(INTERNATIONAL) && !defined(DEBUG)
+    // neither defined - setup Crittercism
+#else
+    // one or both defined
+#endif
+```
+
+```c++
+#if defined(INTERNATIONAL) || !defined(DEBUG)
+    // one or both defined
+#else
+    // neither defined - setup Crittercism
+#endif
+```
 ## Others
