@@ -24,18 +24,22 @@
 
 7 directories, 10 files
 ```
+<details>
+<summary><b>Table of Contents :point_left:</b></summary>
+<!-- MarkdownTOC -->
 
-[ ] [CMakeLists.txt](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#cmakeliststxt)
-[ ] [src/calculation/include/Calculator.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srccalculationincludecalculatorhpp
-[ ] [src/calculation/Calculator.cpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srccalculationcalculatorcpp
-[ ] [src/main.cpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srcmaincpp
-[ ] [src/CMakeLists.txt](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srccmakeliststxt
+1. [ ] [CMakeLists.txt](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#cmakeliststxt)
+1. [ ] [src/calculation/include/Calculator.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srccalculationincludecalculatorhpp
+1. [ ] [src/calculation/Calculator.cpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srccalculationcalculatorcpp
+1. [ ] [src/main.cpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srcmaincpp
+1. [ ] [src/CMakeLists.txt](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srccmakeliststxt
 
-[ ] [unittests/mocks/MockCalculator.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unittestsmocksmockcalculatorhpp
-[ ] [unittests/tests/CalculatorTests.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unitteststestscalculatortestshpp
-[ ] [unittests/tests/CalculatorTestSuites.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unitteststestscalculatortestsuiteshpp
-[ ] [unittests/tests/main.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unitteststestsmainhpp
-[ ] [unittests/CMakeLists.txt](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unittestscmakeliststxt
+1. [ ] [unittests/mocks/MockCalculator.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unittestsmocksmockcalculatorhpp
+1. [ ] [unittests/tests/CalculatorTests.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unitteststestscalculatortestshpp
+1. [ ] [unittests/tests/CalculatorTestSuites.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unitteststestscalculatortestsuiteshpp
+1. [ ] [unittests/tests/main.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unitteststestsmainhpp
+1. [ ] [unittests/CMakeLists.txt](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unittestscmakeliststxt
+</details>
 
 ## CMakeLists.txt
 ```cmake
