@@ -2,7 +2,7 @@
 ## Advanced Project
 
 ```shell
-`dieptt@DESKTOP-BF5GK0T:~/Developments/AdvancedProject$ tree -L 4
+dieptt@DESKTOP-BF5GK0T:~/Developments/AdvancedProject$ tree -L 4
 .
 ├── CMakeLists.txt
 ├── build
