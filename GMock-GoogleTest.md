@@ -91,11 +91,11 @@ set(CMAKE_COLOR_DIAGNOSTICS TRUE)
 ```c++
 #include "Calculator.hpp"
 
-int Calculator::add(int a, int b) {
+int Calculator::add(int a, int b) const {
     return a + b;
 }
 
-int Calculator::multiply(int a, int b) {
+int Calculator::multiply(int a, int b) const {
     return a * b;
 }
 ```
@@ -106,8 +106,8 @@ int Calculator::multiply(int a, int b) {
 
 class Calculator {
  public:
-    int add(int a, int b);
-    int multiply(int a, int b);
+    int add(int a, int b) const ;
+    int multiply(int a, int b) const ;
 };
 ```
 
@@ -169,8 +169,8 @@ int main () {
 
 class MockCalculator : public Calculator {
  public:
-    MOCK_METHOD(int, add, (int a, int b));
-    MOCK_METHOD(int, multiply, (int a, int b));
+    MOCK_METHOD(int, add, (int a, int b), (const));
+    MOCK_METHOD(int, multiply, (int a, int b), (const));
 };
 ```
 
