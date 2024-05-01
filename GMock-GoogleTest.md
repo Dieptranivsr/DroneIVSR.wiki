@@ -28,17 +28,17 @@
 <summary><b>Table of Contents :point_left:</b></summary>
 <!-- MarkdownTOC -->
 
-1. [ ] [CMakeLists.txt](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#cmakeliststxt)
-1. [ ] [src/calculation/include/Calculator.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srccalculationincludecalculatorhpp
-1. [ ] [src/calculation/Calculator.cpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srccalculationcalculatorcpp
-1. [ ] [src/main.cpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srcmaincpp
-1. [ ] [src/CMakeLists.txt](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#srccmakeliststxt
+1. [ ] [CMakeLists.txt](#cmakeliststxt)
+1. [ ] [src/calculation/include/Calculator.hpp](#srccalculationincludecalculatorhpp)
+1. [ ] [src/calculation/Calculator.cpp](#srccalculationcalculatorcpp)
+1. [ ] [src/main.cpp](#srcmaincpp)
+1. [ ] [src/CMakeLists.txt](#srccmakeliststxt)
 
-1. [ ] [unittests/mocks/MockCalculator.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unittestsmocksmockcalculatorhpp
-1. [ ] [unittests/tests/CalculatorTests.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unitteststestscalculatortestshpp
-1. [ ] [unittests/tests/CalculatorTestSuites.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unitteststestscalculatortestsuiteshpp
-1. [ ] [unittests/tests/main.hpp](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unitteststestsmainhpp
-1. [ ] [unittests/CMakeLists.txt](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest#unittestscmakeliststxt
+1. [ ] [unittests/mocks/MockCalculator.hpp](#unittestsmocksmockcalculatorhpp)
+1. [ ] [unittests/tests/CalculatorTests.hpp](#unitteststestscalculatortestshpp)
+1. [ ] [unittests/tests/CalculatorTestSuites.hpp](#unitteststestscalculatortestsuiteshpp)
+1. [ ] [unittests/tests/main.hpp](#unitteststestsmainhpp)
+1. [ ] [unittests/CMakeLists.txt](#unittestscmakeliststxt)
 </details>
 
 ## CMakeLists.txt
