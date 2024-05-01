@@ -24,13 +24,10 @@
 
 7 directories, 10 files
 ```
-<details>
-<summary><b>Table of Contents :point_left:</b></summary>
-<!-- MarkdownTOC -->
 
 1. [ ] [CMakeLists.txt](#cmakeliststxt)
-1. [ ] [src/calculation/include/Calculator.hpp](#srccalculationincludecalculatorhpp)
 1. [ ] [src/calculation/Calculator.cpp](#srccalculationcalculatorcpp)
+1. [ ] [src/calculation/include/Calculator.hpp](#srccalculationincludecalculatorhpp)
 1. [ ] [src/main.cpp](#srcmaincpp)
 1. [ ] [src/CMakeLists.txt](#srccmakeliststxt)
 
@@ -39,7 +36,6 @@
 1. [ ] [unittests/tests/CalculatorTestSuites.hpp](#unitteststestscalculatortestsuiteshpp)
 1. [ ] [unittests/tests/main.hpp](#unitteststestsmainhpp)
 1. [ ] [unittests/CMakeLists.txt](#unittestscmakeliststxt)
-</details>
 
 ## CMakeLists.txt
 ```cmake
