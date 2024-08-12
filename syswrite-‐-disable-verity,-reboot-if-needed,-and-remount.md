@@ -1,3 +1,4 @@
+```shell
 function syswrite() {
   adb wait-for-device && adb root || return 1
   if [[ $(adb disable-verity | grep "reboot") ]]; then
@@ -6,3 +7,4 @@ function syswrite() {
   fi
   adb wait-for-device && adb remount || return 1
 }
+```
