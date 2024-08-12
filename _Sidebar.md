@@ -49,7 +49,9 @@
 1. [FFmpeg](#ffmpeg)
     1. [Install FFmpeg on Ubuntu 18.04](https://github.com/Dieptranivsr/DroneIVSR/wiki/Install-FFmpeg-on-Ubuntu-18.04)
     1. [FFmpeg Live streaming](https://github.com/Dieptranivsr/DroneIVSR/wiki/FFmpeg-Live-streaming)
-
+1. [Android](#android)
+    1. [Could not start AVD](https://github.com/Dieptranivsr/DroneIVSR/wiki/Could-not-start-AVD)
+    1. [Could not start AVD]()
 1. [C++](#c++)
     1. [Get code coverage Using CMake](https://github.com/Dieptranivsr/DroneIVSR/wiki/CPlusPlus-Get-code-coverage-Using-CMake)
     1. [GMock-GoogleTest](https://github.com/Dieptranivsr/DroneIVSR/wiki/GMock-GoogleTest)
@@ -86,9 +88,6 @@
         1. [Delete a Doubly Linked List node at a given position](https://github.com/Dieptranivsr/DroneIVSR/wiki/Delete-a-Doubly-Linked-List-node-at-a-given-position)
 1. [Python](#python)
     1. [Getting the index of the min of elements in the array](https://github.com/Dieptranivsr/DroneIVSR/wiki/Getting-the-index-of-the-min-of-elements-in-the-array--python-)
-
-1. [Android](#android)
-    1. [Could not start AVD](https://github.com/Dieptranivsr/DroneIVSR/wiki/Could-not-start-AVD)
 
 1. [RPG Flightmare](https://github.com/Dieptranivsr/DroneIVSR/wiki/RPG-Flightmare-add-new-enviroment-(free-install)-from-unity-store)
 <!-- /MarkdownTOC -->
