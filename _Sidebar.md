@@ -30,6 +30,7 @@
 1. [Big Project](https://github.com/Dieptranivsr/DroneIVSR/wiki/TFmini-s-Lidar-with-Jetson-Nano)
 
 1. [Ubuntu](#ubuntu)
+    1. [Automatically mount 1 TB disk](https://github.com/Dieptranivsr/DroneIVSR/wiki/Automatically-mount-1-TB-disk)
     1. [Make all the Python scripts executable](https://github.com/Dieptranivsr/DroneIVSR/wiki/Make-all-the-Python-scripts-executable)
     1. [Alternative default is python 3](https://github.com/Dieptranivsr/DroneIVSR/wiki/Alternative-default-is-python-3)
     1. [ROS on Multiple Computer Connecting Jetson Nano with PC over LAN](https://github.com/Dieptranivsr/DroneIVSR/wiki/ROS-on-Multiple-Computer_Connecting-Jetson-Nano-with-PC-over-LAN)
