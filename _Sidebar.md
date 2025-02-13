@@ -12,6 +12,7 @@
         1. [Flowchart](https://github.com/Dieptranivsr/DroneIVSR/wiki/Folowcharts)
 1. [SOLIDS](https://github.com/Dieptranivsr/DroneIVSR/wiki/SOLIDS)
     1. [Single Responsibility Priciple](https://github.com/Dieptranivsr/DroneIVSR/wiki/Single-Responsibility-Priciple)
+    1. [Open/Closed priciple](https://github.com/Dieptranivsr/DroneIVSR/wiki/Open-Closed-priciple)
 1. [Graduate Project](#graduateproject)
     1. [Fast Planner](#fast-planner)
         1. [getKinoTraj]()
