@@ -183,7 +183,7 @@ if [ -z "$PACKAGE" ]; then
     exit 1
 fi
 
-case "$1PACKAGE" in
+case "$PACKAGE" in
     "a")
         # do something
         ;;
