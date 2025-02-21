@@ -192,7 +192,7 @@ case "$PACKAGE" in
         ;;
     *)
         # default case
-        exit
+        exit 1
         ;;
 esac
 
