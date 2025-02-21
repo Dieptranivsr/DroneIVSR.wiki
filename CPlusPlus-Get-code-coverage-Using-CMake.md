@@ -175,6 +175,28 @@ fi
 ```sh
 #!/bin/sh
 
+# echo "\$1 expands to '$1'."
+PACKAGE=$1
+
+if [ -z "$PACKAGE" ]; then
+    echo "Error: PACKAGE is not set."
+    exit 1
+fi
+
+case "$1PACKAGE" in
+    "a")
+        # do something
+        ;;
+    "b")
+        # do something else
+        ;;
+    *)
+        # default case
+        exit
+        ;;
+esac
+
+
 UT_TARGET=test_unittest_bin
 UT_FILE=test-unittest
 start=$(date +%s.%N)
