@@ -170,6 +170,68 @@ if [ $? -eq 0 ]; then
 fi
 ```
 
+
+### Version 2
+```sh
+#!/bin/sh
+
+UT_TARGET=test_unittest_bin
+UT_FILE=test-unittest
+start=$(date +%s.%N)
+
+# python3 -m pip install gcovr
+# sudo apt-get install gcc-8 g++-8 gcc-9 g++-9
+# sudo apt-get install gcc-10 g++-10
+function check_prerequisites {
+    if ! hash gcovr 2> /dev/null; then
+        echo -e "Please install gcovr first: 'python3 -m pip install gcovr'"
+        exit 1
+    else
+        gcovr --version && gcov -v
+    fi
+}
+
+check_prerequisites
+
+# Build and Run test on Ubuntu
+rm -rf build unittest_cov local
+mkdir build && cd build && cmake -D BUILD_UT=On -D GCOV_LIB=/usr/lib/gcc/x86_64-linux-gnu/9/libgcov.a -D ENABLE_CODE_COVERAGE=TRUE .. && echo -e '\n' && \
+echo "Building ..." && make test_unittest_bin && echo -e '\n' && \
+cd ..
+rm -rf output && mkdir output
+echo "${PWD}"
+cp -r build/unittests/test-unittest output/.
+cd output
+export TERM=xterm; GCOV_PREFIX=coverage GCOV_PREFIX_STRIP=5 ./test-unittest && echo -e '\n' && cd .. && \
+echo "DEBUG ==> Pulling out data to analyze" && cp -r ${PWD}/output/coverage/unittests ${PWD}/build && echo -e '\n'
+
+if [ $? -eq 0 ]; then
+    echo "File successfully copied"
+    echo '\n'
+else
+    echo "Error: Failed to copy files"
+    exit 1
+fi
+
+## gen branch cov
+rm -rf report && mkdir report
+gcovr -v -e ".*(mock|stub|unittest).*" --html --html-details -o report/report.html --gcov-executable gcov-9 --print-sumary --verbose > logfile.txt 2>&1 && tail -n 3 logfile.txt
+
+echo "Coverage report: ${PWD}/report/report.html"
+
+if [ $? -eq 0 ]; then
+    end=$(date +%s.%N) 
+    runtime=$(echo "$end - $start" | bc)
+    echo -e '\n'
+    echo "[================== Unittest Project ==================]"
+    echo "[----------] Time: $(TZ=Asia/Ho_Chi_Minh date +%Y-%m-%d\ %H:%M:%S.%6N)"
+    echo "[----------] Total Execution Time: $runtime s"
+    echo "[----------] You could get lcov report files. "
+    echo "[======================================================]"
+    exit 0
+fi
+```
+
 ## CMakeList File of Unittest Project
 
 UnittestProject/CMakeLists.txt
