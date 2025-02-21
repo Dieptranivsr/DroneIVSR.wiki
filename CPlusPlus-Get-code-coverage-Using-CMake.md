@@ -175,6 +175,8 @@ fi
 ```sh
 #!/bin/sh
 
+start=$(date +%s.%N)
+
 # echo "\$1 expands to '$1'."
 PACKAGE=$1
 
@@ -199,7 +201,6 @@ esac
 
 UT_TARGET=test_unittest_bin
 UT_FILE=test-unittest
-start=$(date +%s.%N)
 
 # python3 -m pip install gcovr
 # sudo apt-get install gcc-8 g++-8 gcc-9 g++-9
