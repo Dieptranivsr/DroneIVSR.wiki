@@ -124,9 +124,7 @@ These components are the basis of the transaction mechanism.
 
 The transaction mechanism is the process by which data is sent from one process to another using the Binder driver. Here’s a detailed look at the flow:
 
-
-
-STEP 1. Initiating a Transaction: 
+## STEP 1. Initiating a Transaction: 
 When a client process wants to communicate with a service, it initiates a transaction. This typically involves the following steps:
 
 The client constructs a Parcel object containing the data it wants to send and calls the transact method on an IBinder instance to send the parcel.
@@ -165,7 +163,7 @@ struct binder_transaction_data {
 };
 ```
 
-STEP 2. Handling the Transaction in the Kernel
+## STEP 2. Handling the Transaction in the Kernel
 The Binder driver in the kernel handles the transaction:
 
 Receiving the Request. The ioctl system call sends the transaction data to the Binder driver, which parses it and identifies the target service. The driver reads the binder_transaction_data structure to get details of the transaction, including the handle, code, flags, and data.
@@ -199,9 +197,7 @@ Delivering the Transaction. Once the driver identifies the target binder_node, i
 
 Wakeup Target. The target process is woken up by the Binder driver to handle the transaction.
 
-
-
-STEP 3. Processing the Transaction in the Target Process
+## STEP 3. Processing the Transaction in the Target Process
 The target process receives the transaction and processes it:
 
 It retrieves the Parcel from the Binder driver. 
@@ -223,7 +219,7 @@ public boolean onTransact(int code, Parcel data, Parcel reply, int flags) {
     return super.onTransact(code, data, reply, flags);
 }
 ```
-STEP 4. Returning the Response to the Client
+## STEP 4. Returning the Response to the Client
 The target process uses another ioctl system call to send the response back to the Binder driver.
 ```c++
 ioctl(binder_fd, BINDER_WRITE_READ, &bwr);
