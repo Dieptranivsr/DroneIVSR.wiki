@@ -3,8 +3,10 @@
 <!-- MarkdownTOC -->
 
 1. [Android OS](#AndroidOS)
-    1. [Android: A Unique Linux Distributionư
+    1. [Android: A Unique Linux Distribution]
     1. [From Android Basics to Binder Mastery: A Journey Through IPC Mechanisms](https://github.com/Dieptranivsr/DroneIVSR/wiki/From-Android-Basics-to-Binder-Mastery:-A-Journey-Through-IPC-Mechanisms)
+    1. [Mastering Android IPC: The Hidden Design Patterns Behind the Binder Mechanism.]
+    1. [A Deep Dive into the Android Boot Process: Step-by-Step Breakdown.]
 
 1. [Github](#github)
     1. [Report status of task](https://github.com/Dieptranivsr/DroneIVSR/wiki/Report-status-of-task)
