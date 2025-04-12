@@ -210,3 +210,145 @@ It processes the data and prepares a response.
 
 It writes the response into a Parcel and calls the reply method.
 
+```c++
+public boolean onTransact(int code, Parcel data, Parcel reply, int flags) {
+    switch (code) {
+        case TRANSACTION_CODE:
+            data.enforceInterface("com.example.IMyService");
+            String message = data.readString();
+            reply.writeNoException();
+            reply.writeString("Received: " + message);
+            return true;
+    }
+    return super.onTransact(code, data, reply, flags);
+}
+```
+STEP 4. Returning the Response to the Client
+The target process uses another ioctl system call to send the response back to the Binder driver.
+```c++
+ioctl(binder_fd, BINDER_WRITE_READ, &bwr);
+```
+The Binder driver receives the response and queues it for the client process.
+
+The client process is woken up by the Binder driver and retrieves the response Parcel and processes the data.
+```c++
+String response = reply.readString();
+```
+Here's a simplified sequence diagram illustrating the Binder transact mechanism.
+
+![image](https://github.com/user-attachments/assets/5a450941-87d4-4903-8c72-1e7dda826741)
+
+And now let's see how to implement IBinder in a real situation, like a Service.
+
+In Android, services are often used to perform background operations. A service can implement the IBinder interface to allow clients to bind to it and perform IPC. 
+
+Here’s an example of how a service in Android implements the IBinder interface step by step:
+
+- Create a Service: Define a service by extending the Service class. To avoid using the AIDL language to define an interface (which we will see in depth in the next article), we put the Service and the Activity in the same package but runs this service in a separate process.
+
+- Define a Binder Class: Create an inner class that extends Binder and implements the IBinder interface.
+
+- Override onBind: Override the onBind method to return an instance of your Binder class.
+
+- Manifest Configuration: Update AndroidManifest.xml to run MyService in a separate process using android:process=":remote".
+
+```xml
+<service
+    android:name=".MyService"
+    android:process=":remote" />
+```
+- Binding to the Service: A client (such as an Activity) can bind to this service and interact with it. 
+
+Here is the code of the service:
+
+```java
+import android.app.Service;
+import android.content.Intent;
+import android.os.Binder;
+import android.os.IBinder;
+import android.util.Log;
+
+public class MyService extends Service {
+
+    // Binder given to clients
+    private final IBinder binder = new LocalBinder();
+
+    // Class used for the client Binder. Because we know this service always runs
+    // in the same process as its clients, we don't need to deal with IPC.
+    public class LocalBinder extends Binder {
+        MyService getService() {
+            // Return this instance of MyService so clients can call public methods
+            return MyService.this;
+        }
+    }
+
+    @Override
+    public IBinder onBind(Intent intent) {
+        return binder;
+    }
+
+    // Example of a method that clients might call
+    public void exampleMethod() {
+        Log.d("MyService", "Example method called");
+    }
+}
+```
+Explanation of MyService Class:
+
+- LocalBinder Class: An inner class that extends Binder and provides a method to get the service instance.
+
+- onBind Method: Returns the LocalBinder instance to clients.
+
+- exampleMethod: A sample method that clients can call.
+
+Here is the code of the client activity:
+
+```java
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    MyService myService;
+    boolean isBound = false;
+
+    private ServiceConnection connection = new ServiceConnection() {
+
+        @Override
+        public void onServiceConnected(ComponentName className, IBinder service) {
+            // We've bound to MyService, cast the IBinder and get MyService instance
+            MyService.LocalBinder binder = (MyService.LocalBinder) service;
+            myService = binder.getService();
+            isBound = true;
+            myService.exampleMethod(); // Call a method from MyService
+        }
+
+        @Override
+        public void onServiceDisconnected(ComponentName arg0) {
+            isBound = false;
+        }
+    };
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // Bind to MyService
+        Intent intent = new Intent(this, MyService.class);
+        bindService(intent, connection, Context.BIND_AUTO_CREATE);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // Unbind from the service
+        if (isBound) {
+            unbindService(connection);
+            isBound = false;
+        }
+    }
+}
+```
