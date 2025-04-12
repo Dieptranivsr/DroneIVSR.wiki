@@ -1,0 +1,212 @@
+In the previous episode we began exploring the components of the Android operating system from the foundations, with an in-depth analysis of the Android Runtime, including its historical evolution (3.).
+
+In this episode, we will discuss the Binder mechanism, which is the primary Android-specific feature of the Linux kernel and serves as the foundation for all IPC mechanisms within the Android framework.
+
+The Binder mechanism is not only involved in calls to system and bounded services; it also forms the basis of Android's data and event exchange mechanisms, such as Intents and Content Providers.
+
+But before diving into the mechanisms of the binder let's start by understanding the basics. We will examine multitasking and processes, and explain why inter-process communication (IPC) is necessary.
+
+Multitasking is the ability to execute more programs at the same time. An operating system creates for every binary executable a certain memory frame with its own stack, heap, data and shared libraries. It also assigns special internal management structures. This is called a process.
+
+Since one process can use only one CPU (this is true both for single processor and for a multiprocessor/multicore system comprising two or more CPUs) at a time, the operating system must ensure a proper usage (Linux is a SMP, symmetrical Multiprocessor Operating System). It interrupts processes and schedules their execution in turns. This task is handled by a scheduler, which allocates optimal time slots for each process. [(Linux Scheduler insights)](https://www.glennklockwood.com/hpc-howtos/process-affinity.html)
+
+A thread is the processing unit of a process that runs within the process’s memory space. A process is made of at least of one thread. Threads share the memory space with the parent process. A process can have multiple threads.
+
+For security reasons, one process cannot alter another process's data. The operating system uses process isolation to enforce this. In Linux, virtual memory achieves this by giving each process its own linear and continuous memory space. This space is mapped to physical memory by the operating system.
+
+Each process has its own virtual memory space, so that a process cannot manipulate the data of another process. Only the operating system can access all physical memory. The process isolation ensures for each processes memory security, but in many cases the communication between process is wanted and needed. The operating system must provide mechanisms for inter-process communication (IPC).
+
+Processes run normally in an unprivileged operation mode, meaning they have no access to physical memory or devices. This operation mode is called "user space" in Linux. More abstractly, the concept of security boundaries in an operating system introduces the term "ring". Note that this must be a hardware-supported feature of the platform. A certain group of rights is assigned to each ring (1.).
+
+Intel hardware supports four rings, but only two rings are used by Linux: ring 0 with full rights and ring 3 with the least rights. System processes run in ring 0 (kernel space), while user processes run in ring 3. If a process needs higher privileges, it must perform a transition from ring 3 to ring 0. This transition passes through a gateway that performs security checks on arguments. This transition is called a system call and incurs a certain amount of processing overhead.
+
+The image below shows privilege levels of processors: on the left for X86 architectures and on the right for ARM architectures .
+
+![image](https://github.com/user-attachments/assets/235c8cba-d60a-4786-bc7e-7c8a363a7d6b)
+
+Returning to the topic of IPC, if a process exchanges data with another process, this is referred to as inter-process communication (IPC). Linux offers a variety of mechanisms for IPC, which are listed below:
+
+Signals. A process can send signals to processes with the same uid and gid or in the same process group.
+
+Pipes are unidirectional byte-streams that connect the standard output from one process with the standard input of another process.
+
+Sockets, a socket is an endpoint of bidirectional communication. Two processes can communicate with byte-streams by opening the same socket.
+
+Message queues, processes can write a message to a message queue that is readable for other Processes.
+
+Semaphores, a semaphore is a shared variable that can be read and written by many processes.
+
+Shared Memory is a location in system memory mapped into virtual address spaces of two processes, that each process can fully access.
+
+
+
+We saw in the previous article that when we talk about Android we refer to a very particular Linux that does not support all the features of the traditional one.
+
+In the documentation related to the Android libc (named bionic) it is explained that Android does not support the classic System V IPCs that we saw above. Instead a new mechanism called Binder is used to do IPC in Android
+
+The decision to implement the Binder IPC mechanism in Android, rather than using the traditional IPC mechanisms provided by Linux, was driven by several key factors. Let's explore these reasons:
+
+Although powerful, sockets are relatively heavy in terms of overhead. They involve significant context switching and data copying, making them less suitable for the frequent and lightweight communication needed in Android.
+
+Pipes are simpler than sockets but still involve context switching and can be limited in terms of features and flexibility.
+
+Message Queues provide a way to exchange messages between processes, but they can be complex to manage and do not offer the same level of integration and ease of use as Binder.
+
+Shared Memory while efficient in terms of data transfer, shared memory requires careful synchronization to prevent race conditions and other concurrency issues, making it more challenging to use correctly.
+
+
+
+On the other hand, there are many features of Binder that make it interesting for mobile systems where resources are less than those of PCs.
+
+Let's see them quickly, then we will return to analyze them in depth in this and the next article.
+
+Efficiency and Performance: Binder is designed to be lightweight, with minimal overhead compared to other IPC mechanisms. Traditional Linux IPC methods, such as sockets, pipes, and message queues, can incur significant performance costs due to context switching, copying data between user space and kernel space, and managing connections. Binder supports zero-copy transactions, meaning data can be shared between processes without unnecessary copying, reducing CPU usage and improving performance. This is particularly important for mobile devices with limited resources.
+
+Security: Binder supports permissions and access control. Each Binder transaction includes information about the calling process and user ID, enabling the system to enforce permissions at a very granular level. This helps with maintaining the security of the system by ensuring that only authorized processes can perform specific actions. By using Binder, Android can isolate processes more effectively, reducing the risk of one compromised process affecting others. This is crucial for maintaining the security of user data and the stability of the system.
+
+Simplified Development: Binder provides a unified framework for IPC, simplifying development for Android developers. Rather than dealing with multiple IPC mechanisms, developers can use a consistent API for all inter-process communication needs. The Binder framework abstracts the complexities of IPC, making it easier for developers to write robust and efficient code. It handles the details of marshaling and unmarshaling data, making IPC more straightforward and less error-prone.
+
+Robustness and Stability: Binder supports strongly-typed interfaces defined in the Android Interface Definition Language (AIDL). This ensures that the data exchanged between processes is well-structured and conforms to defined interfaces, reducing the likelihood of errors. Binder handles reference counting for objects passed between processes, preventing issues like memory leaks and dangling pointers. This contributes to the overall stability of the system.
+
+Support for Asynchronous Calls: Binder supports asynchronous communication, allowing processes to send messages without blocking. This is particularly useful for maintaining responsive user interfaces and efficient background processing.
+
+Before diving deeper into Binder, it’s important to briefly recall the main elements of the IPC Android Application Framework.
+
+Higher-level IPC abstractions in Android, such as Intents, ContentProviders, and Messengers, are built on top of Binder. 
+
+An Intent is a messaging object used for asynchronous communication between Android components. These components can run within the same app or across different apps (and thus different processes). At a high level, Intents can be thought of as either a point-to-point link or a publish-subscribe pattern. An Intent represents a message containing a description of the operation to be performed, the data to be passed, and the two endpoints.
+
+Intents can be either explicit or implicit. Explicit Intents include the name (full package name) of the component that started it, a set of data (called Extras, which are accessed through a Bundle), and the name of the target component. Implicit Intents, on the other hand, declare a general action to be performed. Given a set of data, an implicit Intent requests an operation (such as sharing a file with a set of contacts or sending a message). This type of Intent can cause runtime errors if the data type passed by a component is not what the receiving component expects.
+
+Content Providers are components that manage access to a structured set of data and expose a cross-process data management interface. They allow applications to share data with other applications in a secure and standardized way. The Content Resolvers are components that communicate synchronously with Content Providers. Content Resolvers generally run in different applications and use a CRUD (Create, Read, Update, Delete) query/write system. 
+
+An Android Messenger represents a reference to a Handler that can be sent to a remote process via an Intent. This reference is passed using the IPC mechanism. A message is similar to an Intent in that it contains information on what to do and the data to act on, but it is used directly as message.what and message.getData(). Messengers enable message-based communication across processes.
+
+So Intents, Content Providers and Messenger are high-level abstractions of the Binder.
+
+Since a process cannot directly invoke operations on other processes, due to the isolation between processes provided by the system, they must both go through the kernel and do so via a Binder driver, this driver is mapped to "/dev/binder" and is the central component of the Binder framework, and all IPC calls go through it. It uses several system calls to manage IPC like ioctl and mmap.
+
+The ioctl system call is used for various Binder operations. The BINDER_WRITE_READ command is one of the most commonly used, handling both sending and receiving of data.
+
+```c++
+struct binder_write_read bwr;
+bwr.write_size = ...;
+bwr.write_buffer = ...;
+bwr.read_size = ...;
+bwr.read_buffer = ...;
+ioctl(binder_fd, BINDER_WRITE_READ, &bwr);
+```
+
+The mmap system call is used to create a shared memory region that the Binder driver uses to efficiently transfer data between processes.
+
+```c++
+mmap(NULL, BINDER_BUFFER_SIZE, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, binder_fd, 0);
+```
+
+But How is data actually passed between processes? 
+
+The Binder driver manages part of the address space for each process. This chunk of memory is read-only to the process, with all writing performed by the kernel module. When a process sends a message to another process, the kernel allocates some space in the destination process's memory and copies the message data directly from the sending process. It then queues a short message to the receiving process, indicating where the received message is located. The recipient can then access that message directly, as it resides in its own memory space. When a process finishes with the message, it notifies the Binder driver to mark the memory as free.
+
+Here is a simplified illustration of the Binder IPC architecture (2.).
+
+![image](https://github.com/user-attachments/assets/1c04302d-2cdc-4031-9d89-c9c807a05c48)
+
+The Binder API and its transaction mechanism are at the heart of Android's IPC system. The high-level Binder API allows applications and services to communicate seamlessly, while the low-level system calls and kernel driver manage the details of data transfer and process synchronization. This architecture ensures efficient, secure, and reliable communication between processes in the Android environment.
+
+The key components of Binder Architecture are:
+
+IBinder Interface: The IBinder interface represents an abstract Binder object. Any object that can be used across process boundaries must implement this interface.
+Parcel Class: Parcel is a container for a message (data and object references) that can be sent through Binder.
+Binder Class: The Binder class implements the IBinder interface and provides default implementations for local objects.
+ServiceManager: The ServiceManager is a central registry that allows applications to find and bind to services.
+
+These components are the basis of the transaction mechanism.
+
+The transaction mechanism is the process by which data is sent from one process to another using the Binder driver. Here’s a detailed look at the flow:
+
+
+
+STEP 1. Initiating a Transaction: 
+When a client process wants to communicate with a service, it initiates a transaction. This typically involves the following steps:
+
+The client constructs a Parcel object containing the data it wants to send and calls the transact method on an IBinder instance to send the parcel.
+
+```c++
+Parcel data = Parcel.obtain();
+data.writeInterfaceToken("com.example.IMyService");
+data.writeString("Hello, service!");
+Parcel reply = Parcel.obtain();
+binder.transact(TRANSACTION_CODE, data, reply, 0);
+```
+
+The transact method triggers an ioctl system call to communicate with the Binder driver in the kernel.
+
+```c++
+ioctl(binder_fd, BINDER_WRITE_READ, &bwr);
+```
+
+The key structure used here is binder_transaction_data.
+```c++
+struct binder_transaction_data {
+    __u32 handle;  /* target descriptor of command transaction */
+    __u32 code;
+    __u32 flags;
+    pid_t sender_pid;
+    uid_t sender_euid;
+    binder_size_t data_size;
+    binder_size_t offsets_size;
+    union {
+        struct {
+            binder_uintptr_t buffer;
+            binder_uintptr_t offsets;
+        } ptr;
+        __u8 buf[8];
+    } data;
+};
+```
+
+STEP 2. Handling the Transaction in the Kernel
+The Binder driver in the kernel handles the transaction:
+
+Receiving the Request. The ioctl system call sends the transaction data to the Binder driver, which parses it and identifies the target service. The driver reads the binder_transaction_data structure to get details of the transaction, including the handle, code, flags, and data.
+
+Target Identification. The handle field in binder_transaction_data is crucial. It specifies the target binder object. The handle is an index or identifier that the Binder driver uses to look up the target object in its internal tables. The Binder driver maintains a context for each process, which includes a mapping of handles to Binder objects (nodes). Using the handle, the driver locates the corresponding binder_node structure, which represents the target service in the kernel.
+
+```c++
+struct binder_node {
+    binder_uintptr_t ptr;
+    binder_uintptr_t cookie;
+    struct rb_node rb_node;
+    struct list_head async_todo;
+    struct hlist_node dead_node;
+    struct hlist_node deferred_node;
+    struct binder_ref *refs;
+    int internal_strong_refs;
+    int local_weak_refs;
+    int local_strong_refs;
+    int tmp_refs;
+    int weak_refs;
+    int strong_refs;
+    int pending_async;
+    int has_async_work;
+    int accept_fds;
+    int min_priority;
+    struct binder_proc *proc;
+    struct binder_context *context;
+};
+```
+Delivering the Transaction. Once the driver identifies the target binder_node, it enqueues the transaction data into the target process's transaction queue.
+
+Wakeup Target. The target process is woken up by the Binder driver to handle the transaction.
+
+
+
+STEP 3. Processing the Transaction in the Target Process
+The target process receives the transaction and processes it:
+
+It retrieves the Parcel from the Binder driver. 
+
+It processes the data and prepares a response. 
+
+It writes the response into a Parcel and calls the reply method.
+
