@@ -1,10 +1,10 @@
 > In the previous episode we began exploring the components of the Android operating system from the foundations, with an in-depth analysis of the Android Runtime, including its historical evolution (3.).
 
-In this episode, we will discuss the Binder mechanism, which is the primary Android-specific feature of the Linux kernel and serves as the foundation for all IPC mechanisms within the Android framework.
+> In this episode, we will discuss the `Binder` mechanism, which is the primary Android-specific feature of the Linux kernel and serves as the foundation for all IPC mechanisms within the Android framework.
 
 The Binder mechanism is not only involved in calls to system and bounded services; it also forms the basis of Android's data and event exchange mechanisms, such as Intents and Content Providers.
 
-But before diving into the mechanisms of the binder let's start by understanding the basics. We will examine multitasking and processes, and explain why inter-process communication (IPC) is necessary.
+But before diving into the mechanisms of the binder let's start by understanding the basics. We will examine `multitasking` and `processes`, and explain why `inter-process communication (IPC)` is necessary.
 
 Multitasking is the ability to execute more programs at the same time. An operating system creates for every binary executable a certain memory frame with its own stack, heap, data and shared libraries. It also assigns special internal management structures. This is called a process.
 
