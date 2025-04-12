@@ -544,15 +544,15 @@ public Cursor query(SQLiteCursorFactory cursorFactory, String[] selectionArgs) {
     return new SQLiteCursor(this, query);
 }
 ```
-6. Binder IPC (Second Interaction)
+### 6. Binder IPC (Second Interaction)
 The result (Cursor) is sent back through another Binder IPC transaction.
 
 This again involves a system call to the Binder driver using ioctl.
 
-7. Framework Layer (Client Process)
+### 7. Framework Layer (Client Process)
 The ContentResolver receives the Cursor result from the IContentProvider.
 
-8. Client Process (Application Layer)
+### 8. Client Process (Application Layer)
 MainActivity processes the Cursor data.
 
 Before moving on to the next example let's take a closer look at the acquireProvider method of the ContentResolver class to get more insight into how this method interacts with the rest of the Android system. Here is the snippet code.
