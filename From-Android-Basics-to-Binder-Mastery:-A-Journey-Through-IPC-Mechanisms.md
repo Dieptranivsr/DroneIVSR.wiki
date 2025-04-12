@@ -1,4 +1,4 @@
-In the previous episode we began exploring the components of the Android operating system from the foundations, with an in-depth analysis of the Android Runtime, including its historical evolution (3.).
+> In the previous episode we began exploring the components of the Android operating system from the foundations, with an in-depth analysis of the Android Runtime, including its historical evolution (3.).
 
 In this episode, we will discuss the Binder mechanism, which is the primary Android-specific feature of the Linux kernel and serves as the foundation for all IPC mechanisms within the Android framework.
 
