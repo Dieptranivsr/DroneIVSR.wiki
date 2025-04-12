@@ -352,3 +352,166 @@ public class MainActivity extends AppCompatActivity {
     }
 }
 ```
+Explanation of MainActivity Class:
+
+- ServiceConnection: Defines callbacks for service binding. When the service is connected, it gets the service instance.
+
+- onStart: Binds to the service.
+
+- onStop: Unbinds from the service.
+
+Here is the sequence diagram for the example of an Activity binding to a Service in another process. This sequence diagram captures the interactions between the client activity, the Android framework, and the remote service during the process of binding to a service that runs in a separate process.
+
+![image](https://github.com/user-attachments/assets/2d4a623d-6277-43fd-bc69-43ca31d3a090)
+
+Now that we have a basic understanding of the Binder mechanisms, we can dive into the detailed IPC mechanism with Intents and Content Providers in Android, focusing on the roles of the Android framework and the Binder driver in the kernel.
+
+We will analyze the following two examples in order: `Querying a Content Provider and Broadcasting an Intent`.
+
+We will explore these examples in depth, step by step, from the application level to the framework level, to the system services level, and to the kernel level.
+
+All the source code I will show is taken from the Android Open Source Project, version 12.1.0_r11.
+
+## First example: Querying a Content Provider.
+
+Let's start with the first scenario: "An application wants to query a Content Provider in another process".
+
+Just a few words about Content Providers. Content Providers facilitate data sharing between applications. They provide an interface for CRUD (Create, Read, Update, Delete) operations.
+
+We will explore the detailed steps involved in performing a query on an Android Content Provider. We will cover all levels, from the application layer to the framework, system service, native SQLite library, and down to the kernel level with the Binder driver.
+
+Here’s a visual representation in a sequence diagram of this scenario.
+
+![image](https://github.com/user-attachments/assets/482b761b-cf35-4e1b-9d53-cbb05e3be1fc)
+
+This diagram shows the flow of a query request from the application level through the framework, system services, native library, and down to the kernel via Binder, then return the result. Let’s see it step by step:
+
+### 1. Client Process - Application Level: 
+The application initiates a query using the ContentResolver.query() method.
+
+```java
+// MainActivity.java
+Uri uri = Uri.parse("content://com.example.provider/table");
+String[] projection = {"column1", "column2"};
+String selection = "column1=?";
+String[] selectionArgs = {"value"};
+Cursor cursor = getContentResolver().query(uri, projection, selection, selectionArgs, null);
+```
+
+### 2. Framework Level (Client Process):
+ContentResolver acquires a reference to the IContentProvider through the acquireProvider method (IContentProvider is an AIDL-generated interface that declares the query method).
+
+```java
+// ContentResolver.java
+public final Cursor query(final Uri uri, String[] projection, String selection,
+        String[] selectionArgs, String sortOrder, CancellationSignal cancellationSignal) {
+    IContentProvider provider = acquireProvider(uri);
+    if (provider == null) {
+        throw new IllegalArgumentException("Unknown URI " + uri);
+    }
+    try {
+        Cursor cursor = provider.query(mPackageName, uri, projection, selection,
+                selectionArgs, sortOrder, cancellationSignal);
+        ...
+        return cursor;
+    } catch (RemoteException e) {
+        ...
+    }
+}
+    
+public final IContentProvider acquireProvider(Uri uri) {
+    ...
+    final String auth = uri.getAuthority();
+    if (auth != null) {
+        return acquireProvider(mContext, auth);
+    }
+    return null;
+}
+
+public IContentProvider acquireProvider(Context context, String auth) {
+        ...
+        IContentProvider provider = null;
+        try {
+            provider = ActivityManager.getService().getContentProviderExternal(
+                    auth, context.getUserId(), null, context.getBasePackageName());
+        } catch (RemoteException e) {
+            throw e.rethrowFromSystemServer();
+        }
+        return provider;
+    }
+```
+```java
+public interface IContentProvider extends IInterface {
+    Cursor query(String callingPkg, Uri uri, String[] projection, String selection,
+            String[] selectionArgs, String sortOrder, ICancellationSignal cancellationSignal)
+            throws RemoteException;
+}
+```
+In order to Requesting the provider this code calls acquireProvider method to get a reference to the content provider for the specified authority. (We will delve deeper into the "acquireProvider" method later, to get more information on how this method interacts with the rest of the Android system).
+
+This involves a Binder IPC to the ActivityManagerService to get the content provider for the specified URI.
+
+The ActivityManagerService returns a reference to the IContentProvider which is actually a proxy object (ContentProviderProxy).
+
+The proxy object (ContentProviderProxy) implements the IContentProvider interface. It packages the query request into a Parcel and sends it to the ContentProviderNative via the transact method.
+
+To get more insight into how this method interacts with the rest of the Android system, here is a deeper look at the relevant methods:
+```java
+public class ContentProviderProxy implements IContentProvider {
+    private IBinder mRemote;
+
+    @Override
+    public Cursor query(String callingPkg, Uri uri, String[] projection, String selection,
+            String[] selectionArgs, String sortOrder, ICancellationSignal cancellationSignal)
+            throws RemoteException {
+        Parcel data = Parcel.obtain();
+        Parcel reply = Parcel.obtain();
+        data.writeInterfaceToken(IContentProvider.descriptor);
+        data.writeString(callingPkg);
+        uri.writeToParcel(data, 0);
+        data.writeStringArray(projection);
+        data.writeString(selection);
+        data.writeStringArray(selectionArgs);
+        data.writeString(sortOrder);
+        mRemote.transact(ContentProviderStub.TRANSACTION_query, data, reply, 0);
+        reply.readException();
+        Cursor cursor = CursorWindow.newFromParcel(reply);
+        data.recycle();
+        reply.recycle();
+        return cursor;
+    }
+}
+```
+### 3. Binder IPC (First Interaction):
+The transact method of the IContentProvider involves sending a Parcel to the ActivityManagerService.
+
+This results in a system-call to the Binder driver using ioctl.
+```c++
+static long binder_ioctl(struct file *filp, unsigned int cmd, unsigned long arg) {
+    switch (cmd) {
+        case BINDER_WRITE_READ:
+            return binder_ioctl_write_read(filp, arg);
+        // ...
+    }
+}
+
+static int binder_ioctl_write_read(struct file *filp, unsigned long arg) {
+    struct binder_write_read bwr;
+    if (copy_from_user(&bwr, (void __user *)arg, sizeof(bwr)))
+        return -EFAULT;
+    // ...
+    binder_thread_write(proc, thread, bwr.write_buffer, bwr.write_size);
+    binder_thread_read(proc, thread, bwr.read_buffer, bwr.read_size);
+    return 0;
+}
+```
+The Binder driver processes the request and forwards it to the ActivityManagerService in the server process.
+
+### 4. Server Process (System Service Layer):
+The request is received by the ActivityManagerService.
+
+ActivityManagerService invokes the actual query method on the ContentProvider.
+
+### 5. Content Provider Layer:
+The ContentProvider interacts with the SQLiteDatabase to perform the query. The query is performed using the SQLite library. In Android, the SQLite library is primarily a C library, but it is wrapped with Java code to provide a convenient interface for developers to use within their applications. The Java classes such as SQLiteDatabase, SQLiteQueryBuilder, and others that I show below are part of the Android framework and provide the necessary abstractions to interact with the SQLite C library. These classes are used by Android developers to interact with the database in a high-level, object-oriented manner. The Java classes interact with the native SQLite C library using the Java Native Interface (JNI). JNI is a framework that allows Java code running in the Java Virtual Machine (JVM) to call and be called by native applications and libraries written in other languages such as C or C++.
+
