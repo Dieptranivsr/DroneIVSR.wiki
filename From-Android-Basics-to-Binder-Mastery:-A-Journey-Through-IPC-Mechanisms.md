@@ -515,3 +515,264 @@ ActivityManagerService invokes the actual query method on the ContentProvider.
 ### 5. Content Provider Layer:
 The ContentProvider interacts with the SQLiteDatabase to perform the query. The query is performed using the SQLite library. In Android, the SQLite library is primarily a C library, but it is wrapped with Java code to provide a convenient interface for developers to use within their applications. The Java classes such as SQLiteDatabase, SQLiteQueryBuilder, and others that I show below are part of the Android framework and provide the necessary abstractions to interact with the SQLite C library. These classes are used by Android developers to interact with the database in a high-level, object-oriented manner. The Java classes interact with the native SQLite C library using the Java Native Interface (JNI). JNI is a framework that allows Java code running in the Java Virtual Machine (JVM) to call and be called by native applications and libraries written in other languages such as C or C++.
 
+```java
+// SQLiteDatabase.java
+public Cursor query(String table, String[] columns, String selection, String[] selectionArgs, String groupBy, String having, String orderBy) {
+    SQLiteQueryBuilder qb = new SQLiteQueryBuilder();
+    qb.setTables(table);
+    return qb.query(this, columns, selection, selectionArgs, groupBy, having, orderBy);
+}
+```
+```java
+// SQLiteQueryBuilder.java
+public Cursor query(SQLiteDatabase db, String[] columns, String selection, String[] selectionArgs, String groupBy, String having, String orderBy) {
+    String sql = buildQuery(columns, selection, groupBy, having, orderBy, null);
+    return db.rawQueryWithFactory(null, sql, selectionArgs, null);
+}
+```
+```java
+// SQLiteDatabase.java
+public Cursor rawQueryWithFactory(SQLiteCursorFactory cursorFactory, String sql, String[] selectionArgs, String editTable) {
+    SQLiteDirectCursorDriver driver = new SQLiteDirectCursorDriver(this, sql, editTable);
+    return driver.query(cursorFactory, selectionArgs);
+}
+```
+```java
+// SQLiteDirectCursorDriver.java
+public Cursor query(SQLiteCursorFactory cursorFactory, String[] selectionArgs) {
+    SQLiteQuery query = new SQLiteQuery(mDatabase, mSql, 0, selectionArgs);
+    return new SQLiteCursor(this, query);
+}
+```
+6. Binder IPC (Second Interaction)
+The result (Cursor) is sent back through another Binder IPC transaction.
+
+This again involves a system call to the Binder driver using ioctl.
+
+7. Framework Layer (Client Process)
+The ContentResolver receives the Cursor result from the IContentProvider.
+
+8. Client Process (Application Layer)
+MainActivity processes the Cursor data.
+
+Before moving on to the next example let's take a closer look at the acquireProvider method of the ContentResolver class to get more insight into how this method interacts with the rest of the Android system. Here is the snippet code.
+```java
+// ContentResolver.java
+public abstract class ContentResolver {
+    ...
+    /** @hide */
+    public IContentProvider acquireProvider(Context context, String auth) {
+        ...
+        IContentProvider provider = null;
+        try {
+            provider = ActivityManager.getService().getContentProviderExternal(
+                    auth, context.getUserId(), null, context.getBasePackageName());
+        } catch (RemoteException e) {
+            throw e.rethrowFromSystemServer();
+        }
+        return provider;
+    }
+    ...
+}
+```
+In order to Requesting the provider this code calls the "ActivityManager.getService(). getContentProviderExternal" method to get a reference to the content provider for the specified authority.
+
+Here is a deeper look at the relevant methods:
+
+- ActivityManager.getService()
+
+This method retrieves the IActivityManager interface, which is used to communicate with the activity manager service.
+
+```java
+ActivityManager.getService()
+This method retrieves the IActivityManager interface, which is used to communicate with the activity manager service.
+```
+
+- getContentProviderExternal
+
+The ActivityManagerService (the implementation of IActivityManager) has the getContentProviderExternal method:
+
+```java
+// ActivityManagerService.java
+public final class ActivityManagerService extends IActivityManager.Stub {
+  ...
+@Override
+public IContentProvider getContentProviderExternal(String name, int userId, IBinder token, String callingPackage) {      enforceCallingPermission(android.Manifest.permission.ACCESS_CONTENT_PROVIDERS_EXTERNALLY,  "getContentProviderExternal");
+        // Logic to get the ContentProvider
+    }
+    ...
+}
+```
+When the getContentProviderExternal is called, it triggers a Binder IPC call to the system service process, where the ActivityManagerService runs.
+
+The ActivityManagerService looks up the requested content provider and returns an IContentProvider reference.
+
+The IContentProvider interface is a remote interface that represents the content provider. The actual implementation is provided by the content provider component in the target application.
+
+In summary, the acquireProvider method in ContentResolver involves multiple layers, including the application, framework, and system service layers, and it uses Binder IPC to communicate with the ActivityManagerService to get the content provider.
+
+## Second example: Broadcasting an Intent.
+In this second scenario we will explore the intricate journey of an Intent in Android, from the moment it is broadcasted by an application to when it is received by a registered BroadcastReceiver in another application. We will delve into the details at the application level, the Android framework, and the kernel level.
+
+Just a few words about an Intent. An Intent in Android is a messaging object used to request an action from another app component. It can be used for various purposes such as starting an activity, starting a service, or delivering a broadcast. We will focus on broadcast intents.
+
+Broadcasting an Intent in Android involves several layers of the system, from the application layer down to the kernel, leveraging the Binder IPC mechanism. 
+
+Here’s the flow of what happens from the moment an application broadcasts an Intent to when a BroadcastReceiver in another application receives it.
+
+### 1. Application Level (Broadcasting an Intent): 
+An application can send a broadcast intent using the sendBroadcast() method of the Activity.
+
+```java
+// MainActivity.java
+Intent intent = new Intent("com.example.CUSTOM_ACTION");
+sendBroadcast(intent);
+```
+
+### 2. Framework Level (Handling the Broadcast):
+When sendBroadcast() is called, it involves multiple components in the Android framework.
+
+The sendBroadcast method in the ContextImpl class calls "ActivityManager.getService(). broadcastIntent()", where ActivityManager.getService() returns a reference to IActivityManager, this is a proxy that communicates with the system services.
+
+The IActivityManager.broadcastIntent() is a remote method call that utilizes Binder to communicate with the ActivityManagerService.
+
+```java
+// ContextImpl.java
+public void sendBroadcast(Intent intent) {
+    ActivityManager.getService().broadcastIntent(...);
+}
+```
+
+### 3. System Service Layer (Handling Broadcast in ActivityManagerService):
+The ActivityManagerService receives the broadcast Intent and processes it in the broadcastIntent method.
+```java
+public int broadcastIntent(...) {
+    synchronized(this) {
+        ...
+        // Schedule the broadcast
+        BroadcastQueue queue = getBroadcastQueue(intent);
+        queue.enqueueBroadcastLocked(...);
+        ...
+    }
+}
+```
+ActivityManagerService identifies all the registered BroadcastReceivers that should receive this broadcast and schedules the delivery of the Intent.
+
+The ActivityManagerService enqueues the broadcast in the BroadcastQueue, which handles different types of broadcasts (e.g., foreground, background).
+```java
+void enqueueBroadcastLocked(BroadcastRecord r) {
+    ...
+    // Enqueue the broadcast record
+    mParallelBroadcasts.add(r);
+    scheduleBroadcastsLocked();
+    ...
+}
+```
+The BroadcastQueue processes the next broadcast in the queue and sends it to the registered receivers.
+
+// BroadcastQueue.java
+void processNextBroadcast(boolean fromMsg) {
+    BroadcastRecord r = mOrderedBroadcasts.get(0);
+    deliverToRegisteredReceiverLocked(r);
+}
+The system iterates through the list of registered receivers and delivers the intent.
+
+```java
+// BroadcastQueue.java
+void deliverToRegisteredReceiverLocked(BroadcastRecord r) {
+    for (int i = 0; i < r.receivers.size(); i++) {
+        BroadcastReceiver receiver = r.receivers.get(i);
+        performReceiveLocked(receiver, r.intent, r.resultCode, r.resultData, r.resultExtras, r.ordered, r.sticky, r.userId);
+    }
+}
+```
+ActivityManagerService uses the Binder IPC mechanism to deliver the broadcast.
+
+### 4. Binder IPC (deliver the broadcast)
+ActivityManagerService makes a system call to the Binder driver to deliver the Intent to the target application's process.
+
+The Binder driver, part of the kernel, facilitates the communication between ActivityManagerService and the target application's process by handling the IPC.
+
+When a process sends a message, the Binder driver allocates memory in the receiving process's address space and copies the message data directly.
+
+```c
+// binder.c (Kernel driver)
+static long binder_ioctl(struct file *filp, unsigned int cmd, unsigned long arg) {
+    switch (cmd) {
+        case BINDER_WRITE_READ:
+            return binder_ioctl_write_read(filp, arg);
+        ...
+    }
+}
+
+static int binder_ioctl_write_read(struct file *filp, unsigned long arg) {
+    struct binder_write_read bwr;
+    ...
+    if (copy_from_user(&bwr, (const void __user *)arg, sizeof(bwr)))
+        return -EFAULT;
+    ...
+    ret = binder_thread_write(proc, thread, bwr.write_buffer, bwr.write_size, bwr.write_consumed);
+    ...
+    ret = binder_thread_read(proc, thread, bwr.read_buffer, bwr.read_size, bwr.read_consumed, 0);
+    ...
+    if (copy_to_user((void __user *)arg, &bwr, sizeof(bwr)))
+        return -EFAULT;
+    return 0;
+}
+```
+
+### 5. Framework Layer (Receiving the Broadcast)
+The target application’s process receives the broadcast via a Binder transaction.
+The ActivityThread class in the receiving application handles the incoming Intent.
+
+```java
+public void handleReceiver(ReceiverData data) {
+    ...
+    BroadcastReceiver receiver = data.intent.getReceiver();
+    receiver.onReceive(this, data.intent);
+    ...
+}
+```
+The ActivityThread identifies the correct BroadcastReceiver registered for the Intent.
+The BroadcastReceiver's onReceive method is called with the received Intent.
+
+### 6. Application Level: Receiving the Broadcast.
+The registered BroadcastReceiver in another application receives the intent via the onReceive callback of the BroadcastReceiver object registered on the intent's action.
+
+Registering the BroadcastReceiver.
+```xml
+// Manifest file
+<receiver android:name=".MyBroadcastReceiver">
+    <intent-filter>
+        <action android:name="com.example.CUSTOM_ACTION" />
+    </intent-filter>
+</receiver>
+```
+Implementing the BroadcastReceiver.
+```java
+// MyBroadcastReceiver.java
+public class MyBroadcastReceiver extends BroadcastReceiver {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if ("com.example.CUSTOM_ACTION".equals(intent.getAction())) {
+            // Handle the received intent
+        }
+    }
+}
+```
+By following these steps, the broadcast Intent travels from the broadcasting application, through the system services and the Binder driver, to the receiving application's BroadcastReceiver, ensuring secure and efficient IPC in Android.
+
+To summarize, we could say that:
+
+Developers interact with high-level APIs like startActivity or query, which internally use Binder for IPC.
+Framework components like ActivityManager and ContentResolver act as proxies, using Binder to communicate with their respective system services (ActivityManagerService, ContentProvider).
+Services like ActivityManagerService handle the requests, process them, and respond.
+The Binder kernel driver facilitates secure and efficient IPC by managing data transfer between processes.
+
+This multi-layered approach ensures that Android's IPC mechanism is both robust and efficient, providing a seamless experience for application developers.
+
+We have reached the end of the second episode of our journey into the Android operating system.
+
+In this episode, we explored the mechanisms of InterProcess Communication (IPC) in Android. Starting with Intents and Content Providers, we gradually delved into the various levels of Android until we reached the Kernel. What we observed is that, despite appearing different, the IPC methods essentially share the same mechanism: Binder. All IPC methods in Android rely on a kernel driver, the Binder driver, which enables a secure and efficient IPC mechanism.
+
+In the next episode, we will continue discussing Binder, but this time in relation to another distinctive element of Android: the "system services".
