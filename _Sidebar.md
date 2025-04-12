@@ -2,6 +2,9 @@
 <summary><b>Table of Contents :point_left:</b></summary>
 <!-- MarkdownTOC -->
 
+1. [Android OS](#AndroidOS)
+    1. [From Android Basics to Binder Mastery: A Journey Through IPC Mechanisms](https://github.com/Dieptranivsr/DroneIVSR/wiki/From-Android-Basics-to-Binder-Mastery:-A-Journey-Through-IPC-Mechanisms)
+
 1. [Github](#github)
     1. [Report status of task](https://github.com/Dieptranivsr/DroneIVSR/wiki/Report-status-of-task)
     1. [Connect with ssh](https://github.com/Dieptranivsr/DroneIVSR/wiki/Set-up-to-connect-with-ssh)
