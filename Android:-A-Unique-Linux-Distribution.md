@@ -139,6 +139,7 @@ Below we can see the compilation and execution scheme of the Dalvik Virtual Mach
 
 ![image](https://github.com/user-attachments/assets/e3a6bd4c-c6cc-47f4-bd48-531475fc5f4d)
 Dalvik virtual machine: compilation and execution flow.
+
 Among the various optimizations implemented to improve Dalvik virtual machine performance, one is achieved with the zygote process. Zygote is a daemon process initialized by the operating system during startup as a system service, designed to create Dalvik instances. This service also opens a socket /dev/socket/zygote to listen for startup requests from various applications. Each time a request arrives on the Zygote socket, it performs a fork() to create a new Dalvik instance with the minimum necessary resources for an application. To optimize this startup when Zygote performs a fork, it does not actually copy the memory but shares it. This makes application processes lighter.
 
 We will discuss Zygote in detail when we cover the Android startup process in one of the upcoming articles.
@@ -158,8 +159,10 @@ When an Android application is installed, ART compiles the app's bytecode into n
 ART compiles apps using a tool called dex2oat. This utility takes DEX files as input and generates a compiled app that can be run on the target device
 
 Below we can see the compilation and execution scheme of the ART Virtual Machine.
+
 ![image](https://github.com/user-attachments/assets/7f5fe7d6-b1ff-43bf-b75e-4846b7928c34)
 ART virtual machine: compilation and execution flow.
+
 ART optimizes memory allocation and management. By pre-compiling bytecode into native code, ART reduces the memory overhead associated with JIT compilation. This leads to more efficient memory usage, which is especially beneficial for devices with limited resources.
 
 ART also introduces a more efficient garbage collector (GC) that reduces pause times during memory management, improving the overall responsiveness of applications.
@@ -218,7 +221,7 @@ public class DynamicDexLoader {
 }
 ```
 3) Call the Dynamic Loader in the Activity:
-
+```java
 public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -233,6 +236,7 @@ public class MainActivity extends Activity {
         DynamicDexLoader.loadDexFile(this, dexPath, outputDir);
     }
 }
+```
 The ability to dynamically load DEX files in Android provides a powerful mechanism for creating modular, flexible, and updatable applications. By leveraging DexClassLoader, developers can implement advanced features such as plugin systems or even apply the creational micropattern `"Indexed Creation Method"` that we saw in the article on `"Systematic Object Oriented Design"` (3.).
 
 We reached the end of this first episode of our journey inside Android operating system.
