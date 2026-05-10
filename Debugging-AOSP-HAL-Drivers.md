@@ -7,7 +7,7 @@ Reference to https://www.embien.com/blog/debugging-aosp-hal-drivers
 - [Tracing HAL and IPC with Systrace](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#tracing-hal-and-ipc-with-systrace)
 - [Debugging HAL Binder Transactions with BinderDump](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#debugging-hal-binder-transactions-with-binderdump)
 - [Navigating the Android Kernel Folder and System Folder](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#navigating-the-android-kernel-folder-and-system-folder)
-- [https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#kernel-debugging-with-dmesg-and-kdump](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#using-strace-to-trace-system-calls-in-hals)
+- [Using strace to Trace System Calls in HALs](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#using-strace-to-trace-system-calls-in-hals)
 - [Memory Leak Detection with Valgrind and AddressSanitizer (ASan)](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#kernel-debugging-with-dmesg-and-kdump)
 - [Debugging Methodologies Based on Issue Type](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#debugging-methodologies-based-on-issue-type)
 
