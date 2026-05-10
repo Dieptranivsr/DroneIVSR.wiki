@@ -138,6 +138,7 @@ Good Practices:
 - Run periodic memory checks during development.
 - Address memory leaks before releasing the HAL to production.
 
+## Debugging Methodologies Based on Issue Type
 | Issue Type | Recommended Debugging Method |
 | -------- | -------- |
 | HAL initialization failure  | Logcat, Systrace, dmesg  |
