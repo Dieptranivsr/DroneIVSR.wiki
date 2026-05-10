@@ -7,9 +7,9 @@ Reference to https://www.embien.com/blog/debugging-aosp-hal-drivers
 - [Tracing HAL and IPC with Systrace](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#tracing-hal-and-ipc-with-systrace)
 - [Debugging HAL Binder Transactions with BinderDump](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#debugging-hal-binder-transactions-with-binderdump)
 - [Navigating the Android Kernel Folder and System Folder](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#navigating-the-android-kernel-folder-and-system-folder)
-- [](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#using-strace-to-trace-system-calls-in-hals)
-- [](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#kernel-debugging-with-dmesg-and-kdump)
-- [Debugging Methodologies Based on Issue Type]()
+- [https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#kernel-debugging-with-dmesg-and-kdump](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#using-strace-to-trace-system-calls-in-hals)
+- [Memory Leak Detection with Valgrind and AddressSanitizer (ASan)](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#kernel-debugging-with-dmesg-and-kdump)
+- [Debugging Methodologies Based on Issue Type](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#debugging-methodologies-based-on-issue-type)
 
 > The Android Hardware Abstraction Layer (HAL) serves as a critical bridge between the Android framework and the underlying hardware. AOSP offers two types of HALs: [Binderized HAL](https://www.embien.com/blog/blog/a-deep-dive-into-aosp-binderized-hal) (which communicate via binder IPC) and [Passthrough HALs](https://www.embien.com/blog/blog/a-deep-dive-into-aosp-passthrough-hal) (which communicate via direct function calls). Debugging embedded systems that use these HAL types is essential to ensure seamless hardware-software integration, but it can be a challenging task due to the complexity of Android's architecture. When working with passthrough HAL development, direct function call paths make certain bugs harder to trace compared to binderized counterparts.
 
