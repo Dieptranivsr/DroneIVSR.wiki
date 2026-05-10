@@ -1,0 +1,6 @@
+Reference to https://www.embien.com/blog/debugging-aosp-hal-drivers
+
+> The Android Hardware Abstraction Layer (HAL) serves as a critical bridge between the Android framework and the underlying hardware. AOSP offers two types of HALs: [Binderized HAL](https://www.embien.com/blog/blog/a-deep-dive-into-aosp-binderized-hal) (which communicate via binder IPC) and [Passthrough HALs](https://www.embien.com/blog/blog/a-deep-dive-into-aosp-passthrough-hal) (which communicate via direct function calls). Debugging embedded systems that use these HAL types is essential to ensure seamless hardware-software integration, but it can be a challenging task due to the complexity of Android's architecture. When working with passthrough HAL development, direct function call paths make certain bugs harder to trace compared to binderized counterparts.
+
+> This guide explores effective debugging methodologies, essential tracing tools, and best practices to diagnose issues in AOSP HALs to identify, analyze, and resolve HAL-related issues efficiently. Understanding the Android kernel folder and Android system folder layout is key to locating the right driver files and HAL binaries during debugging embedded systems workflows.
+
