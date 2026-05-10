@@ -71,6 +71,7 @@ adb shell service list | grep vendor
 adb shell dumpsys binder
 ```
 - Analyze the dump for failed transactions or missing services.
+
 Good Practices:
 - Validate binder service registration.
 - Look for transaction failures in dumpsys output.
@@ -92,6 +93,7 @@ adb shell pidof vendor.foo.bar
 adb shell strace -p <PID> -f -o /data/local/tmp/hal_strace.log
 ```
 - Reproduce the issue and analyze the log.
+
 Good Practices:
 - Use -T to capture syscall timing for performance analysis.
 - Identify blocked syscalls (read, write, ioctl) causing delays.
