@@ -1,5 +1,16 @@
 Reference to https://www.embien.com/blog/debugging-aosp-hal-drivers
 
+> Table of contents
+- [Understanding the Debugging Landscape in AOSP HALs](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#understanding-the-debugging-landscape-in-aosp-hals)
+- [Debugging Techniques and Tools](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#understanding-the-debugging-landscape-in-aosp-hals)
+- [Basic Logging and Debugging with Logcat](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#basic-logging-and-debugging-with-logcat)
+- [Tracing HAL and IPC with Systrace](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#tracing-hal-and-ipc-with-systrace)
+- [Debugging HAL Binder Transactions with BinderDump](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#debugging-hal-binder-transactions-with-binderdump)
+- [Navigating the Android Kernel Folder and System Folder](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#navigating-the-android-kernel-folder-and-system-folder)
+- [](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#using-strace-to-trace-system-calls-in-hals)
+- [](https://github.com/Dieptranivsr/DroneIVSR/wiki/Debugging-AOSP-HAL-Drivers#kernel-debugging-with-dmesg-and-kdump)
+- [Debugging Methodologies Based on Issue Type]()
+
 > The Android Hardware Abstraction Layer (HAL) serves as a critical bridge between the Android framework and the underlying hardware. AOSP offers two types of HALs: [Binderized HAL](https://www.embien.com/blog/blog/a-deep-dive-into-aosp-binderized-hal) (which communicate via binder IPC) and [Passthrough HALs](https://www.embien.com/blog/blog/a-deep-dive-into-aosp-passthrough-hal) (which communicate via direct function calls). Debugging embedded systems that use these HAL types is essential to ensure seamless hardware-software integration, but it can be a challenging task due to the complexity of Android's architecture. When working with passthrough HAL development, direct function call paths make certain bugs harder to trace compared to binderized counterparts.
 
 > This guide explores effective debugging methodologies, essential tracing tools, and best practices to diagnose issues in AOSP HALs to identify, analyze, and resolve HAL-related issues efficiently. Understanding the Android kernel folder and Android system folder layout is key to locating the right driver files and HAL binaries during debugging embedded systems workflows.
