@@ -77,7 +77,7 @@ Good Practices:
 - Cross-check with logcat for related binder failures.
 
 ### Navigating the Android Kernel Folder and System Folder
-When debugging embedded systems at a low level, familiarity with the Android kernel folder layout is essential. Kernel drivers associated with HAL implementations reside under paths like kernel/drivers/ in the AOSP source tree. The Android system folder (typically /system/ on device) contains HAL implementation libraries, and the vendor partition holds device-specific HAL binaries. For passthrough HAL development, the shared libraries are loaded directly into the calling process, so inspecting the Android system folder for correct library placement is an important debugging step.
+When debugging embedded systems at a low level, familiarity with the Android kernel folder layout is essential. Kernel drivers associated with HAL implementations reside under paths like `kernel/drivers/` in the AOSP source tree. The Android system folder (typically `/system/` on device) contains HAL implementation libraries, and the vendor partition holds device-specific HAL binaries. For passthrough HAL development, the shared libraries are loaded directly into the calling process, so inspecting the Android system folder for correct library placement is an important debugging step.
 
 ### Using strace to Trace System Calls in HALs
 If you suspect a HAL is stuck or failing silently, strace can help trace system calls and identify bottlenecks. This is particularly useful during passthrough HAL development where the HAL runs in-process.
@@ -124,3 +124,11 @@ SANITIZE_TARGET := address
 Good Practices:
 - Run periodic memory checks during development.
 - Address memory leaks before releasing the HAL to production.
+
+| Issue Type | Recommended Debugging Method |
+| -------- | -------- |
+| HAL initialization failure  | Logcat, Systrace, dmesg  |
+| HAL communication failure  | BinderDump, strace  |
+| Performance bottleneck  | Systrace, strace  |
+| Memory leaks  | AddressSanitizer, Valgrind  |
+| Kernel-level crashes  | dmesg, kdump  |
